@@ -17,25 +17,13 @@
 </head>
 <body class="body_foreground body_background" style="font-size: normal;" >
 <pre class="ansi2html-content">
-Portage 3.0.82.2 (python 3.14.10-final-0, default/linux/amd64/23.0/desktop/gnome, gcc-16, glibc-2.43-r4, 6.18.57-gentoo-x86_64 x86_64)
+Portage 3.0.83 (python 3.14.10-final-0, default/linux/amd64/23.0/desktop/gnome, gcc-16, glibc-2.43-r4, 6.18.64-gentoo-r1-x86_64 x86_64)
 =================================================================
                          System Settings
 =================================================================
-System uname: Linux-6.18.57-gentoo-x86_64-x86_64-Intel-R-_Core-TM-_i7-8550U_CPU_@_1.80GHz-with-glibc2.43
-KiB Mem:    16388324 total,  14882964 free
+System uname: Linux-6.18.64-gentoo-r1-x86_64-x86_64-Intel-R-_Core-TM-_i7-8550U_CPU_@_1.80GHz-with-glibc2.43
+KiB Mem:    16388292 total,  15169624 free
 KiB Swap:   16777212 total,  16777212 free
-Timestamp of repository gentoo: Sun, 01 Nov 2026 14:15:56 +0000
-Head commit of repository gentoo: 26959de842f472af9167600b7ff72dc5ad9e8f98
-
-Head commit of repository arrans-overlay: 0776170dfc49a1d83c131482b3de19bb7ddfac5e
-
-Timestamp of repository guru: Wed, 28 Oct 2026 22:46:13 +0000
-Head commit of repository guru: 113dda8a438430d6c06c826c0e34a10c13fbdefe
-
-Head commit of repository hyproverlay: 8a60bb8b5d27db9af50fe361b1874e6edad15dfb
-
-Head commit of repository pentoo: 8e8ee859734e1e97351f4267ee7fe84bfbd7a464
-
 sh: bash 5.3_p20-r1
 coreutils: (GNU coreutils) 9.12
 ld: GNU ld (Gentoo 2.47 p1) 2.47.0
@@ -49,12 +37,12 @@ dev-build/make:            4.4.1-r102::gentoo
 dev-build/meson:           1.12.1::gentoo
 dev-java/java-config:      2.3.4::gentoo
 dev-lang/perl:             5.44.0::gentoo
-dev-lang/python:           3.14.10::gentoo
-dev-lang/rust-bin:         1.94.1::gentoo, 1.98.1::gentoo
-llvm-core/clang:           22.1.8::gentoo
-llvm-core/llvm:            21.1.8::gentoo, 22.1.8::gentoo
+dev-lang/python:           3.14.10_p1::gentoo
+dev-lang/rust-bin:         1.94.1::gentoo, 1.99.1::gentoo
+llvm-core/clang:           22.1.8::gentoo, 23.1.6-r1::gentoo
+llvm-core/llvm:            21.1.8::gentoo, 22.1.8::gentoo, 23.1.6::gentoo
 sys-apps/baselayout:       2.18-r1::gentoo
-sys-apps/openrc:           0.63.3::gentoo
+sys-apps/openrc:           0.64.1-r1::gentoo
 sys-apps/sandbox:          2.49::gentoo
 sys-devel/binutils:        2.47::gentoo
 sys-devel/binutils-config: 5.6::gentoo
@@ -62,6 +50,7 @@ sys-devel/gcc:             16.2.1_p20260926::gentoo
 sys-devel/gcc-config:      2.12.2::gentoo
 sys-kernel/linux-headers:  6.18::gentoo (virtual/os-headers)
 sys-libs/glibc:            2.43-r4::gentoo
+
 Repositories:
 
 gentoo
@@ -71,6 +60,8 @@ gentoo
     priority: -1000
     volatile: False
     sync-git-verify-commit-signature: yes
+    timestamp: Sun, 22 Nov 2026 23:46:03 +0000
+    head commit: 37e197d5e3a6326f225dfef753d5c75cde176555
 
 arrans-overlay
     location: /var/db/repos/arrans-overlay
@@ -78,6 +69,7 @@ arrans-overlay
     sync-uri: https://github.com/arran4/arrans_overlay.git
     masters: gentoo guru hyproverlay
     volatile: False
+    head commit: aaf6168ec8b5ad027042cf7d2ad0a16ecff5e6a7
 
 guru
     location: /var/db/repos/guru
@@ -85,6 +77,8 @@ guru
     sync-uri: https://github.com/gentoo-mirror/guru.git
     masters: gentoo
     volatile: False
+    timestamp: Sun, 22 Nov 2026 18:45:47 +0000
+    head commit: 82b4c86b1ce60fb7f4bee4372e107420ccecf189
 
 hyproverlay
     location: /var/db/repos/hyproverlay
@@ -92,6 +86,7 @@ hyproverlay
     sync-uri: https://codeberg.org/hyproverlay/hyproverlay.git
     masters: gentoo
     volatile: False
+    head commit: 36437e0f1cca16bddf46b31d2487270ea30a3fff
 
 pentoo
     location: /var/db/repos/pentoo
@@ -99,6 +94,7 @@ pentoo
     sync-uri: https://github.com/pentoo/pentoo-overlay.git
     masters: gentoo
     volatile: False
+    head commit: fa6fbb97fe0bee8d0a0fefcc2485fdb49aa8a483
 
 Binary Repositories:
 
@@ -132,7 +128,7 @@ PORTAGE_RSYNC_OPTS="--recursive --links --safe-links --perms --times --omit-dir-
 PORTAGE_TMPDIR="/var/tmp"
 RUSTFLAGS="-C target-cpu=native"
 SHELL="/bin/bash"
-USE="X a52 aac acl acpi alsa amd64 avif bluetooth branding bzip2 cairo cdda cdr cet colord crypt cups dbus dri dts dvd dvdr eds egl elogind encode evo exif flac fontconfig gdbm gdk-pixbuf gif gnome gnome-keyring gnome-online-accounts gnome-shell gpm gstreamer gtk gui iconv icu introspection ipv6 jpeg jpegxl keyring lcms libnotify libtirpc mad mng mp3 mp4 mpeg multilib nautilus ncurses networkmanager nls ogg opengl openmp pam pango pcre pdf pipewire png policykit ppds pulseaudio qml qt6 readline screencast sdl seccomp sound spell ssl startup-notification svg sysprof test-rust tiff tracker truetype udev udisks unicode upower usb vorbis vulkan wayland webp wxwidgets x264 xattr xcb xft xml xv zlib" ABI_X86="64" ADA_TARGET="gcc_15" APACHE2_MODULES="actions alias auth_basic authn_anon authn_core authn_dbm authn_file authz_core authz_dbm authz_groupfile authz_host authz_owner authz_user autoindex cache cgi cgid dav dav_fs dav_lock deflate dir env expires ext_filter file_cache filter headers http2 include info log_config logio mime mime_magic negotiation rewrite setenvif socache_shmcb speling status unique_id unixd userdir usertrack vhost_alias access_compat asis auth_digest auth_form authn_dbd authz_dbd cern_meta dbd dumpio ident imagemap lbmethod_bybusyness lbmethod_byrequests lbmethod_bytraffic lbmethod_heartbeat log_forensic proxy proxy_ajp proxy_balancer proxy_connect proxy_fcgi proxy_ftp proxy_hcheck proxy_html proxy_http proxy_http2 proxy_scgi proxy_uwsgi proxy_wstunnel ratelimit remoteip reqtimeout session session_cookie session_crypto session_dbd slotmem_shm substitute version watchdog xml2enc request" APACHE2_MPMS="event" CALLIGRA_FEATURES="karbon sheets words" COLLECTD_PLUGINS="df interface irq load memory rrdtool swap syslog" CPU_FLAGS_X86="aes avx avx2 bmi1 bmi2 f16c fma3 mmx mmxext pclmul popcnt rdrand sse sse2 sse3 sse4_1 sse4_2 ssse3" ELIBC="glibc" GPSD_PROTOCOLS="ashtech aivdm earthmate evermore fv18 garmin garmintxt gpsclock greis isync itrax navcom oncore skytraq superstar2 tsip tripmate tnt" GUILE_SINGLE_TARGET="3-0" GUILE_TARGETS="3-0" INPUT_DEVICES="libinput evdev synaptics vmmouse" KERNEL="linux" L10N="af am ar as az be bg bn bo br bs ca ceb chr co cs cy da de dv dz el en eo es et eu fa fi fil fo fr fy ga gd gl gu he hi hr ht hu hy id is it iu ja jv ka kk km kmr-Latn kn ko ky la lb lo lt lv mi mk ml mn mr ms mt my ne nl oc or pa pl ps pt qu ro ru sa sd si sk sl sq sr su sv sw syc ta te tg th ti to tr tt ug uk ur uz vi yi yo zh en-GB es-419 nb pt-BR pt-PT zh-CN zh-TW ach an ast ca-valencia cak dsb en-CA es-AR es-CL es-ES es-MX ff gn hsb ia kab lij nb nn rm sco skr son tl trs xh bn-IN brx ckb dgo en-ZA fur gug kok ks mai mni nr nso om rw sat sid sr-Latn ss st sw-TZ szl tn ts ve vec zu csb de-1901 grc gv hil hus ku mg nds ny sc tet tk wa de-AT de-CH de-DE en-AU en-US" LCD_DEVICES="bayrad cfontz glk hd44780 lb216 lcdm001 mtxorb text" LLVM_TARGETS="WebAssembly DirectX X86" LUA_SINGLE_TARGET="lua5-1" LUA_TARGETS="lua5-1" OFFICE_IMPLEMENTATION="libreoffice" PHP_TARGETS="php8-3" POSTGRES_TARGETS="postgres17" PYTHON_SINGLE_TARGET="python3_14" PYTHON_TARGETS="python3_14" QEMU_SOFTMMU_TARGETS="x86_64" RUBY_TARGETS="ruby33" XTABLES_ADDONS="quota2 psd pknock lscan length2 ipv4options ipp2p iface geoip fuzzy condition tarpit sysrq proto logmark ipmark dhcpmac delude chaos account"
+USE="X a52 aac acl acpi alsa amd64 avif bluetooth branding bzip2 cairo cdda cdr cet colord crypt cups dbus dri dts dvd dvdr eds egl elogind encode evo exif flac fontconfig gdbm gdk-pixbuf gif gnome gnome-keyring gnome-online-accounts gnome-shell gpm gstreamer gtk gui iconv icu introspection ipv6 jpeg jpegxl keyring lcms libnotify libtirpc mad mng mp3 mp4 mpeg multilib nautilus ncurses networkmanager nls ogg opengl openmp pam pango pcre pdf pipewire png policykit ppds pulseaudio qml qt6 readline screencast sdl seccomp sound spell ssl startup-notification svg sysprof test-rust tiff tracker truetype udev udisks unicode upower usb vorbis vulkan wayland webp wxwidgets x264 xattr xcb xft xml xv zlib" ABI_X86="64" ADA_TARGET="gcc_15" APACHE2_MODULES="actions alias auth_basic authn_anon authn_core authn_dbm authn_file authz_core authz_dbm authz_groupfile authz_host authz_owner authz_user autoindex cache cgi cgid dav dav_fs dav_lock deflate dir env expires ext_filter file_cache filter headers http2 include info log_config logio mime mime_magic negotiation rewrite setenvif socache_shmcb speling status unique_id unixd userdir usertrack vhost_alias access_compat asis auth_digest auth_form authn_dbd authz_dbd cern_meta dbd dumpio ident imagemap lbmethod_bybusyness lbmethod_byrequests lbmethod_bytraffic lbmethod_heartbeat log_forensic proxy proxy_ajp proxy_balancer proxy_connect proxy_fcgi proxy_ftp proxy_hcheck proxy_html proxy_http proxy_http2 proxy_scgi proxy_uwsgi proxy_wstunnel ratelimit remoteip reqtimeout session session_cookie session_crypto session_dbd slotmem_shm substitute version watchdog xml2enc request" APACHE2_MPMS="event" CALLIGRA_FEATURES="karbon sheets words" COLLECTD_PLUGINS="df interface irq load memory rrdtool swap syslog" CPU_FLAGS_X86="aes avx avx2 bmi1 bmi2 f16c fma3 mmx mmxext pclmul popcnt rdrand sse sse2 sse3 sse4_1 sse4_2 ssse3" ELIBC="glibc" GPSD_PROTOCOLS="ashtech aivdm earthmate evermore fv18 garmin garmintxt gpsclock greis isync itrax navcom oncore skytraq superstar2 tsip tripmate tnt" GUILE_SINGLE_TARGET="3-0" GUILE_TARGETS="3-0" INPUT_DEVICES="libinput evdev synaptics vmmouse" KERNEL="linux" L10N="af am ar as az be bg bn bo br bs ca ceb chr co cs cy da de dv dz el en eo es et eu fa fi fil fo fr fy ga gd gl gu he hi hr ht hu hy id is it iu ja jv ka kk km kmr-Latn kn ko ky la lb lo lt lv mi mk ml mn mr ms mt my ne nl oc or pa pl ps pt qu ro ru sa sd si sk sl sq sr su sv sw syc ta te tg th ti to tr tt ug uk ur uz vi yi yo zh en-GB es-419 nb pt-BR pt-PT zh-CN zh-TW ach an ast ca-valencia cak dsb en-CA es-AR es-CL es-ES es-MX ff gn hsb ia kab lij nb nn rm sco skr son tl trs xh bn-IN brx ckb dgo en-ZA fur gug kok ks mai mni nr nso om rw sat sid sr-Latn ss st sw-TZ szl tn ts ve vec zu csb de-1901 grc gv hil hus ku mg nds ny sc tet tk wa de-AT de-CH de-DE en-AU en-US" LCD_DEVICES="bayrad cfontz glk hd44780 lb216 lcdm001 mtxorb text" LLVM_TARGETS="WebAssembly DirectX X86" LUA_SINGLE_TARGET="lua5-1" LUA_TARGETS="lua5-1" OFFICE_IMPLEMENTATION="libreoffice" PHP_TARGETS="php8-5" POSTGRES_TARGETS="postgres18" PYTHON_SINGLE_TARGET="python3_14" PYTHON_TARGETS="python3_14" QEMU_SOFTMMU_TARGETS="x86_64" RUBY_TARGETS="ruby33" XTABLES_ADDONS="quota2 psd pknock lscan length2 ipv4options ipp2p iface geoip fuzzy condition tarpit sysrq proto logmark ipmark dhcpmac delude chaos account"
 Unset:  ADDR2LINE, AR, ARFLAGS, AS, ASFLAGS, CC, CCLD, CONFIG_SHELL, CPP, CPPFLAGS, CTARGET, CXX, CXXFILT, ELFEDIT, EMERGE_DEFAULT_OPTS, EXTRA_ECONF, F77FLAGS, FC, GCOV, GPROF, INSTALL_MASK, LC_ALL, LD, LFLAGS, LIBTOOL, LINGUAS, MAKE, MAKEFLAGS, MAKEOPTS, NM, OBJCOPY, OBJDUMP, PORTAGE_BINHOST, PORTAGE_BUNZIP2_COMMAND, PORTAGE_COMPRESS_FLAGS, PORTAGE_RSYNC_EXTRA_OPTS, PYTHONPATH, RANLIB, READELF, SIZE, STRINGS, STRIP, YACC, YFLAGS
 
 =================================================================
@@ -176,6 +172,7 @@ USE="<span class="ansi1 ansi34">-debug</span> <span class="ansi1 ansi34">-doc</s
 2026-10-02T08:22:47 &gt;&gt;&gt; <span class="ansi1">app-text/</span><span class="ansi1 ansi36">libwps</span><span class="ansi36">-0.4.14</span>: <span class="ansi1 ansi32">3</span>′<span class="ansi1 ansi32">04</span>″
 2026-10-09T13:11:06 &gt;&gt;&gt; <span class="ansi1">app-text/</span><span class="ansi1 ansi36">libwps</span><span class="ansi36">-0.4.14</span>: <span class="ansi1 ansi32">2</span>′<span class="ansi1 ansi32">51</span>″
 2026-11-06T10:28:21 &gt;&gt;&gt; <span class="ansi1">app-text/</span><span class="ansi1 ansi36">libwps</span><span class="ansi36">-0.4.14</span>: <span class="ansi1 ansi32">2</span>′<span class="ansi1 ansi32">50</span>″
+2026-11-27T01:46:43 &gt;&gt;&gt; <span class="ansi1">app-text/</span><span class="ansi1 ansi36">libwps</span><span class="ansi36">-0.4.14</span>: <span class="ansi1 ansi32">2</span>′<span class="ansi1 ansi32">39</span>″
 
 </pre>
 </body>
@@ -255,7 +252,7 @@ COLLECT_GCC_OPTIONS='-march=native' '-mtune=native' '-E' '-v' '-mtls-dialect=gnu
 <body class="body_foreground body_background" style="font-size: normal;" >
 <pre class="ansi2html-content">
 model name	: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
-flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt arat md_clear flush_l1d arch_capabilities
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt arat md_clear flush_l1d arch_capabilities
 
 </pre>
 </body>

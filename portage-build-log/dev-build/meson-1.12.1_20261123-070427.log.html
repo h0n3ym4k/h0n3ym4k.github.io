@@ -1,0 +1,933 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+<style type="text/css">
+.ansi2html-content { display: inline; white-space: pre-wrap; word-wrap: break-word; }
+.body_foreground { color: #AAAAAA; }
+.body_background { background-color: #000000; }
+.inv_foreground { color: #000000; }
+.inv_background { background-color: #AAAAAA; }
+.ansi1 { font-weight: bold; }
+.ansi31 { color: #aa0000; }
+.ansi32 { color: #00aa00; }
+.ansi33 { color: #aa5500; }
+.ansi34 { color: #0000aa; }
+</style>
+</head>
+<body class="body_foreground body_background" style="font-size: normal;" >
+<pre class="ansi2html-content">
+<span class="ansi32"> * </span>Package:    dev-build/meson-1.12.1:0
+<span class="ansi32"> * </span>Repository: gentoo
+<span class="ansi32"> * </span>Maintainer: base-system@gentoo.org eschwartz@gentoo.org
+<span class="ansi32"> * </span>USE:        abi_x86_64 amd64 elibc_glibc kernel_linux python_targets_python3_14
+<span class="ansi32"> * </span>FEATURES:   network-sandbox preserve-libs sandbox userpriv usersandbox
+&gt;&gt;&gt; Unpacking source...
+&gt;&gt;&gt; Unpacking 'meson-1.12.1.tar.gz' to /var/tmp/portage/dev-build/meson-1.12.1/work
+=== Skipping unpack of 'meson-reference-1.12.1.3'
+&gt;&gt;&gt; Source unpacked in /var/tmp/portage/dev-build/meson-1.12.1/work
+&gt;&gt;&gt; Preparing source in /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1 ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Build system packages:
+ <span class="ansi32">*</span>   dev-python/gpep517            : 23
+ <span class="ansi32">*</span>   dev-python/installer          : 1.1.0
+ <span class="ansi32">*</span>   dev-python/setuptools         : 84.2.1
+ <span class="ansi32">*</span>   dev-python/setuptools-rust    : 
+ <span class="ansi32">*</span>   dev-python/setuptools-scm     : 10.3.2
+ <span class="ansi32">*</span>   dev-python/wheel              : 0.48.0
+&gt;&gt;&gt; Source prepared.
+&gt;&gt;&gt; Configuring source in /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1 ...
+ <span class="ansi32">*</span> Checking whether python3_15 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi31">!!</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Checking whether python3_14 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Using python3.14 in global scope
+ <span class="ansi32">*</span> python3_14: running distutils-r1_run_phase python_configure_all
+&gt;&gt;&gt; Source configured.
+&gt;&gt;&gt; Compiling source in /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1 ...
+ <span class="ansi32">*</span> python3_14: running distutils-r1_run_phase distutils-r1_python_compile
+ <span class="ansi32">*</span>   Building the wheel for meson-1.12.1 via setuptools.build_meta
+python3.14 -m gpep517 build-wheel --prefix=/usr --backend setuptools.build_meta --output-fd 3 --wheel-dir /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/wheel
+2026-11-23 15:04:32,183 gpep517 INFO Building wheel via backend setuptools.build_meta
+/usr/lib/python3.14/site-packages/setuptools_scm/_integration/deprecation.py:9: UserWarning: setup.cfg: at [metadata]
+version = attr: ... is forcing setuptools to override the version setuptools-scm did already set
+When using setuptools-scm it's invalid to use setuptools dynamic version as well, please remove it.
+Setuptools-scm is responsible for setting the version, forcing setuptools to override creates errors.
+  warnings.warn(
+/usr/lib/python3.14/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Apache Software License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+2026-11-23 15:04:32,479 root INFO running bdist_wheel
+2026-11-23 15:04:32,525 root INFO running build
+2026-11-23 15:04:32,541 root INFO running build_py
+2026-11-23 15:04:32,560 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,564 root INFO copying mesonbuild/coredata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,565 root INFO copying mesonbuild/mparser.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,566 root INFO copying mesonbuild/mdevenv.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,567 root INFO copying mesonbuild/msetup.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,567 root INFO copying mesonbuild/build.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,567 root INFO copying mesonbuild/munstable_coredata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,568 root INFO copying mesonbuild/envconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,568 root INFO copying mesonbuild/optinterpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,568 root INFO copying mesonbuild/mdist.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,569 root INFO copying mesonbuild/mtest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,569 root INFO copying mesonbuild/mesonlib.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,569 root INFO copying mesonbuild/programs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,570 root INFO copying mesonbuild/minit.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,570 root INFO copying mesonbuild/cmdline.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,570 root INFO copying mesonbuild/mesondata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,571 root INFO copying mesonbuild/machinefile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,571 root INFO copying mesonbuild/_pathlib.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,571 root INFO copying mesonbuild/mcompile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,572 root INFO copying mesonbuild/rewriter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,572 root INFO copying mesonbuild/minstall.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,573 root INFO copying mesonbuild/mintro.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,574 root INFO copying mesonbuild/mesonmain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,574 root INFO copying mesonbuild/depfile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,574 root INFO copying mesonbuild/mlog.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,577 root INFO copying mesonbuild/environment.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,578 root INFO copying mesonbuild/options.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,579 root INFO copying mesonbuild/msubprojects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,580 root INFO copying mesonbuild/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,580 root INFO copying mesonbuild/arglist.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,581 root INFO copying mesonbuild/tooldetect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,581 root INFO copying mesonbuild/mconf.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,582 root INFO copying mesonbuild/_typing.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,582 root INFO copying mesonbuild/mformat.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild
+2026-11-23 15:04:32,583 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,583 root INFO copying mesonbuild/backend/vs2015backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,584 root INFO copying mesonbuild/backend/vs2026backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,584 root INFO copying mesonbuild/backend/vs2022backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,585 root INFO copying mesonbuild/backend/vs2013backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,585 root INFO copying mesonbuild/backend/xcodebackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,586 root INFO copying mesonbuild/backend/vs2010backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,586 root INFO copying mesonbuild/backend/vs2017backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,587 root INFO copying mesonbuild/backend/ninjabackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,587 root INFO copying mesonbuild/backend/vs2019backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,588 root INFO copying mesonbuild/backend/vs2012backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,588 root INFO copying mesonbuild/backend/nonebackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,589 root INFO copying mesonbuild/backend/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,590 root INFO copying mesonbuild/backend/backends.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend
+2026-11-23 15:04:32,591 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,591 root INFO copying mesonbuild/ast/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,592 root INFO copying mesonbuild/ast/visitor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,593 root INFO copying mesonbuild/ast/postprocess.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,594 root INFO copying mesonbuild/ast/introspection.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,594 root INFO copying mesonbuild/ast/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,594 root INFO copying mesonbuild/ast/printer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast
+2026-11-23 15:04:32,595 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,595 root INFO copying mesonbuild/templates/objcpptemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,596 root INFO copying mesonbuild/templates/cpptemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,596 root INFO copying mesonbuild/templates/dlangtemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,596 root INFO copying mesonbuild/templates/javatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,597 root INFO copying mesonbuild/templates/ctemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,597 root INFO copying mesonbuild/templates/cudatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,598 root INFO copying mesonbuild/templates/sampleimpl.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,598 root INFO copying mesonbuild/templates/fortrantemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,598 root INFO copying mesonbuild/templates/samplefactory.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,599 root INFO copying mesonbuild/templates/mesontemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,599 root INFO copying mesonbuild/templates/objctemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,600 root INFO copying mesonbuild/templates/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,600 root INFO copying mesonbuild/templates/cstemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,601 root INFO copying mesonbuild/templates/valatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,601 root INFO copying mesonbuild/templates/rusttemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates
+2026-11-23 15:04:32,602 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,602 root INFO copying mesonbuild/cargo/manifest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,603 root INFO copying mesonbuild/cargo/cfg.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,603 root INFO copying mesonbuild/cargo/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,604 root INFO copying mesonbuild/cargo/builder.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,604 root INFO copying mesonbuild/cargo/toml.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,604 root INFO copying mesonbuild/cargo/version.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,605 root INFO copying mesonbuild/cargo/raw.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,606 root INFO copying mesonbuild/cargo/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo
+2026-11-23 15:04:32,606 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,607 root INFO copying mesonbuild/scripts/clippy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,607 root INFO copying mesonbuild/scripts/cleantrees.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,607 root INFO copying mesonbuild/scripts/meson_exe.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,608 root INFO copying mesonbuild/scripts/gettext.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,608 root INFO copying mesonbuild/scripts/rustdoc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,609 root INFO copying mesonbuild/scripts/externalproject.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,609 root INFO copying mesonbuild/scripts/test_loaded_modules.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,610 root INFO copying mesonbuild/scripts/regen_checker.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,610 root INFO copying mesonbuild/scripts/cmake_run_ctgt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,610 root INFO copying mesonbuild/scripts/run_tool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,610 root INFO copying mesonbuild/scripts/tags.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,611 root INFO copying mesonbuild/scripts/delwithsuffix.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,611 root INFO copying mesonbuild/scripts/pycompile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,611 root INFO copying mesonbuild/scripts/env2mfile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,612 root INFO copying mesonbuild/scripts/gtkdochelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,612 root INFO copying mesonbuild/scripts/vcstagger.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,612 root INFO copying mesonbuild/scripts/copy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,613 root INFO copying mesonbuild/scripts/coverage.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,613 root INFO copying mesonbuild/scripts/depfixer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,613 root INFO copying mesonbuild/scripts/rc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,614 root INFO copying mesonbuild/scripts/python_info.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,614 root INFO copying mesonbuild/scripts/symbolextractor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,614 root INFO copying mesonbuild/scripts/dirchanger.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,615 root INFO copying mesonbuild/scripts/scanbuild.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,615 root INFO copying mesonbuild/scripts/clangtidy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,616 root INFO copying mesonbuild/scripts/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,617 root INFO copying mesonbuild/scripts/uninstall.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,617 root INFO copying mesonbuild/scripts/itstool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,618 root INFO copying mesonbuild/scripts/hotdochelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,618 root INFO copying mesonbuild/scripts/depaccumulate.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,619 root INFO copying mesonbuild/scripts/pickle_env.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,619 root INFO copying mesonbuild/scripts/msgfmthelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,620 root INFO copying mesonbuild/scripts/yasm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,621 root INFO copying mesonbuild/scripts/reprotest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,621 root INFO copying mesonbuild/scripts/clangformat.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,621 root INFO copying mesonbuild/scripts/depscan.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,622 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,622 root INFO copying mesonbuild/interpreter/decorators.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,622 root INFO copying mesonbuild/interpreter/interpreterobjects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,623 root INFO copying mesonbuild/interpreter/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,623 root INFO copying mesonbuild/interpreter/dependencyfallbacks.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,624 root INFO copying mesonbuild/interpreter/kwargs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,624 root INFO copying mesonbuild/interpreter/mesonmain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,624 root INFO copying mesonbuild/interpreter/compiler.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,625 root INFO copying mesonbuild/interpreter/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,625 root INFO copying mesonbuild/interpreter/type_checking.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter
+2026-11-23 15:04:32,626 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,626 root INFO copying mesonbuild/dependencies/cmake.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,626 root INFO copying mesonbuild/dependencies/factory.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,626 root INFO copying mesonbuild/dependencies/platform.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,627 root INFO copying mesonbuild/dependencies/hdf5.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,627 root INFO copying mesonbuild/dependencies/framework.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,627 root INFO copying mesonbuild/dependencies/dev.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,628 root INFO copying mesonbuild/dependencies/boost.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,628 root INFO copying mesonbuild/dependencies/mpi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,629 root INFO copying mesonbuild/dependencies/ui.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,630 root INFO copying mesonbuild/dependencies/base.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,631 root INFO copying mesonbuild/dependencies/qt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,632 root INFO copying mesonbuild/dependencies/pkgconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,633 root INFO copying mesonbuild/dependencies/configtool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,633 root INFO copying mesonbuild/dependencies/dub.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,634 root INFO copying mesonbuild/dependencies/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,634 root INFO copying mesonbuild/dependencies/scalapack.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,634 root INFO copying mesonbuild/dependencies/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,635 root INFO copying mesonbuild/dependencies/misc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,636 root INFO copying mesonbuild/dependencies/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,637 root INFO copying mesonbuild/dependencies/coarrays.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,637 root INFO copying mesonbuild/dependencies/python.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies
+2026-11-23 15:04:32,638 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap
+2026-11-23 15:04:32,639 root INFO copying mesonbuild/wrap/wraptool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap
+2026-11-23 15:04:32,640 root INFO copying mesonbuild/wrap/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap
+2026-11-23 15:04:32,641 root INFO copying mesonbuild/wrap/wrap.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap
+2026-11-23 15:04:32,642 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers
+2026-11-23 15:04:32,643 root INFO copying mesonbuild/linkers/linkers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers
+2026-11-23 15:04:32,643 root INFO copying mesonbuild/linkers/base.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers
+2026-11-23 15:04:32,643 root INFO copying mesonbuild/linkers/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers
+2026-11-23 15:04:32,644 root INFO copying mesonbuild/linkers/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers
+2026-11-23 15:04:32,644 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,644 root INFO copying mesonbuild/utils/platform.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,645 root INFO copying mesonbuild/utils/vsenv.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,645 root INFO copying mesonbuild/utils/core.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,646 root INFO copying mesonbuild/utils/universal.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,646 root INFO copying mesonbuild/utils/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils
+2026-11-23 15:04:32,647 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,647 root INFO copying mesonbuild/cmake/fileapi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,647 root INFO copying mesonbuild/cmake/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,648 root INFO copying mesonbuild/cmake/executor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,648 root INFO copying mesonbuild/cmake/generator.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,649 root INFO copying mesonbuild/cmake/tracetargets.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,649 root INFO copying mesonbuild/cmake/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,650 root INFO copying mesonbuild/cmake/toolchain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,650 root INFO copying mesonbuild/cmake/common.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,651 root INFO copying mesonbuild/cmake/traceparser.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake
+2026-11-23 15:04:32,651 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,652 root INFO copying mesonbuild/compilers/c.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,652 root INFO copying mesonbuild/compilers/java.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,653 root INFO copying mesonbuild/compilers/cpp.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,653 root INFO copying mesonbuild/compilers/swift.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,654 root INFO copying mesonbuild/compilers/objc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,654 root INFO copying mesonbuild/compilers/d.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,654 root INFO copying mesonbuild/compilers/c_function_attributes.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,655 root INFO copying mesonbuild/compilers/asm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,655 root INFO copying mesonbuild/compilers/fortran.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,657 root INFO copying mesonbuild/compilers/cs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,657 root INFO copying mesonbuild/compilers/vala.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,658 root INFO copying mesonbuild/compilers/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,658 root INFO copying mesonbuild/compilers/compilers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,659 root INFO copying mesonbuild/compilers/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,659 root INFO copying mesonbuild/compilers/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,660 root INFO copying mesonbuild/compilers/rust.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,660 root INFO copying mesonbuild/compilers/objcpp.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,661 root INFO copying mesonbuild/compilers/cython.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers
+2026-11-23 15:04:32,661 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,661 root INFO copying mesonbuild/modules/gnome.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,662 root INFO copying mesonbuild/modules/cmake.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,662 root INFO copying mesonbuild/modules/i18n.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,663 root INFO copying mesonbuild/modules/java.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,663 root INFO copying mesonbuild/modules/windows.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,664 root INFO copying mesonbuild/modules/wayland.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,664 root INFO copying mesonbuild/modules/qt4.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,665 root INFO copying mesonbuild/modules/snippets.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,665 root INFO copying mesonbuild/modules/qt6.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,666 root INFO copying mesonbuild/modules/fs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,666 root INFO copying mesonbuild/modules/simd.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,667 root INFO copying mesonbuild/modules/codegen.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,667 root INFO copying mesonbuild/modules/pkgconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,668 root INFO copying mesonbuild/modules/hotdoc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,668 root INFO copying mesonbuild/modules/keyval.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,669 root INFO copying mesonbuild/modules/external_project.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,669 root INFO copying mesonbuild/modules/modtest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,670 root INFO copying mesonbuild/modules/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,670 root INFO copying mesonbuild/modules/_qt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,671 root INFO copying mesonbuild/modules/python3.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,671 root INFO copying mesonbuild/modules/qt5.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,672 root INFO copying mesonbuild/modules/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,672 root INFO copying mesonbuild/modules/sourceset.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,673 root INFO copying mesonbuild/modules/dlang.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,673 root INFO copying mesonbuild/modules/icestorm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,674 root INFO copying mesonbuild/modules/rust.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,674 root INFO copying mesonbuild/modules/python.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules
+2026-11-23 15:04:32,675 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,675 root INFO copying mesonbuild/interpreterbase/decorators.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,675 root INFO copying mesonbuild/interpreterbase/interpreterbase.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,676 root INFO copying mesonbuild/interpreterbase/disabler.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,676 root INFO copying mesonbuild/interpreterbase/exceptions.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,677 root INFO copying mesonbuild/interpreterbase/_unholder.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,677 root INFO copying mesonbuild/interpreterbase/baseobjects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,677 root INFO copying mesonbuild/interpreterbase/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,678 root INFO copying mesonbuild/interpreterbase/helpers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,678 root INFO copying mesonbuild/interpreterbase/operator.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase
+2026-11-23 15:04:32,679 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,680 root INFO copying mesonbuild/interpreter/primitives/range.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,680 root INFO copying mesonbuild/interpreter/primitives/dict.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,680 root INFO copying mesonbuild/interpreter/primitives/integer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,681 root INFO copying mesonbuild/interpreter/primitives/array.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,681 root INFO copying mesonbuild/interpreter/primitives/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,682 root INFO copying mesonbuild/interpreter/primitives/string.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,683 root INFO copying mesonbuild/interpreter/primitives/boolean.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,685 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data
+2026-11-23 15:04:32,685 root INFO copying mesonbuild/dependencies/data/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data
+2026-11-23 15:04:32,687 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/data
+2026-11-23 15:04:32,687 root INFO copying mesonbuild/cmake/data/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/data
+2026-11-23 15:04:32,688 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,689 root INFO copying mesonbuild/compilers/mixins/clike.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,689 root INFO copying mesonbuild/compilers/mixins/pgi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,690 root INFO copying mesonbuild/compilers/mixins/gnu.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,691 root INFO copying mesonbuild/compilers/mixins/metrowerks.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,691 root INFO copying mesonbuild/compilers/mixins/ccrx.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,692 root INFO copying mesonbuild/compilers/mixins/emscripten.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,692 root INFO copying mesonbuild/compilers/mixins/clang.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,693 root INFO copying mesonbuild/compilers/mixins/intel.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,693 root INFO copying mesonbuild/compilers/mixins/elbrus.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,694 root INFO copying mesonbuild/compilers/mixins/visualstudio.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,694 root INFO copying mesonbuild/compilers/mixins/ti.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,694 root INFO copying mesonbuild/compilers/mixins/tasking.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,695 root INFO copying mesonbuild/compilers/mixins/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,695 root INFO copying mesonbuild/compilers/mixins/compcert.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,696 root INFO copying mesonbuild/compilers/mixins/microchip.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,696 root INFO copying mesonbuild/compilers/mixins/apple.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,697 root INFO copying mesonbuild/compilers/mixins/islinker.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,697 root INFO copying mesonbuild/compilers/mixins/arm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,701 root INFO copying mesonbuild/scripts/cmd_or_ps.ps1 -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts
+2026-11-23 15:04:32,702 root INFO copying mesonbuild/dependencies/data/CMakePathInfo.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data
+2026-11-23 15:04:32,703 root INFO copying mesonbuild/dependencies/data/CMakeLists.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data
+2026-11-23 15:04:32,703 root INFO copying mesonbuild/dependencies/data/CMakeListsLLVM.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data
+2026-11-23 15:04:32,704 root INFO copying mesonbuild/cmake/data/preload.cmake -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/data
+2026-11-23 15:04:32,709 root WARNING warning: build_py: byte-compiling is disabled, skipping.
+
+2026-11-23 15:04:32,740 root INFO installing to /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel
+2026-11-23 15:04:32,741 root INFO running install
+2026-11-23 15:04:32,750 root INFO running install_lib
+2026-11-23 15:04:32,766 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel
+2026-11-23 15:04:32,767 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild
+2026-11-23 15:04:32,767 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/backend
+2026-11-23 15:04:32,768 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2015backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,769 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2026backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,770 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2022backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,770 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2013backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,771 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/xcodebackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,774 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2010backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,775 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2017backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,777 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/ninjabackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,778 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2019backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,779 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/vs2012backend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,780 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/nonebackend.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,780 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,781 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/backend/backends.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/backend
+2026-11-23 15:04:32,781 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/coredata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,782 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mparser.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,782 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mdevenv.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,783 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/ast
+2026-11-23 15:04:32,784 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,784 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/visitor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,785 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/postprocess.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,785 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/introspection.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,786 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,787 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/ast/printer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/ast
+2026-11-23 15:04:32,787 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/msetup.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,788 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/build.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,788 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/munstable_coredata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,789 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/envconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,790 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/optinterpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,792 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mdist.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,793 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mtest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,793 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mesonlib.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,794 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/templates
+2026-11-23 15:04:32,795 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/objcpptemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,796 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/cpptemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,796 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/dlangtemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,797 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/javatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,797 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/ctemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,798 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/cudatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,798 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/sampleimpl.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,799 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/fortrantemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,799 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/samplefactory.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,800 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/mesontemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,800 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/objctemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,801 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,801 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/cstemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,802 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/valatemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,802 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/templates/rusttemplates.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/templates
+2026-11-23 15:04:32,803 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/programs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,803 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/minit.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,804 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/cargo
+2026-11-23 15:04:32,804 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/manifest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,805 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/cfg.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,805 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,806 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/builder.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,807 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/toml.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,808 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/version.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,808 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/raw.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,810 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cargo/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cargo
+2026-11-23 15:04:32,810 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmdline.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,811 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/scripts
+2026-11-23 15:04:32,811 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/clippy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,811 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/cleantrees.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,812 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/cmd_or_ps.ps1 -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,812 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/meson_exe.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,812 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/gettext.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,813 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/rustdoc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,813 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/externalproject.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,813 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/test_loaded_modules.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,814 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/regen_checker.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,815 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/cmake_run_ctgt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,815 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/run_tool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,815 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/tags.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,816 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/delwithsuffix.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,816 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/pycompile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,817 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/env2mfile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,817 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/gtkdochelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,818 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/vcstagger.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,818 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/copy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,819 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/coverage.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,819 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/depfixer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,820 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/rc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,820 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/python_info.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,821 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/symbolextractor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,821 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/dirchanger.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,821 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/scanbuild.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,822 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/clangtidy.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,822 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,823 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/uninstall.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,823 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/itstool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,823 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/hotdochelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,824 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/depaccumulate.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,824 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/pickle_env.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,825 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/msgfmthelper.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,825 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/yasm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,826 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/reprotest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,826 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/clangformat.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,826 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/scripts/depscan.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/scripts
+2026-11-23 15:04:32,827 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/interpreter
+2026-11-23 15:04:32,827 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/decorators.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,828 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/interpreterobjects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,828 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,828 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/dependencyfallbacks.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,829 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/kwargs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,831 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/mesonmain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,832 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/compiler.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,834 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,835 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/range.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,835 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/dict.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,836 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/integer.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,836 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/array.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,837 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,837 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/string.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,838 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/primitives/boolean.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter/primitives
+2026-11-23 15:04:32,838 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,839 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreter/type_checking.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreter
+2026-11-23 15:04:32,839 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mesondata.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,840 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/dependencies
+2026-11-23 15:04:32,840 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/cmake.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,841 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/factory.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,841 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/platform.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,842 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/hdf5.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,843 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/framework.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,843 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/dev.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,844 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/dependencies/data
+2026-11-23 15:04:32,845 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data/CMakePathInfo.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies/data
+2026-11-23 15:04:32,845 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data/CMakeLists.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies/data
+2026-11-23 15:04:32,846 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies/data
+2026-11-23 15:04:32,846 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/data/CMakeListsLLVM.txt -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies/data
+2026-11-23 15:04:32,847 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/boost.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,848 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/mpi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,848 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/ui.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,849 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/base.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,849 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/qt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,850 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/pkgconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,850 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/configtool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,851 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/dub.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,852 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,852 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/scalapack.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,853 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,854 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/misc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,855 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,857 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/coarrays.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,858 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/dependencies/python.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/dependencies
+2026-11-23 15:04:32,859 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/machinefile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,860 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/wrap
+2026-11-23 15:04:32,860 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap/wraptool.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/wrap
+2026-11-23 15:04:32,861 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/wrap
+2026-11-23 15:04:32,862 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/wrap/wrap.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/wrap
+2026-11-23 15:04:32,863 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/_pathlib.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,864 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mcompile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,864 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/linkers
+2026-11-23 15:04:32,865 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers/linkers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/linkers
+2026-11-23 15:04:32,865 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers/base.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/linkers
+2026-11-23 15:04:32,866 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/linkers
+2026-11-23 15:04:32,866 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/linkers/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/linkers
+2026-11-23 15:04:32,867 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/rewriter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,867 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/minstall.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,868 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mintro.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,869 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mesonmain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,869 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/depfile.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,870 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mlog.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,870 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/utils
+2026-11-23 15:04:32,871 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils/platform.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/utils
+2026-11-23 15:04:32,871 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils/vsenv.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/utils
+2026-11-23 15:04:32,871 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils/core.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/utils
+2026-11-23 15:04:32,872 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils/universal.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/utils
+2026-11-23 15:04:32,873 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/utils/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/utils
+2026-11-23 15:04:32,874 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/environment.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,874 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/options.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,875 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/cmake
+2026-11-23 15:04:32,875 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/fileapi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,876 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/cmake/data
+2026-11-23 15:04:32,876 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/data/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake/data
+2026-11-23 15:04:32,877 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/data/preload.cmake -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake/data
+2026-11-23 15:04:32,878 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/interpreter.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,878 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/executor.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,879 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/generator.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,879 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/tracetargets.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,880 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,880 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/toolchain.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,880 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/common.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,881 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/cmake/traceparser.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/cmake
+2026-11-23 15:04:32,881 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/compilers
+2026-11-23 15:04:32,881 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/c.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,882 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/java.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,882 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/cpp.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,882 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/swift.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,883 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/objc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,883 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/d.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,884 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/c_function_attributes.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,884 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/compilers/mixins
+2026-11-23 15:04:32,884 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/clike.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,885 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/pgi.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,885 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/gnu.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,886 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/metrowerks.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,886 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/ccrx.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,887 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/emscripten.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,887 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/clang.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,887 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/intel.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,888 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/elbrus.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,888 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/visualstudio.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,889 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/ti.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,889 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/tasking.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,890 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,890 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/compcert.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,890 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/microchip.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,891 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/apple.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,891 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/islinker.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,892 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/mixins/arm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers/mixins
+2026-11-23 15:04:32,892 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/asm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,892 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/fortran.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,893 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/cs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,893 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/vala.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,893 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,894 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/compilers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,894 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/detect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,894 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,895 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/rust.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,895 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/objcpp.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,896 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/compilers/cython.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/compilers
+2026-11-23 15:04:32,896 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/msubprojects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,896 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,897 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/arglist.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,897 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/modules
+2026-11-23 15:04:32,897 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/gnome.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,898 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/cmake.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,898 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/i18n.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,898 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/java.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,899 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/windows.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,899 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/wayland.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,900 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/qt4.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,900 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/snippets.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,900 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/qt6.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,901 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/fs.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,901 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/simd.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,901 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/codegen.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,902 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/pkgconfig.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,902 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/hotdoc.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,903 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/keyval.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,903 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/external_project.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,903 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/modtest.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,903 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,904 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/_qt.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,904 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/python3.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,905 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/qt5.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,905 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/cuda.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,905 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/sourceset.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,906 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/dlang.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,906 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/icestorm.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,907 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/rust.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,907 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/modules/python.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/modules
+2026-11-23 15:04:32,908 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/tooldetect.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,908 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mconf.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,908 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/mesonbuild/interpreterbase
+2026-11-23 15:04:32,909 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/decorators.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,909 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/interpreterbase.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,909 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/disabler.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,910 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/exceptions.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,910 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/_unholder.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,910 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/baseobjects.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,911 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/__init__.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,911 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/helpers.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,911 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/interpreterbase/operator.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild/interpreterbase
+2026-11-23 15:04:32,912 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/_typing.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,912 root INFO copying /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/lib/mesonbuild/mformat.py -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./mesonbuild
+2026-11-23 15:04:32,913 root WARNING warning: install_lib: byte-compiling is disabled, skipping.
+
+2026-11-23 15:04:32,913 root INFO running install_data
+2026-11-23 15:04:32,926 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.data/data
+2026-11-23 15:04:32,926 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.data/data/share/man/man1
+2026-11-23 15:04:32,927 root INFO copying man/meson.1 -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.data/data/share/man/man1
+2026-11-23 15:04:32,927 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.data/data/share/polkit-1/actions
+2026-11-23 15:04:32,927 root INFO copying data/com.mesonbuild.install.policy -&gt; /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.data/data/share/polkit-1/actions
+2026-11-23 15:04:32,928 root INFO running install_egg_info
+2026-11-23 15:04:32,941 root INFO running egg_info
+2026-11-23 15:04:32,953 root INFO writing meson.egg-info/PKG-INFO
+2026-11-23 15:04:32,955 root INFO writing dependency_links to meson.egg-info/dependency_links.txt
+2026-11-23 15:04:32,956 root INFO writing entry points to meson.egg-info/entry_points.txt
+2026-11-23 15:04:32,958 root INFO writing requirements to meson.egg-info/requires.txt
+2026-11-23 15:04:32,958 root INFO writing top-level names to meson.egg-info/top_level.txt
+2026-11-23 15:04:33,190 root INFO reading manifest file 'meson.egg-info/SOURCES.txt'
+2026-11-23 15:04:33,263 root INFO reading manifest template 'MANIFEST.in'
+2026-11-23 15:04:33,436 root INFO adding license file 'COPYING'
+2026-11-23 15:04:33,502 root INFO writing manifest file 'meson.egg-info/SOURCES.txt'
+2026-11-23 15:04:33,504 root INFO Copying meson.egg-info to /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/./meson-1.12.1-py3.14.egg-info
+2026-11-23 15:04:33,507 root INFO running install_scripts
+2026-11-23 15:04:33,511 root INFO creating /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel/meson-1.12.1.dist-info/WHEEL
+2026-11-23 15:04:33,512 wheel INFO creating '/var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/wheel/.tmp-xjcioztf/meson-1.12.1-py3-none-any.whl' and adding '/var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel' to it
+2026-11-23 15:04:33,514 wheel INFO adding 'meson-1.12.1.data/data/share/man/man1/meson.1'
+2026-11-23 15:04:33,515 wheel INFO adding 'meson-1.12.1.data/data/share/polkit-1/actions/com.mesonbuild.install.policy'
+2026-11-23 15:04:33,515 wheel INFO adding 'meson-1.12.1.dist-info/licenses/COPYING'
+2026-11-23 15:04:33,516 wheel INFO adding 'mesonbuild/__init__.py'
+2026-11-23 15:04:33,517 wheel INFO adding 'mesonbuild/_pathlib.py'
+2026-11-23 15:04:33,517 wheel INFO adding 'mesonbuild/_typing.py'
+2026-11-23 15:04:33,518 wheel INFO adding 'mesonbuild/arglist.py'
+2026-11-23 15:04:33,518 wheel INFO adding 'mesonbuild/build.py'
+2026-11-23 15:04:33,520 wheel INFO adding 'mesonbuild/cmdline.py'
+2026-11-23 15:04:33,520 wheel INFO adding 'mesonbuild/coredata.py'
+2026-11-23 15:04:33,521 wheel INFO adding 'mesonbuild/depfile.py'
+2026-11-23 15:04:33,521 wheel INFO adding 'mesonbuild/envconfig.py'
+2026-11-23 15:04:33,522 wheel INFO adding 'mesonbuild/environment.py'
+2026-11-23 15:04:33,523 wheel INFO adding 'mesonbuild/machinefile.py'
+2026-11-23 15:04:33,524 wheel INFO adding 'mesonbuild/mcompile.py'
+2026-11-23 15:04:33,525 wheel INFO adding 'mesonbuild/mconf.py'
+2026-11-23 15:04:33,525 wheel INFO adding 'mesonbuild/mdevenv.py'
+2026-11-23 15:04:33,525 wheel INFO adding 'mesonbuild/mdist.py'
+2026-11-23 15:04:33,526 wheel INFO adding 'mesonbuild/mesondata.py'
+2026-11-23 15:04:33,526 wheel INFO adding 'mesonbuild/mesonlib.py'
+2026-11-23 15:04:33,527 wheel INFO adding 'mesonbuild/mesonmain.py'
+2026-11-23 15:04:33,527 wheel INFO adding 'mesonbuild/mformat.py'
+2026-11-23 15:04:33,527 wheel INFO adding 'mesonbuild/minit.py'
+2026-11-23 15:04:33,528 wheel INFO adding 'mesonbuild/minstall.py'
+2026-11-23 15:04:33,529 wheel INFO adding 'mesonbuild/mintro.py'
+2026-11-23 15:04:33,530 wheel INFO adding 'mesonbuild/mlog.py'
+2026-11-23 15:04:33,530 wheel INFO adding 'mesonbuild/mparser.py'
+2026-11-23 15:04:33,531 wheel INFO adding 'mesonbuild/msetup.py'
+2026-11-23 15:04:33,532 wheel INFO adding 'mesonbuild/msubprojects.py'
+2026-11-23 15:04:33,533 wheel INFO adding 'mesonbuild/mtest.py'
+2026-11-23 15:04:33,534 wheel INFO adding 'mesonbuild/munstable_coredata.py'
+2026-11-23 15:04:33,534 wheel INFO adding 'mesonbuild/optinterpreter.py'
+2026-11-23 15:04:33,535 wheel INFO adding 'mesonbuild/options.py'
+2026-11-23 15:04:33,535 wheel INFO adding 'mesonbuild/programs.py'
+2026-11-23 15:04:33,535 wheel INFO adding 'mesonbuild/rewriter.py'
+2026-11-23 15:04:33,536 wheel INFO adding 'mesonbuild/tooldetect.py'
+2026-11-23 15:04:33,537 wheel INFO adding 'mesonbuild/ast/__init__.py'
+2026-11-23 15:04:33,537 wheel INFO adding 'mesonbuild/ast/interpreter.py'
+2026-11-23 15:04:33,538 wheel INFO adding 'mesonbuild/ast/introspection.py'
+2026-11-23 15:04:33,539 wheel INFO adding 'mesonbuild/ast/postprocess.py'
+2026-11-23 15:04:33,539 wheel INFO adding 'mesonbuild/ast/printer.py'
+2026-11-23 15:04:33,539 wheel INFO adding 'mesonbuild/ast/visitor.py'
+2026-11-23 15:04:33,540 wheel INFO adding 'mesonbuild/backend/__init__.py'
+2026-11-23 15:04:33,540 wheel INFO adding 'mesonbuild/backend/backends.py'
+2026-11-23 15:04:33,541 wheel INFO adding 'mesonbuild/backend/ninjabackend.py'
+2026-11-23 15:04:33,542 wheel INFO adding 'mesonbuild/backend/nonebackend.py'
+2026-11-23 15:04:33,543 wheel INFO adding 'mesonbuild/backend/vs2010backend.py'
+2026-11-23 15:04:33,543 wheel INFO adding 'mesonbuild/backend/vs2012backend.py'
+2026-11-23 15:04:33,543 wheel INFO adding 'mesonbuild/backend/vs2013backend.py'
+2026-11-23 15:04:33,544 wheel INFO adding 'mesonbuild/backend/vs2015backend.py'
+2026-11-23 15:04:33,544 wheel INFO adding 'mesonbuild/backend/vs2017backend.py'
+2026-11-23 15:04:33,544 wheel INFO adding 'mesonbuild/backend/vs2019backend.py'
+2026-11-23 15:04:33,544 wheel INFO adding 'mesonbuild/backend/vs2022backend.py'
+2026-11-23 15:04:33,545 wheel INFO adding 'mesonbuild/backend/vs2026backend.py'
+2026-11-23 15:04:33,545 wheel INFO adding 'mesonbuild/backend/xcodebackend.py'
+2026-11-23 15:04:33,546 wheel INFO adding 'mesonbuild/cargo/__init__.py'
+2026-11-23 15:04:33,547 wheel INFO adding 'mesonbuild/cargo/builder.py'
+2026-11-23 15:04:33,547 wheel INFO adding 'mesonbuild/cargo/cfg.py'
+2026-11-23 15:04:33,548 wheel INFO adding 'mesonbuild/cargo/interpreter.py'
+2026-11-23 15:04:33,549 wheel INFO adding 'mesonbuild/cargo/manifest.py'
+2026-11-23 15:04:33,549 wheel INFO adding 'mesonbuild/cargo/raw.py'
+2026-11-23 15:04:33,550 wheel INFO adding 'mesonbuild/cargo/toml.py'
+2026-11-23 15:04:33,550 wheel INFO adding 'mesonbuild/cargo/version.py'
+2026-11-23 15:04:33,551 wheel INFO adding 'mesonbuild/cmake/__init__.py'
+2026-11-23 15:04:33,551 wheel INFO adding 'mesonbuild/cmake/common.py'
+2026-11-23 15:04:33,551 wheel INFO adding 'mesonbuild/cmake/executor.py'
+2026-11-23 15:04:33,551 wheel INFO adding 'mesonbuild/cmake/fileapi.py'
+2026-11-23 15:04:33,552 wheel INFO adding 'mesonbuild/cmake/generator.py'
+2026-11-23 15:04:33,552 wheel INFO adding 'mesonbuild/cmake/interpreter.py'
+2026-11-23 15:04:33,553 wheel INFO adding 'mesonbuild/cmake/toolchain.py'
+2026-11-23 15:04:33,553 wheel INFO adding 'mesonbuild/cmake/traceparser.py'
+2026-11-23 15:04:33,553 wheel INFO adding 'mesonbuild/cmake/tracetargets.py'
+2026-11-23 15:04:33,554 wheel INFO adding 'mesonbuild/cmake/data/__init__.py'
+2026-11-23 15:04:33,554 wheel INFO adding 'mesonbuild/cmake/data/preload.cmake'
+2026-11-23 15:04:33,554 wheel INFO adding 'mesonbuild/compilers/__init__.py'
+2026-11-23 15:04:33,555 wheel INFO adding 'mesonbuild/compilers/asm.py'
+2026-11-23 15:04:33,555 wheel INFO adding 'mesonbuild/compilers/c.py'
+2026-11-23 15:04:33,555 wheel INFO adding 'mesonbuild/compilers/c_function_attributes.py'
+2026-11-23 15:04:33,556 wheel INFO adding 'mesonbuild/compilers/compilers.py'
+2026-11-23 15:04:33,556 wheel INFO adding 'mesonbuild/compilers/cpp.py'
+2026-11-23 15:04:33,557 wheel INFO adding 'mesonbuild/compilers/cs.py'
+2026-11-23 15:04:33,557 wheel INFO adding 'mesonbuild/compilers/cuda.py'
+2026-11-23 15:04:33,557 wheel INFO adding 'mesonbuild/compilers/cython.py'
+2026-11-23 15:04:33,558 wheel INFO adding 'mesonbuild/compilers/d.py'
+2026-11-23 15:04:33,558 wheel INFO adding 'mesonbuild/compilers/detect.py'
+2026-11-23 15:04:33,559 wheel INFO adding 'mesonbuild/compilers/fortran.py'
+2026-11-23 15:04:33,559 wheel INFO adding 'mesonbuild/compilers/java.py'
+2026-11-23 15:04:33,560 wheel INFO adding 'mesonbuild/compilers/objc.py'
+2026-11-23 15:04:33,560 wheel INFO adding 'mesonbuild/compilers/objcpp.py'
+2026-11-23 15:04:33,560 wheel INFO adding 'mesonbuild/compilers/rust.py'
+2026-11-23 15:04:33,561 wheel INFO adding 'mesonbuild/compilers/swift.py'
+2026-11-23 15:04:33,561 wheel INFO adding 'mesonbuild/compilers/vala.py'
+2026-11-23 15:04:33,561 wheel INFO adding 'mesonbuild/compilers/mixins/__init__.py'
+2026-11-23 15:04:33,561 wheel INFO adding 'mesonbuild/compilers/mixins/apple.py'
+2026-11-23 15:04:33,562 wheel INFO adding 'mesonbuild/compilers/mixins/arm.py'
+2026-11-23 15:04:33,562 wheel INFO adding 'mesonbuild/compilers/mixins/ccrx.py'
+2026-11-23 15:04:33,563 wheel INFO adding 'mesonbuild/compilers/mixins/clang.py'
+2026-11-23 15:04:33,563 wheel INFO adding 'mesonbuild/compilers/mixins/clike.py'
+2026-11-23 15:04:33,564 wheel INFO adding 'mesonbuild/compilers/mixins/compcert.py'
+2026-11-23 15:04:33,565 wheel INFO adding 'mesonbuild/compilers/mixins/elbrus.py'
+2026-11-23 15:04:33,565 wheel INFO adding 'mesonbuild/compilers/mixins/emscripten.py'
+2026-11-23 15:04:33,566 wheel INFO adding 'mesonbuild/compilers/mixins/gnu.py'
+2026-11-23 15:04:33,566 wheel INFO adding 'mesonbuild/compilers/mixins/intel.py'
+2026-11-23 15:04:33,567 wheel INFO adding 'mesonbuild/compilers/mixins/islinker.py'
+2026-11-23 15:04:33,568 wheel INFO adding 'mesonbuild/compilers/mixins/metrowerks.py'
+2026-11-23 15:04:33,568 wheel INFO adding 'mesonbuild/compilers/mixins/microchip.py'
+2026-11-23 15:04:33,569 wheel INFO adding 'mesonbuild/compilers/mixins/pgi.py'
+2026-11-23 15:04:33,569 wheel INFO adding 'mesonbuild/compilers/mixins/tasking.py'
+2026-11-23 15:04:33,569 wheel INFO adding 'mesonbuild/compilers/mixins/ti.py'
+2026-11-23 15:04:33,569 wheel INFO adding 'mesonbuild/compilers/mixins/visualstudio.py'
+2026-11-23 15:04:33,570 wheel INFO adding 'mesonbuild/dependencies/__init__.py'
+2026-11-23 15:04:33,570 wheel INFO adding 'mesonbuild/dependencies/base.py'
+2026-11-23 15:04:33,571 wheel INFO adding 'mesonbuild/dependencies/boost.py'
+2026-11-23 15:04:33,572 wheel INFO adding 'mesonbuild/dependencies/cmake.py'
+2026-11-23 15:04:33,574 wheel INFO adding 'mesonbuild/dependencies/coarrays.py'
+2026-11-23 15:04:33,574 wheel INFO adding 'mesonbuild/dependencies/configtool.py'
+2026-11-23 15:04:33,576 wheel INFO adding 'mesonbuild/dependencies/cuda.py'
+2026-11-23 15:04:33,577 wheel INFO adding 'mesonbuild/dependencies/detect.py'
+2026-11-23 15:04:33,577 wheel INFO adding 'mesonbuild/dependencies/dev.py'
+2026-11-23 15:04:33,578 wheel INFO adding 'mesonbuild/dependencies/dub.py'
+2026-11-23 15:04:33,578 wheel INFO adding 'mesonbuild/dependencies/factory.py'
+2026-11-23 15:04:33,579 wheel INFO adding 'mesonbuild/dependencies/framework.py'
+2026-11-23 15:04:33,579 wheel INFO adding 'mesonbuild/dependencies/hdf5.py'
+2026-11-23 15:04:33,580 wheel INFO adding 'mesonbuild/dependencies/misc.py'
+2026-11-23 15:04:33,581 wheel INFO adding 'mesonbuild/dependencies/mpi.py'
+2026-11-23 15:04:33,582 wheel INFO adding 'mesonbuild/dependencies/pkgconfig.py'
+2026-11-23 15:04:33,582 wheel INFO adding 'mesonbuild/dependencies/platform.py'
+2026-11-23 15:04:33,583 wheel INFO adding 'mesonbuild/dependencies/python.py'
+2026-11-23 15:04:33,584 wheel INFO adding 'mesonbuild/dependencies/qt.py'
+2026-11-23 15:04:33,585 wheel INFO adding 'mesonbuild/dependencies/scalapack.py'
+2026-11-23 15:04:33,587 wheel INFO adding 'mesonbuild/dependencies/ui.py'
+2026-11-23 15:04:33,588 wheel INFO adding 'mesonbuild/dependencies/data/CMakeLists.txt'
+2026-11-23 15:04:33,590 wheel INFO adding 'mesonbuild/dependencies/data/CMakeListsLLVM.txt'
+2026-11-23 15:04:33,591 wheel INFO adding 'mesonbuild/dependencies/data/CMakePathInfo.txt'
+2026-11-23 15:04:33,592 wheel INFO adding 'mesonbuild/dependencies/data/__init__.py'
+2026-11-23 15:04:33,593 wheel INFO adding 'mesonbuild/interpreter/__init__.py'
+2026-11-23 15:04:33,593 wheel INFO adding 'mesonbuild/interpreter/compiler.py'
+2026-11-23 15:04:33,594 wheel INFO adding 'mesonbuild/interpreter/decorators.py'
+2026-11-23 15:04:33,595 wheel INFO adding 'mesonbuild/interpreter/dependencyfallbacks.py'
+2026-11-23 15:04:33,596 wheel INFO adding 'mesonbuild/interpreter/interpreter.py'
+2026-11-23 15:04:33,598 wheel INFO adding 'mesonbuild/interpreter/interpreterobjects.py'
+2026-11-23 15:04:33,599 wheel INFO adding 'mesonbuild/interpreter/kwargs.py'
+2026-11-23 15:04:33,600 wheel INFO adding 'mesonbuild/interpreter/mesonmain.py'
+2026-11-23 15:04:33,601 wheel INFO adding 'mesonbuild/interpreter/type_checking.py'
+2026-11-23 15:04:33,601 wheel INFO adding 'mesonbuild/interpreter/primitives/__init__.py'
+2026-11-23 15:04:33,602 wheel INFO adding 'mesonbuild/interpreter/primitives/array.py'
+2026-11-23 15:04:33,602 wheel INFO adding 'mesonbuild/interpreter/primitives/boolean.py'
+2026-11-23 15:04:33,603 wheel INFO adding 'mesonbuild/interpreter/primitives/dict.py'
+2026-11-23 15:04:33,604 wheel INFO adding 'mesonbuild/interpreter/primitives/integer.py'
+2026-11-23 15:04:33,605 wheel INFO adding 'mesonbuild/interpreter/primitives/range.py'
+2026-11-23 15:04:33,606 wheel INFO adding 'mesonbuild/interpreter/primitives/string.py'
+2026-11-23 15:04:33,607 wheel INFO adding 'mesonbuild/interpreterbase/__init__.py'
+2026-11-23 15:04:33,607 wheel INFO adding 'mesonbuild/interpreterbase/_unholder.py'
+2026-11-23 15:04:33,607 wheel INFO adding 'mesonbuild/interpreterbase/baseobjects.py'
+2026-11-23 15:04:33,609 wheel INFO adding 'mesonbuild/interpreterbase/decorators.py'
+2026-11-23 15:04:33,609 wheel INFO adding 'mesonbuild/interpreterbase/disabler.py'
+2026-11-23 15:04:33,610 wheel INFO adding 'mesonbuild/interpreterbase/exceptions.py'
+2026-11-23 15:04:33,610 wheel INFO adding 'mesonbuild/interpreterbase/helpers.py'
+2026-11-23 15:04:33,611 wheel INFO adding 'mesonbuild/interpreterbase/interpreterbase.py'
+2026-11-23 15:04:33,611 wheel INFO adding 'mesonbuild/interpreterbase/operator.py'
+2026-11-23 15:04:33,611 wheel INFO adding 'mesonbuild/linkers/__init__.py'
+2026-11-23 15:04:33,612 wheel INFO adding 'mesonbuild/linkers/base.py'
+2026-11-23 15:04:33,612 wheel INFO adding 'mesonbuild/linkers/detect.py'
+2026-11-23 15:04:33,612 wheel INFO adding 'mesonbuild/linkers/linkers.py'
+2026-11-23 15:04:33,613 wheel INFO adding 'mesonbuild/modules/__init__.py'
+2026-11-23 15:04:33,613 wheel INFO adding 'mesonbuild/modules/_qt.py'
+2026-11-23 15:04:33,614 wheel INFO adding 'mesonbuild/modules/cmake.py'
+2026-11-23 15:04:33,615 wheel INFO adding 'mesonbuild/modules/codegen.py'
+2026-11-23 15:04:33,615 wheel INFO adding 'mesonbuild/modules/cuda.py'
+2026-11-23 15:04:33,616 wheel INFO adding 'mesonbuild/modules/dlang.py'
+2026-11-23 15:04:33,616 wheel INFO adding 'mesonbuild/modules/external_project.py'
+2026-11-23 15:04:33,617 wheel INFO adding 'mesonbuild/modules/fs.py'
+2026-11-23 15:04:33,617 wheel INFO adding 'mesonbuild/modules/gnome.py'
+2026-11-23 15:04:33,619 wheel INFO adding 'mesonbuild/modules/hotdoc.py'
+2026-11-23 15:04:33,619 wheel INFO adding 'mesonbuild/modules/i18n.py'
+2026-11-23 15:04:33,619 wheel INFO adding 'mesonbuild/modules/icestorm.py'
+2026-11-23 15:04:33,620 wheel INFO adding 'mesonbuild/modules/java.py'
+2026-11-23 15:04:33,620 wheel INFO adding 'mesonbuild/modules/keyval.py'
+2026-11-23 15:04:33,620 wheel INFO adding 'mesonbuild/modules/modtest.py'
+2026-11-23 15:04:33,620 wheel INFO adding 'mesonbuild/modules/pkgconfig.py'
+2026-11-23 15:04:33,621 wheel INFO adding 'mesonbuild/modules/python.py'
+2026-11-23 15:04:33,621 wheel INFO adding 'mesonbuild/modules/python3.py'
+2026-11-23 15:04:33,622 wheel INFO adding 'mesonbuild/modules/qt4.py'
+2026-11-23 15:04:33,622 wheel INFO adding 'mesonbuild/modules/qt5.py'
+2026-11-23 15:04:33,623 wheel INFO adding 'mesonbuild/modules/qt6.py'
+2026-11-23 15:04:33,623 wheel INFO adding 'mesonbuild/modules/rust.py'
+2026-11-23 15:04:33,624 wheel INFO adding 'mesonbuild/modules/simd.py'
+2026-11-23 15:04:33,625 wheel INFO adding 'mesonbuild/modules/snippets.py'
+2026-11-23 15:04:33,625 wheel INFO adding 'mesonbuild/modules/sourceset.py'
+2026-11-23 15:04:33,625 wheel INFO adding 'mesonbuild/modules/wayland.py'
+2026-11-23 15:04:33,626 wheel INFO adding 'mesonbuild/modules/windows.py'
+2026-11-23 15:04:33,626 wheel INFO adding 'mesonbuild/scripts/__init__.py'
+2026-11-23 15:04:33,627 wheel INFO adding 'mesonbuild/scripts/clangformat.py'
+2026-11-23 15:04:33,627 wheel INFO adding 'mesonbuild/scripts/clangtidy.py'
+2026-11-23 15:04:33,628 wheel INFO adding 'mesonbuild/scripts/cleantrees.py'
+2026-11-23 15:04:33,628 wheel INFO adding 'mesonbuild/scripts/clippy.py'
+2026-11-23 15:04:33,628 wheel INFO adding 'mesonbuild/scripts/cmake_run_ctgt.py'
+2026-11-23 15:04:33,629 wheel INFO adding 'mesonbuild/scripts/cmd_or_ps.ps1'
+2026-11-23 15:04:33,629 wheel INFO adding 'mesonbuild/scripts/copy.py'
+2026-11-23 15:04:33,630 wheel INFO adding 'mesonbuild/scripts/coverage.py'
+2026-11-23 15:04:33,630 wheel INFO adding 'mesonbuild/scripts/delwithsuffix.py'
+2026-11-23 15:04:33,631 wheel INFO adding 'mesonbuild/scripts/depaccumulate.py'
+2026-11-23 15:04:33,631 wheel INFO adding 'mesonbuild/scripts/depfixer.py'
+2026-11-23 15:04:33,632 wheel INFO adding 'mesonbuild/scripts/depscan.py'
+2026-11-23 15:04:33,632 wheel INFO adding 'mesonbuild/scripts/dirchanger.py'
+2026-11-23 15:04:33,633 wheel INFO adding 'mesonbuild/scripts/env2mfile.py'
+2026-11-23 15:04:33,633 wheel INFO adding 'mesonbuild/scripts/externalproject.py'
+2026-11-23 15:04:33,633 wheel INFO adding 'mesonbuild/scripts/gettext.py'
+2026-11-23 15:04:33,634 wheel INFO adding 'mesonbuild/scripts/gtkdochelper.py'
+2026-11-23 15:04:33,634 wheel INFO adding 'mesonbuild/scripts/hotdochelper.py'
+2026-11-23 15:04:33,634 wheel INFO adding 'mesonbuild/scripts/itstool.py'
+2026-11-23 15:04:33,634 wheel INFO adding 'mesonbuild/scripts/meson_exe.py'
+2026-11-23 15:04:33,635 wheel INFO adding 'mesonbuild/scripts/msgfmthelper.py'
+2026-11-23 15:04:33,635 wheel INFO adding 'mesonbuild/scripts/pickle_env.py'
+2026-11-23 15:04:33,635 wheel INFO adding 'mesonbuild/scripts/pycompile.py'
+2026-11-23 15:04:33,635 wheel INFO adding 'mesonbuild/scripts/python_info.py'
+2026-11-23 15:04:33,636 wheel INFO adding 'mesonbuild/scripts/rc.py'
+2026-11-23 15:04:33,636 wheel INFO adding 'mesonbuild/scripts/regen_checker.py'
+2026-11-23 15:04:33,637 wheel INFO adding 'mesonbuild/scripts/reprotest.py'
+2026-11-23 15:04:33,637 wheel INFO adding 'mesonbuild/scripts/run_tool.py'
+2026-11-23 15:04:33,638 wheel INFO adding 'mesonbuild/scripts/rustdoc.py'
+2026-11-23 15:04:33,639 wheel INFO adding 'mesonbuild/scripts/scanbuild.py'
+2026-11-23 15:04:33,640 wheel INFO adding 'mesonbuild/scripts/symbolextractor.py'
+2026-11-23 15:04:33,641 wheel INFO adding 'mesonbuild/scripts/tags.py'
+2026-11-23 15:04:33,641 wheel INFO adding 'mesonbuild/scripts/test_loaded_modules.py'
+2026-11-23 15:04:33,641 wheel INFO adding 'mesonbuild/scripts/uninstall.py'
+2026-11-23 15:04:33,642 wheel INFO adding 'mesonbuild/scripts/vcstagger.py'
+2026-11-23 15:04:33,643 wheel INFO adding 'mesonbuild/scripts/yasm.py'
+2026-11-23 15:04:33,643 wheel INFO adding 'mesonbuild/templates/__init__.py'
+2026-11-23 15:04:33,643 wheel INFO adding 'mesonbuild/templates/cpptemplates.py'
+2026-11-23 15:04:33,643 wheel INFO adding 'mesonbuild/templates/cstemplates.py'
+2026-11-23 15:04:33,644 wheel INFO adding 'mesonbuild/templates/ctemplates.py'
+2026-11-23 15:04:33,644 wheel INFO adding 'mesonbuild/templates/cudatemplates.py'
+2026-11-23 15:04:33,644 wheel INFO adding 'mesonbuild/templates/dlangtemplates.py'
+2026-11-23 15:04:33,645 wheel INFO adding 'mesonbuild/templates/fortrantemplates.py'
+2026-11-23 15:04:33,645 wheel INFO adding 'mesonbuild/templates/javatemplates.py'
+2026-11-23 15:04:33,645 wheel INFO adding 'mesonbuild/templates/mesontemplates.py'
+2026-11-23 15:04:33,646 wheel INFO adding 'mesonbuild/templates/objcpptemplates.py'
+2026-11-23 15:04:33,646 wheel INFO adding 'mesonbuild/templates/objctemplates.py'
+2026-11-23 15:04:33,646 wheel INFO adding 'mesonbuild/templates/rusttemplates.py'
+2026-11-23 15:04:33,646 wheel INFO adding 'mesonbuild/templates/samplefactory.py'
+2026-11-23 15:04:33,647 wheel INFO adding 'mesonbuild/templates/sampleimpl.py'
+2026-11-23 15:04:33,647 wheel INFO adding 'mesonbuild/templates/valatemplates.py'
+2026-11-23 15:04:33,647 wheel INFO adding 'mesonbuild/utils/__init__.py'
+2026-11-23 15:04:33,647 wheel INFO adding 'mesonbuild/utils/core.py'
+2026-11-23 15:04:33,648 wheel INFO adding 'mesonbuild/utils/platform.py'
+2026-11-23 15:04:33,648 wheel INFO adding 'mesonbuild/utils/universal.py'
+2026-11-23 15:04:33,649 wheel INFO adding 'mesonbuild/utils/vsenv.py'
+2026-11-23 15:04:33,649 wheel INFO adding 'mesonbuild/wrap/__init__.py'
+2026-11-23 15:04:33,649 wheel INFO adding 'mesonbuild/wrap/wrap.py'
+2026-11-23 15:04:33,650 wheel INFO adding 'mesonbuild/wrap/wraptool.py'
+2026-11-23 15:04:33,650 wheel INFO adding 'meson-1.12.1.dist-info/METADATA'
+2026-11-23 15:04:33,650 wheel INFO adding 'meson-1.12.1.dist-info/WHEEL'
+2026-11-23 15:04:33,651 wheel INFO adding 'meson-1.12.1.dist-info/entry_points.txt'
+2026-11-23 15:04:33,651 wheel INFO adding 'meson-1.12.1.dist-info/top_level.txt'
+2026-11-23 15:04:33,652 wheel INFO adding 'meson-1.12.1.dist-info/RECORD'
+2026-11-23 15:04:33,653 root INFO removing /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/build0/bdist.linux-x86_64/wheel
+2026-11-23 15:04:33,677 gpep517 INFO The backend produced /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/wheel/meson-1.12.1-py3-none-any.whl
+ <span class="ansi32">*</span>   Installing meson-1.12.1-py3-none-any.whl to /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/install
+python3.14 -m gpep517 install-wheel --destdir=/var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/install --interpreter=/usr/bin/python3.14 --prefix=/usr --optimize=all /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/wheel/meson-1.12.1-py3-none-any.whl --verify-tags
+2026-11-23 15:04:34,041 gpep517 INFO Installing /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/wheel/meson-1.12.1-py3-none-any.whl into /var/tmp/portage/dev-build/meson-1.12.1/work/meson-1.12.1-python3_14/install
+2026-11-23 15:04:37,172 gpep517 INFO Installation complete
+ <span class="ansi32">*</span> Checking whether python3_15 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi31">!!</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Checking whether python3_14 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Using python3.14 in global scope
+ <span class="ansi32">*</span> python3_14: running distutils-r1_run_phase python_compile_all
+&gt;&gt;&gt; Source compiled.
+ <span class="ansi32">*</span> Skipping make test/check due to ebuild restriction.
+&gt;&gt;&gt; Test phase [disabled because of RESTRICT=test]: dev-build/meson-1.12.1
+
+&gt;&gt;&gt; Install dev-build/meson-1.12.1 into /var/tmp/portage/dev-build/meson-1.12.1/image
+ <span class="ansi32">*</span> python3_14: running distutils-r1_run_phase distutils-r1_python_install
+ <span class="ansi32">*</span> Checking whether python3_15 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi31">!!</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Checking whether python3_14 is suitable ...
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+  <span class="ansi1 ansi34">[ </span><span class="ansi1 ansi32">ok</span><span class="ansi1 ansi34"> ]</span>
+ <span class="ansi32">*</span> Using python3.14 in global scope
+ <span class="ansi32">*</span> python3_14: running distutils-r1_run_phase python_install_all
+&gt;&gt;&gt; Completed installing dev-build/meson-1.12.1 into /var/tmp/portage/dev-build/meson-1.12.1/image
+
+ <span class="ansi32">*</span> Final size of build directory: 42648 KiB (41.6 MiB)
+ <span class="ansi32">*</span> Final size of installed tree:  25380 KiB (24.7 MiB)
+
+<span class="ansi33"> * </span>QA Notice: setuptools warnings detected:
+<span class="ansi33"> * </span>
+<span class="ansi33"> * </span>	License classifiers are deprecated.
+ <span class="ansi32">*</span> Verifying compiled files for python3.14
+
+</pre>
+</body>
+
+</html>
