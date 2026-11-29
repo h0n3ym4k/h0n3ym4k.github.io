@@ -19,8 +19,8 @@ qatom -C `egrep -o '\][[:space:]][[:alnum:]](.*)::gentoo[[:space:]]' /tmp/weekly
 #emerge world -Dupv --color n|egrep 'portage' && echo 'compile.sh webalizer'
 cat /tmp/weekly.txt.nocolor|egrep 'portage'
 echo;echo;echo;echo "---"
-#emerge world -Dupv --color n|egrep 'openssl|gcc|glibc|sources' && echo 'compile.sh webalizer' && echo 'rm build log - rebuild world' && head -n 30 build.log.gen.html.sh
-cat /tmp/weekly.txt.nocolor|egrep 'openssl|gcc|glibc|sources' && echo 'compile.sh webalizer' && echo 'rm build log - rebuild world' && head -n 30 build.log.gen.html.sh
+#emerge world -Dupv --color n|egrep 'openssl|gcc|glibc|sources' && echo 'compile.sh webalizer' && echo 'rm build log - rebuild world and kernel' && head -n 30 build.log.gen.html.sh
+cat /tmp/weekly.txt.nocolor|egrep 'openssl|gcc|glibc|sources' && echo 'compile.sh webalizer' && echo 'rm build log - rebuild world and kernel' && head -n 30 build.log.gen.html.sh
 echo;echo;echo;echo "---"
 
 emerge world -Dupv --color y &>/tmp/weekly.txt
