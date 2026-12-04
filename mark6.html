@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Kong Mark Six Draw Simulator</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a24;
+      --panel-2: #1e2230;
+      --border: #2c3144;
+      --text: #f3f5f8;
+      --muted: #9aa3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --red-1: #ff595e;
+      --red-2: #b91c1c;
+      --blue-1: #4ea8de;
+      --blue-2: #1d4ed8;
+      --green-1: #52b788;
+      --green-2: #15803d;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #181d2c 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    button:hover:not(:disabled) {
+      background: #272c3e;
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Lottery Balls */
+    .draw-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 92px;
+      padding: 12px;
+      background: var(--panel-2);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .plus-sign {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .ball {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      position: relative;
+      box-shadow: inset -4px -5px 10px rgba(0, 0, 0, 0.35),
+                  inset 3px 3px 7px rgba(255, 255, 255, 0.45),
+                  0 6px 14px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.28s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+      user-select: none;
+    }
+
+    .ball::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 12px;
+      width: 18px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: rotate(-25deg);
+      pointer-events: none;
+    }
+
+    .ball.sm {
+      width: 34px;
+      height: 34px;
+      font-size: 0.8rem;
+      box-shadow: inset -2px -3px 6px rgba(0, 0, 0, 0.35),
+                  inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+                  0 3px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .ball.sm::after {
+      top: 4px;
+      left: 7px;
+      width: 10px;
+      height: 5px;
+    }
+
+    .ball.red {
+      background: radial-gradient(circle at 32% 28%, var(--red-1), var(--red-2));
+    }
+
+    .ball.blue {
+      background: radial-gradient(circle at 32% 28%, var(--blue-1), var(--blue-2));
+    }
+
+    .ball.green {
+      background: radial-gradient(circle at 32% 28%, var(--green-1), var(--green-2));
+    }
+
+    .ball.matched {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .placeholder-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .prize-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .prize-banner.show {
+      display: block;
+    }
+
+    /* Grid Layout for Ticket & Analytics */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Ticket Selector Grid */
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .num-btn {
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .num-btn.c-red { border-bottom: 3px solid var(--red-1); }
+    .num-btn.c-blue { border-bottom: 3px solid var(--blue-1); }
+    .num-btn.c-green { border-bottom: 3px solid var(--green-1); }
+
+    .num-btn.selected {
+      background: var(--accent);
+      border-color: #93c5fd;
+      color: #fff;
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ticket-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Stats & Analytics */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .freq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .freq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .freq-balls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prize-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.84rem;
+    }
+
+    .prize-table th,
+    .prize-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .prize-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* History */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .history-balls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Hong Kong Mark Six Draw Simulator</h1>
+        <p>6 Main Numbers + 1 Extra Number from 1–49 • Unbiased Fisher–Yates Shuffle</p>
+      </div>
+      <div class="controls">
+        <button id="drawBtn" class="primary">Draw Numbers</button>
+        <button id="sim100Btn">Simulate 100 Draws</button>
+        <button id="clearHistoryBtn">Clear History</button>
+        <label class="toggle-label">
+          <input type="checkbox" id="instantRevealToggle" />
+          Instant Reveal
+        </label>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Current Draw</span>
+        <span id="drawTimestamp" class="card-subtitle">No draw yet</span>
+      </div>
+      <div id="drawStage" class="draw-stage">
+        <span class="placeholder-text">Click "Draw Numbers" to simulate a Mark Six draw.</span>
+      </div>
+      <div id="prizeBanner" class="prize-banner"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-title">
+          <span>Ticket Checker (Pick 6)</span>
+          <span id="selectedCount" class="card-subtitle">0 / 6 selected</span>
+        </div>
+        <div id="numberGrid" class="number-grid"></div>
+        <div class="ticket-actions">
+          <div style="display:flex; gap:8px;">
+            <button id="quickPickBtn">Quick Pick</button>
+            <button id="clearTicketBtn">Clear Ticket</button>
+          </div>
+          <span class="ticket-meta">Gold ring = matched number</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>Batch Analytics (100 Draws)</span>
+          <span id="simStatus" class="card-subtitle">Not run yet</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Red / Blue / Green</div>
+            <div id="colorRatioStat" class="stat-value">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Draws</div>
+            <div id="totalSimStat" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Ticket Wins</div>
+            <div id="ticketWinsStat" class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="freq-list">
+          <div class="freq-row">
+            <strong>Top 5 Hot</strong>
+            <div id="hotNumbers" class="freq-balls"><span class="card-subtitle">—</span></div>
+          </div>
+          <div class="freq-row">
+            <strong>Top 5 Cold</strong>
+            <div id="coldNumbers" class="freq-balls"><span class="card-subtitle">—</span></div>
+          </div>
+        </div>
+        <table class="prize-table">
+          <thead>
+            <tr>
+              <th>Division</th>
+              <th>Match Rule</th>
+              <th>Wins (100 Draws)</th>
+            </tr>
+          </thead>
+          <tbody id="prizeBreakdownBody">
+            <tr><td>1st Prize</td><td>6 main</td><td>0</td></tr>
+            <tr><td>2nd Prize</td><td>5 main + extra</td><td>0</td></tr>
+            <tr><td>3rd Prize</td><td>5 main</td><td>0</td></tr>
+            <tr><td>4th Prize</td><td>4 main + extra</td><td>0</td></tr>
+            <tr><td>5th Prize</td><td>4 main</td><td>0</td></tr>
+            <tr><td>6th Prize</td><td>3 main + extra</td><td>0</td></tr>
+            <tr><td>7th Prize</td><td>3 main</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Draw History</span>
+        <span id="historyCount" class="card-subtitle">0 draws</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <span class="placeholder-text">Simulated draws will appear here.</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const RED_NUMBERS = new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]);
+    const BLUE_NUMBERS = new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]);
+
+    function getBallColor(num) {
+      if (RED_NUMBERS.has(num)) return "red";
+      if (BLUE_NUMBERS.has(num)) return "blue";
+      return "green";
+    }
+
+    function formatNum(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function generateDraw() {
+      const pool = Array.from({ length: 49 }, (_, i) => i + 1);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const main = pool.slice(0, 6).sort((a, b) => a - b);
+      const extra = pool[6];
+      return {
+        main,
+        extra,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      };
+    }
+
+    function evaluateTicket(ticketSet, draw) {
+      if (ticketSet.size !== 6) return null;
+      const matchedMain = draw.main.filter((n) => ticketSet.has(n));
+      const matchedExtra = ticketSet.has(draw.extra);
+      const m = matchedMain.length;
+
+      let division = null;
+      if (m === 6) division = "1st Prize";
+      else if (m === 5 && matchedExtra) division = "2nd Prize";
+      else if (m === 5) division = "3rd Prize";
+      else if (m === 4 && matchedExtra) division = "4th Prize";
+      else if (m === 4) division = "5th Prize";
+      else if (m === 3 && matchedExtra) division = "6th Prize";
+      else if (m === 3) division = "7th Prize";
+
+      return { matchedMain, matchedExtra, division };
+    }
+
+    const state = {
+      currentDraw: null,
+      history: [],
+      selectedTicket: new Set(),
+      isAnimating: false,
+      animationTimers: []
+    };
+
+    const drawBtn = document.getElementById("drawBtn");
+    const sim100Btn = document.getElementById("sim100Btn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const instantRevealToggle = document.getElementById("instantRevealToggle");
+    const drawStage = document.getElementById("drawStage");
+    const drawTimestamp = document.getElementById("drawTimestamp");
+    const prizeBanner = document.getElementById("prizeBanner");
+    const numberGrid = document.getElementById("numberGrid");
+    const selectedCount = document.getElementById("selectedCount");
+    const quickPickBtn = document.getElementById("quickPickBtn");
+    const clearTicketBtn = document.getElementById("clearTicketBtn");
+    const historyList = document.getElementById("historyList");
+    const historyCount = document.getElementById("historyCount");
+
+    function createBallElement(num, sizeClass = "", isMatched = false) {
+      const el = document.createElement("div");
+      el.className = `ball ${getBallColor(num)} ${sizeClass} ${isMatched ? "matched" : ""}`.trim();
+      el.textContent = formatNum(num);
+      return el;
+    }
+
+    function clearTimers() {
+      state.animationTimers.forEach((id) => clearTimeout(id));
+      state.animationTimers = [];
+      state.isAnimating = false;
+      drawBtn.disabled = false;
+      sim100Btn.disabled = false;
+    }
+
+    function renderPrizeBanner(draw) {
+      if (!draw || state.selectedTicket.size !== 6) {
+        prizeBanner.classList.remove("show");
+        prizeBanner.textContent = "";
+        return;
+      }
+      const res = evaluateTicket(state.selectedTicket, draw);
+      const matchText = res.matchedMain.length > 0
+        ? `Matched main: ${res.matchedMain.map(formatNum).join(", ")}`
+        : "No main numbers matched";
+      const extraText = res.matchedExtra ? " + Extra matched!" : "";
+      const winText = res.division ? ` — 🎉 ${res.division}!` : " — No prize division.";
+      prizeBanner.textContent = `${matchText}${extraText}${winText}`;
+      prizeBanner.classList.add("show");
+    }
+
+    function renderCurrentDraw(draw, revealCount = 7) {
+      drawStage.innerHTML = "";
+      if (!draw) {
+        drawStage.innerHTML = '<span class="placeholder-text">Click "Draw Numbers" to simulate a Mark Six draw.</span>';
+        drawTimestamp.textContent = "No draw yet";
+        prizeBanner.classList.remove("show");
+        return;
+      }
+
+      drawTimestamp.textContent = `Drawn at ${draw.time}`;
+      const evalRes = evaluateTicket(state.selectedTicket, draw);
+      const matchedSet = new Set(evalRes ? evalRes.matchedMain : []);
+
+      const visibleMain = Math.min(revealCount, 6);
+      for (let i = 0; i < visibleMain; i++) {
+        const n = draw.main[i];
+        drawStage.appendChild(createBallElement(n, "", matchedSet.has(n)));
+      }
+
+      if (revealCount >= 7) {
+        const plus = document.createElement("span");
+        plus.className = "plus-sign";
+        plus.textContent = "+";
+        drawStage.appendChild(plus);
+        drawStage.appendChild(
+          createBallElement(draw.extra, "", Boolean(evalRes && evalRes.matchedExtra))
+        );
+        renderPrizeBanner(draw);
+      } else {
+        prizeBanner.classList.remove("show");
+      }
+    }
+
+    function renderHistory() {
+      historyCount.textContent = `${state.history.length} ${state.history.length === 1 ? "draw" : "draws"}`;
+      if (state.history.length === 0) {
+        historyList.innerHTML = '<span class="placeholder-text">Simulated draws will appear here.</span>';
+        return;
+      }
+
+      historyList.innerHTML = "";
+      state.history.forEach((draw, idx) => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const ballsWrap = document.createElement("div");
+        ballsWrap.className = "history-balls";
+
+        draw.main.forEach((n) => ballsWrap.appendChild(createBallElement(n, "sm")));
+        const plus = document.createElement("span");
+        plus.className = "plus-sign";
+        plus.style.fontSize = "1.1rem";
+        plus.textContent = "+";
+        ballsWrap.appendChild(plus);
+        ballsWrap.appendChild(createBallElement(draw.extra, "sm"));
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        const drawNum = state.history.length - idx;
+        meta.textContent = `Draw #${drawNum} • ${draw.time}`;
+
+        item.appendChild(ballsWrap);
+        item.appendChild(meta);
+        historyList.appendChild(item);
+      });
+    }
+
+    function buildNumberGrid() {
+      numberGrid.innerHTML = "";
+      for (let n = 1; n <= 49; n++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `num-btn c-${getBallColor(n)}`;
+        btn.textContent = formatNum(n);
+        btn.dataset.num = String(n);
+
+        btn.addEventListener("click", () => {
+          if (state.selectedTicket.has(n)) {
+            state.selectedTicket.delete(n);
+            btn.classList.remove("selected");
+          } else {
+            if (state.selectedTicket.size >= 6) return;
+            state.selectedTicket.add(n);
+            btn.classList.add("selected");
+          }
+          selectedCount.textContent = `${state.selectedTicket.size} / 6 selected`;
+          if (state.currentDraw) {
+            renderCurrentDraw(state.currentDraw, 7);
+          }
+        });
+
+        numberGrid.appendChild(btn);
+      }
+    }
+
+    function syncTicketButtons() {
+      numberGrid.querySelectorAll(".num-btn").forEach((btn) => {
+        const num = Number(btn.dataset.num);
+        btn.classList.toggle("selected", state.selectedTicket.has(num));
+      });
+      selectedCount.textContent = `${state.selectedTicket.size} / 6 selected`;
+      if (state.currentDraw) {
+        renderCurrentDraw(state.currentDraw, 7);
+      }
+    }
+
+    function triggerSingleDraw() {
+      if (state.isAnimating) return;
+      const nextDraw = generateDraw();
+      state.currentDraw = nextDraw;
+      state.history.unshift(nextDraw);
+      renderHistory();
+
+      if (instantRevealToggle.checked) {
+        renderCurrentDraw(nextDraw, 7);
+        return;
+      }
+
+      state.isAnimating = true;
+      drawBtn.disabled = true;
+      sim100Btn.disabled = true;
+
+      for (let step = 1; step <= 7; step++) {
+        const timer = setTimeout(() => {
+          renderCurrentDraw(nextDraw, step);
+          if (step === 7) {
+            state.isAnimating = false;
+            drawBtn.disabled = false;
+            sim100Btn.disabled = false;
+          }
+        }, step * 180);
+        state.animationTimers.push(timer);
+      }
+    }
+
+    function runBatch100() {
+      if (state.isAnimating) return;
+      clearTimers();
+
+      const counts = new Array(50).fill(0);
+      let redCount = 0;
+      let blueCount = 0;
+      let greenCount = 0;
+
+      const prizeCounts = {
+        "1st Prize": 0,
+        "2nd Prize": 0,
+        "3rd Prize": 0,
+        "4th Prize": 0,
+        "5th Prize": 0,
+        "6th Prize": 0,
+        "7th Prize": 0
+      };
+
+      const batchDraws = [];
+      for (let i = 0; i < 100; i++) {
+        const d = generateDraw();
+        batchDraws.push(d);
+        const all7 = [...d.main, d.extra];
+        all7.forEach((n) => {
+          counts[n]++;
+          const c = getBallColor(n);
+          if (c === "red") redCount++;
+          else if (c === "blue") blueCount++;
+          else greenCount++;
+        });
+
+        if (state.selectedTicket.size === 6) {
+          const ev = evaluateTicket(state.selectedTicket, d);
+          if (ev && ev.division) {
+            prizeCounts[ev.division]++;
+          }
+        }
+      }
+
+      state.currentDraw = batchDraws[batchDraws.length - 1];
+      state.history = [...batchDraws.reverse(), ...state.history];
+      renderCurrentDraw(state.currentDraw, 7);
+      renderHistory();
+
+      const ranked = Array.from({ length: 49 }, (_, i) => ({ num: i + 1, count: counts[i + 1] }));
+      const hot = [...ranked].sort((a, b) => b.count - a.count || a.num - b.num).slice(0, 5);
+      const cold = [...ranked].sort((a, b) => a.count - b.count || a.num - b.num).slice(0, 5);
+
+      const totalBalls = redCount + blueCount + greenCount;
+      const rPct = Math.round((redCount / totalBalls) * 100);
+      const bPct = Math.round((blueCount / totalBalls) * 100);
+      const gPct = 100 - rPct - bPct;
+
+      document.getElementById("simStatus").textContent = "Updated just now";
+      document.getElementById("colorRatioStat").textContent = `${rPct}% / ${bPct}% / ${gPct}%`;
+      document.getElementById("totalSimStat").textContent = "100";
+
+      const totalWins = Object.values(prizeCounts).reduce((a, b) => a + b, 0);
+      document.getElementById("ticketWinsStat").textContent =
+        state.selectedTicket.size === 6 ? String(totalWins) : "Pick 6";
+
+      const hotEl = document.getElementById("hotNumbers");
+      const coldEl = document.getElementById("coldNumbers");
+      hotEl.innerHTML = "";
+      coldEl.innerHTML = "";
+
+      hot.forEach((item) => {
+        const b = createBallElement(item.num, "sm");
+        b.title = `Drawn ${item.count} times`;
+        hotEl.appendChild(b);
+      });
+      cold.forEach((item) => {
+        const b = createBallElement(item.num, "sm");
+        b.title = `Drawn ${item.count} times`;
+        coldEl.appendChild(b);
+      });
+
+      const rows = [
+        ["1st Prize", "6 main", prizeCounts["1st Prize"]],
+        ["2nd Prize", "5 main + extra", prizeCounts["2nd Prize"]],
+        ["3rd Prize", "5 main", prizeCounts["3rd Prize"]],
+        ["4th Prize", "4 main + extra", prizeCounts["4th Prize"]],
+        ["5th Prize", "4 main", prizeCounts["5th Prize"]],
+        ["6th Prize", "3 main + extra", prizeCounts["6th Prize"]],
+        ["7th Prize", "3 main", prizeCounts["7th Prize"]]
+      ];
+
+      const tbody = document.getElementById("prizeBreakdownBody");
+      tbody.innerHTML = rows
+        .map(([div, rule, wins]) => `<tr><td>${div}</td><td>${rule}</td><td>${wins}</td></tr>`)
+        .join("");
+    }
+
+    drawBtn.addEventListener("click", triggerSingleDraw);
+    sim100Btn.addEventListener("click", runBatch100);
+
+    clearHistoryBtn.addEventListener("click", () => {
+      clearTimers();
+      state.currentDraw = null;
+      state.history = [];
+      renderCurrentDraw(null);
+      renderHistory();
+    });
+
+    quickPickBtn.addEventListener("click", () => {
+      const pool = Array.from({ length: 49 }, (_, i) => i + 1);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      state.selectedTicket = new Set(pool.slice(0, 6).sort((a, b) => a - b));
+      syncTicketButtons();
+    });
+
+    clearTicketBtn.addEventListener("click", () => {
+      state.selectedTicket.clear();
+      syncTicketButtons();
+    });
+
+    buildNumberGrid();
+    renderCurrentDraw(null);
+    renderHistory();
+  </script>
+</body>
+</html>
