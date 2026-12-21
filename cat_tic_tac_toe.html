@@ -82,6 +82,24 @@
       padding: 10%;
     }
 
+    /* Compact cell styling for 5x5 and 9x9 grids */
+    .board-grid-5 .cell {
+      border-radius: 0.85rem;
+      border-width: 2px;
+      box-shadow: 0 3px 0 #EAD4C0;
+      padding: 8%;
+    }
+    .board-grid-9 .cell {
+      border-radius: 0.48rem;
+      border-width: 1.5px;
+      box-shadow: 0 2px 0 #EAD4C0;
+      padding: 5%;
+    }
+    .board-grid-9 .cell:hover:not(.occupied):not(.game-over) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 #E5C8AD;
+    }
+
     .cell:hover:not(.occupied):not(.game-over) {
       background: var(--cell-hover);
       transform: translateY(-2px);
@@ -301,11 +319,11 @@
 <body>
 
   <!-- Main Game Container -->
-  <main class="w-full max-w-md mx-auto">
-    <div class="cozy-card rounded-[2rem] p-5 sm:p-6 relative overflow-hidden">
+  <main id="main-container" class="w-full max-w-md mx-auto transition-all duration-300">
+    <div class="cozy-card rounded-[2rem] p-4 sm:p-6 relative overflow-hidden">
 
       <!-- Header -->
-      <header class="text-center mb-4 relative">
+      <header class="text-center mb-3.5 relative">
         <div class="flex items-center justify-center gap-2 mb-1">
           <span class="text-2xl select-none" aria-hidden="true">🐾</span>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#4A3B32]">
@@ -315,10 +333,11 @@
         </div>
 
         <!-- Mode Toggle & Sound -->
-        <div class="flex items-center justify-center gap-2 mt-3">
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
           <div class="mode-pill" role="group" aria-label="Game Mode">
-            <button id="mode-ai" class="mode-btn active" type="button">vs AI Cat</button>
+            <button id="mode-ai" class="mode-btn active" type="button">vs AI Tux</button>
             <button id="mode-pvp" class="mode-btn" type="button">2 Players</button>
+            <button id="mode-aivai" class="mode-btn" type="button">AI vs AI</button>
           </div>
 
           <button id="sound-toggle" type="button" aria-label="Toggle Sound"
@@ -335,6 +354,34 @@
               <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
           </button>
+        </div>
+
+        <!-- Board Size Selector & Win Target -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
+          <div class="mode-pill" role="group" aria-label="Board Size">
+            <button id="size-3" class="mode-btn active" type="button">3×3</button>
+            <button id="size-5" class="mode-btn" type="button">5×5</button>
+            <button id="size-9" class="mode-btn" type="button">9×9</button>
+          </div>
+          <span id="win-target-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF0DD] border-2 border-[#F0D5B6] text-xs font-bold text-[#9C5C20]">
+            3 in a row
+          </span>
+        </div>
+
+        <!-- AI vs AI Controls (shown only in AI vs AI mode) -->
+        <div id="aivai-controls" class="hidden flex-wrap items-center justify-center gap-2 mt-2.5 p-2 rounded-2xl bg-[#FFF6EC] border-2 border-[#F0DFCE]">
+          <button id="btn-pause" type="button" class="btn-cozy btn-secondary py-1.5 px-3 text-xs">
+            Pause
+          </button>
+          <div class="mode-pill" role="group" aria-label="AI Speed" style="padding: 3px;">
+            <button id="speed-slow" class="mode-btn" style="padding: 0.2rem 0.55rem; font-size: 0.75rem;" type="button">Slow</button>
+            <button id="speed-fast" class="mode-btn active" style="padding: 0.2rem 0.55rem; font-size: 0.75rem;" type="button">Fast</button>
+            <button id="speed-turbo" class="mode-btn" style="padding: 0.2rem 0.55rem; font-size: 0.75rem;" type="button">Turbo</button>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#6B5447] cursor-pointer select-none px-1.5">
+            <input id="auto-rematch" type="checkbox" class="rounded accent-[#F4974B] w-3.5 h-3.5 cursor-pointer">
+            Auto-rematch
+          </label>
         </div>
       </header>
 
@@ -391,7 +438,7 @@
       <!-- Action Buttons -->
       <div class="flex items-center gap-3 mt-5">
         <button id="btn-play-again" type="button" class="btn-cozy btn-primary flex-1 py-3 px-4 text-base flex items-center justify-center gap-2">
-          <span>Play Again</span>
+          <span>New Game</span>
         </button>
         <button id="btn-reset-scores" type="button" class="btn-cozy btn-secondary py-3 px-4 text-sm text-[#6B5447]">
           Reset Scores
@@ -400,8 +447,8 @@
 
     </div>
 
-    <p class="text-center text-xs text-[#9C8373] mt-3 font-medium">
-      Orange Tabby (Marmalade) goes first • Tap any square to place your cat
+    <p id="footer-hint" class="text-center text-xs text-[#9C8373] mt-3 font-medium">
+      Orange Tabby (Marmalade) goes first • 3 in a row to win
     </p>
   </main>
 
@@ -617,28 +664,34 @@
       // ============================================================
       // Game State
       // ============================================================
-      const WIN_COMBOS = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-        [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
-        [0, 4, 8], [2, 4, 6]             // diagonals
-      ];
+      const SIZE_CONFIG = {
+        3: { winLen: 3, maxWidth: 'max-w-md', gapClass: 'gap-2.5 sm:gap-3', strokeWidth: 4.5 },
+        5: { winLen: 4, maxWidth: 'max-w-lg', gapClass: 'gap-1.5 sm:gap-2', strokeWidth: 3.2 },
+        9: { winLen: 5, maxWidth: 'max-w-2xl', gapClass: 'gap-1', strokeWidth: 2.0 }
+      };
 
-      // Coordinates in 0-100 SVG viewBox for each cell center
-      const CELL_CENTERS = [
-        [16.6, 16.6], [50, 16.6], [83.3, 16.6],
-        [16.6, 50],   [50, 50],   [83.3, 50],
-        [16.6, 83.3], [50, 83.3], [83.3, 83.3]
-      ];
+      const AI_SPEEDS = {
+        slow: 650,
+        fast: 260,
+        turbo: 60
+      };
 
-      let board = Array(9).fill(null);
+      let gridSize = 3;
+      let winLen = 3;
+      let board = Array(gridSize * gridSize).fill(null);
       let currentPlayer = 'tabby'; // 'tabby' or 'tux'
+      let gameMode = 'ai'; // 'ai', 'pvp', 'aivai'
       let gameOver = false;
-      let vsAI = true;
       let aiThinking = false;
+      let aiPaused = false;
+      let aiSpeed = 'fast';
+      let autoRematch = false;
       let aiTimeout = null;
+      let rematchTimeout = null;
       let scores = { tabby: 0, tux: 0, draw: 0 };
 
       // DOM References
+      const mainContainerEl = document.getElementById('main-container');
       const boardEl = document.getElementById('board');
       const statusAvatarEl = document.getElementById('status-avatar');
       const statusTextEl = document.getElementById('status-text');
@@ -647,12 +700,26 @@
       const scoreDrawEl = document.getElementById('score-draw');
       const cardTabbyEl = document.getElementById('card-tabby');
       const cardTuxEl = document.getElementById('card-tux');
+      const tabbyLabelEl = document.querySelector('#card-tabby .text-xs');
       const tuxLabelEl = document.getElementById('tux-label');
       const winLinePathEl = document.getElementById('win-line-path');
+      const winTargetBadgeEl = document.getElementById('win-target-badge');
+      const footerHintEl = document.getElementById('footer-hint');
       const particlesLayerEl = document.getElementById('particles-layer');
 
       const modeAiBtn = document.getElementById('mode-ai');
       const modePvpBtn = document.getElementById('mode-pvp');
+      const modeAivaiBtn = document.getElementById('mode-aivai');
+      const size3Btn = document.getElementById('size-3');
+      const size5Btn = document.getElementById('size-5');
+      const size9Btn = document.getElementById('size-9');
+      const aivaiControlsEl = document.getElementById('aivai-controls');
+      const btnPause = document.getElementById('btn-pause');
+      const speedSlowBtn = document.getElementById('speed-slow');
+      const speedFastBtn = document.getElementById('speed-fast');
+      const speedTurboBtn = document.getElementById('speed-turbo');
+      const autoRematchCheckbox = document.getElementById('auto-rematch');
+
       const btnPlayAgain = document.getElementById('btn-play-again');
       const btnResetScores = document.getElementById('btn-reset-scores');
       const soundToggleBtn = document.getElementById('sound-toggle');
@@ -667,11 +734,37 @@
       // Rendering & UI Helpers
       // ============================================================
       function getCatName(player) {
-        if (player === 'tabby') return 'Marmalade';
-        return vsAI ? 'AI Tux' : 'Tux';
+        if (player === 'tabby') return gameMode === 'aivai' ? 'AI Marmalade' : 'Marmalade';
+        return gameMode === 'pvp' ? 'Tux' : 'AI Tux';
+      }
+
+      function isPlayerAI(player) {
+        if (gameMode === 'aivai') return true;
+        if (gameMode === 'ai' && player === 'tux') return true;
+        return false;
+      }
+
+      function getCellCenter(idx) {
+        const row = Math.floor(idx / gridSize);
+        const col = idx % gridSize;
+        const step = 100 / gridSize;
+        return [(col + 0.5) * step, (row + 0.5) * step];
+      }
+
+      function applyBoardLayout() {
+        const cfg = SIZE_CONFIG[gridSize];
+        mainContainerEl.classList.remove('max-w-md', 'max-w-lg', 'max-w-2xl');
+        mainContainerEl.classList.add(cfg.maxWidth);
+
+        boardEl.className = `grid relative z-0 ${cfg.gapClass} board-grid-${gridSize}`;
+        boardEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(0, 1fr))`;
+
+        winTargetBadgeEl.textContent = `${winLen} in a row`;
+        footerHintEl.textContent = `Orange Tabby (Marmalade) goes first • ${winLen} in a row to win`;
       }
 
       function renderBoard() {
+        applyBoardLayout();
         boardEl.innerHTML = '';
         const previewSVG = currentPlayer === 'tabby'
           ? getTabbyCatSVG({ isPreview: true })
@@ -697,7 +790,7 @@
             btn.appendChild(preview);
           }
 
-          if (gameOver || aiThinking) {
+          if (gameOver || aiThinking || gameMode === 'aivai') {
             btn.classList.add('game-over');
           }
 
@@ -717,7 +810,7 @@
           if (preview && !board[idx]) {
             preview.innerHTML = previewSVG;
           }
-          if (gameOver || aiThinking) {
+          if (gameOver || aiThinking || gameMode === 'aivai') {
             cell.classList.add('game-over');
           } else if (!board[idx]) {
             cell.classList.remove('game-over');
@@ -739,10 +832,19 @@
         } else if (state === 'draw') {
           statusAvatarEl.innerHTML = `<span class="text-2xl leading-none">🧶</span>`;
           statusTextEl.textContent = `It's a cat nap! (Draw)`;
+        } else if (state === 'paused') {
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby'
+            ? getTabbyCatSVG({ isPreview: true })
+            : getTuxCatSVG({ isPreview: true });
+          statusTextEl.textContent = `Paused • ${getCatName(currentPlayer)}'s turn`;
         } else if (state === 'thinking') {
-          statusAvatarEl.innerHTML = getTuxCatSVG({ isPreview: true });
-          statusTextEl.innerHTML = `AI Tux is thinking <span class="inline-flex gap-0.5 ml-0.5"><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-1"></span><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-2"></span><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-3"></span></span>`;
-          cardTuxEl.classList.add('active-tux');
+          const dotColor = currentPlayer === 'tabby' ? '#C96B20' : '#4A5568';
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby'
+            ? getTabbyCatSVG({ isPreview: true })
+            : getTuxCatSVG({ isPreview: true });
+          statusTextEl.innerHTML = `${getCatName(currentPlayer)} thinking <span class="inline-flex gap-0.5 ml-0.5"><span class="w-1.5 h-1.5 rounded-full inline-block dot-1" style="background:${dotColor}"></span><span class="w-1.5 h-1.5 rounded-full inline-block dot-2" style="background:${dotColor}"></span><span class="w-1.5 h-1.5 rounded-full inline-block dot-3" style="background:${dotColor}"></span></span>`;
+          if (currentPlayer === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
         } else {
           statusAvatarEl.innerHTML = currentPlayer === 'tabby'
             ? getTabbyCatSVG()
@@ -757,7 +859,10 @@
         scoreTabbyEl.textContent = scores.tabby;
         scoreTuxEl.textContent = scores.tux;
         scoreDrawEl.textContent = scores.draw;
-        tuxLabelEl.textContent = vsAI ? 'AI Tux' : 'Tux';
+        if (tabbyLabelEl) {
+          tabbyLabelEl.textContent = gameMode === 'aivai' ? 'AI Marmalade' : 'Marmalade';
+        }
+        tuxLabelEl.textContent = gameMode === 'pvp' ? 'Tux' : 'AI Tux';
       }
 
       function spawnCelebration() {
@@ -775,31 +880,63 @@
       }
 
       function drawWinLine(combo, winner) {
-        const [startIdx, , endIdx] = combo;
-        const [x1, y1] = CELL_CENTERS[startIdx];
-        const [x2, y2] = CELL_CENTERS[endIdx];
+        const startIdx = combo[0];
+        const endIdx = combo[combo.length - 1];
+        const [x1, y1] = getCellCenter(startIdx);
+        const [x2, y2] = getCellCenter(endIdx);
         winLinePathEl.setAttribute('x1', x1);
         winLinePathEl.setAttribute('y1', y1);
         winLinePathEl.setAttribute('x2', x2);
         winLinePathEl.setAttribute('y2', y2);
+        winLinePathEl.setAttribute('stroke-width', SIZE_CONFIG[gridSize].strokeWidth);
         winLinePathEl.setAttribute('stroke', winner === 'tabby' ? '#E87E2A' : '#4A5568');
         winLinePathEl.classList.remove('hidden');
-        // Restart animation
         winLinePathEl.style.animation = 'none';
         winLinePathEl.offsetHeight;
         winLinePathEl.style.animation = '';
       }
 
       // ============================================================
-      // Game Logic
+      // Game Logic & Fast Heuristic AI
       // ============================================================
+      const DIRECTIONS = [
+        [0, 1],  // horizontal
+        [1, 0],  // vertical
+        [1, 1],  // diagonal down-right
+        [1, -1]  // diagonal down-left
+      ];
+
       function checkWinner(currentBoard) {
-        for (const combo of WIN_COMBOS) {
-          const [a, b, c] = combo;
-          if (currentBoard[a] && currentBoard[a] === currentBoard[b] && currentBoard[a] === currentBoard[c]) {
-            return { winner: currentBoard[a], combo };
+        const n = gridSize;
+        const target = winLen;
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const p = currentBoard[r * n + c];
+            if (!p) continue;
+
+            for (const [dr, dc] of DIRECTIONS) {
+              const endR = r + (target - 1) * dr;
+              const endC = c + (target - 1) * dc;
+              if (endR < 0 || endR >= n || endC < 0 || endC >= n) continue;
+
+              const combo = [r * n + c];
+              let match = true;
+              for (let k = 1; k < target; k++) {
+                const idx = (r + k * dr) * n + (c + k * dc);
+                if (currentBoard[idx] !== p) {
+                  match = false;
+                  break;
+                }
+                combo.push(idx);
+              }
+              if (match) {
+                return { winner: p, combo };
+              }
+            }
           }
         }
+
         if (currentBoard.every(cell => cell !== null)) {
           return { winner: 'draw', combo: null };
         }
@@ -808,7 +945,9 @@
 
       function placeCat(index, player) {
         board[index] = player;
-        playPopSound(player === 'tabby');
+        if (!(gameMode === 'aivai' && aiSpeed === 'turbo')) {
+          playPopSound(player === 'tabby');
+        }
 
         const cellEl = boardEl.querySelector(`[data-index="${index}"]`);
         if (cellEl) {
@@ -836,7 +975,6 @@
             playWinSound();
             spawnCelebration();
 
-            // Highlight winning cells with happy cats
             const allCells = boardEl.querySelectorAll('.cell');
             allCells.forEach((el, idx) => {
               el.classList.add('game-over');
@@ -853,10 +991,17 @@
 
             drawWinLine(result.combo, result.winner);
           }
+
+          if (gameMode === 'aivai' && autoRematch && !aiPaused) {
+            rematchTimeout = setTimeout(() => {
+              if (gameMode === 'aivai' && autoRematch && !aiPaused) {
+                resetRound();
+              }
+            }, 1300);
+          }
           return true;
         }
 
-        // Switch turns
         currentPlayer = player === 'tabby' ? 'tux' : 'tabby';
         updateHoverPreviews();
         updateStatusUI('turn');
@@ -864,79 +1009,160 @@
       }
 
       function handleCellClick(index) {
-        if (gameOver || aiThinking || board[index] !== null) return;
+        if (gameOver || aiThinking || gameMode === 'aivai' || board[index] !== null) return;
 
         const ended = placeCat(index, currentPlayer);
-        if (!ended && vsAI && currentPlayer === 'tux') {
+        if (!ended && isPlayerAI(currentPlayer)) {
           triggerAIMove();
         }
       }
 
-      // Simple smart AI cat (win -> block -> center -> corner -> random)
-      function getBestAIMove() {
-        const empty = board.map((v, i) => (v === null ? i : null)).filter(v => v !== null);
+      // Evaluate a single cell for a given player across all 4 directions
+      function scoreLineForPlayer(r, c, player) {
+        const n = gridSize;
+        const target = winLen;
+        let total = 0;
+
+        for (const [dr, dc] of DIRECTIONS) {
+          let count = 1;
+          let openEnds = 0;
+
+          // Forward
+          let fr = r + dr, fc = c + dc;
+          while (fr >= 0 && fr < n && fc >= 0 && fc < n && board[fr * n + fc] === player) {
+            count++;
+            fr += dr;
+            fc += dc;
+          }
+          if (fr >= 0 && fr < n && fc >= 0 && fc < n && board[fr * n + fc] === null) openEnds++;
+
+          // Backward
+          let br = r - dr, bc = c - dc;
+          while (br >= 0 && br < n && bc >= 0 && bc < n && board[br * n + bc] === player) {
+            count++;
+            br -= dr;
+            bc -= dc;
+          }
+          if (br >= 0 && br < n && bc >= 0 && bc < n && board[br * n + bc] === null) openEnds++;
+
+          if (count >= target) {
+            total += 1000000;
+          } else if (count === target - 1 && openEnds === 2) {
+            total += 25000;
+          } else if (count === target - 1 && openEnds === 1) {
+            total += 5000;
+          } else if (count === target - 2 && openEnds === 2) {
+            total += 1200;
+          } else if (count === target - 2 && openEnds === 1) {
+            total += 200;
+          } else if (openEnds > 0) {
+            total += count * count * 12 + openEnds * 8;
+          }
+        }
+        return total;
+      }
+
+      function getBestAIMove(player) {
+        const n = gridSize;
+        const opp = player === 'tabby' ? 'tux' : 'tabby';
+        const empty = [];
+        for (let i = 0; i < board.length; i++) {
+          if (board[i] === null) empty.push(i);
+        }
         if (empty.length === 0) return null;
 
-        // 1. Try to win
-        for (const i of empty) {
-          board[i] = 'tux';
-          if (checkWinner(board)?.winner === 'tux') {
-            board[i] = null;
-            return i;
+        // First move: pick center or near-center for instant crisp opening
+        if (empty.length === n * n) {
+          const center = Math.floor(n / 2);
+          return center * n + center;
+        }
+
+        const centerCoord = (n - 1) / 2;
+        let bestScore = -Infinity;
+        let bestMoves = [];
+
+        for (const idx of empty) {
+          const r = Math.floor(idx / n);
+          const c = idx % n;
+
+          const attackScore = scoreLineForPlayer(r, c, player);
+          const defenseScore = scoreLineForPlayer(r, c, opp);
+
+          // Immediate win beats everything; blocking opponent win is next highest
+          let score = attackScore * 1.05 + defenseScore;
+          if (attackScore >= 1000000) score = 10000000;
+          else if (defenseScore >= 1000000) score = 5000000;
+
+          // Subtle center preference + tiny random jitter so AI vs AI games vary
+          const dist = Math.abs(r - centerCoord) + Math.abs(c - centerCoord);
+          score += (n - dist) * 4 + Math.random() * 6;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMoves = [idx];
+          } else if (Math.abs(score - bestScore) < 1e-6) {
+            bestMoves.push(idx);
           }
-          board[i] = null;
         }
 
-        // 2. Block player win
-        for (const i of empty) {
-          board[i] = 'tabby';
-          if (checkWinner(board)?.winner === 'tabby') {
-            board[i] = null;
-            return i;
-          }
-          board[i] = null;
-        }
-
-        // 3. Take center if available
-        if (board[4] === null) return 4;
-
-        // 4. Take a random corner
-        const corners = [0, 2, 6, 8].filter(i => board[i] === null);
-        if (corners.length > 0) {
-          return corners[Math.floor(Math.random() * corners.length)];
-        }
-
-        // 5. Fallback to any empty spot
-        return empty[Math.floor(Math.random() * empty.length)];
+        return bestMoves[Math.floor(Math.random() * bestMoves.length)];
       }
 
-      function triggerAIMove() {
-        aiThinking = true;
-        updateHoverPreviews();
-        updateStatusUI('thinking');
-
-        aiTimeout = setTimeout(() => {
-          aiThinking = false;
-          const move = getBestAIMove();
-          if (move !== null && !gameOver) {
-            placeCat(move, 'tux');
-          }
-        }, 520);
-      }
-
-      function resetRound() {
+      function clearTimers() {
         if (aiTimeout) {
           clearTimeout(aiTimeout);
           aiTimeout = null;
         }
+        if (rematchTimeout) {
+          clearTimeout(rematchTimeout);
+          rematchTimeout = null;
+        }
+      }
+
+      function triggerAIMove() {
+        if (gameOver || !isPlayerAI(currentPlayer)) return;
+        if (gameMode === 'aivai' && aiPaused) {
+          updateStatusUI('paused');
+          return;
+        }
+
+        aiThinking = true;
+        updateHoverPreviews();
+        updateStatusUI('thinking');
+
+        const delay = gameMode === 'aivai' ? AI_SPEEDS[aiSpeed] : 420;
+        aiTimeout = setTimeout(() => {
+          aiThinking = false;
+          if (gameOver || (gameMode === 'aivai' && aiPaused)) return;
+          const move = getBestAIMove(currentPlayer);
+          if (move !== null) {
+            const ended = placeCat(move, currentPlayer);
+            if (!ended && gameMode === 'aivai' && !aiPaused) {
+              triggerAIMove();
+            }
+          }
+        }, delay);
+      }
+
+      function resetRound() {
+        clearTimers();
         aiThinking = false;
-        board = Array(9).fill(null);
+        board = Array(gridSize * gridSize).fill(null);
         currentPlayer = 'tabby';
         gameOver = false;
         winLinePathEl.classList.add('hidden');
         particlesLayerEl.innerHTML = '';
         renderBoard();
-        updateStatusUI('turn');
+
+        if (gameMode === 'aivai') {
+          if (aiPaused) {
+            updateStatusUI('paused');
+          } else {
+            triggerAIMove();
+          }
+        } else {
+          updateStatusUI('turn');
+        }
       }
 
       function resetScores() {
@@ -945,25 +1171,73 @@
         resetRound();
       }
 
+      function setGameMode(mode) {
+        if (gameMode === mode) return;
+        gameMode = mode;
+        modeAiBtn.classList.toggle('active', mode === 'ai');
+        modePvpBtn.classList.toggle('active', mode === 'pvp');
+        modeAivaiBtn.classList.toggle('active', mode === 'aivai');
+
+        aivaiControlsEl.classList.toggle('hidden', mode !== 'aivai');
+        aivaiControlsEl.classList.toggle('flex', mode === 'aivai');
+
+        aiPaused = false;
+        btnPause.textContent = 'Pause';
+        updateScoreboardUI();
+        resetRound();
+      }
+
+      function setBoardSize(size) {
+        if (gridSize === size) return;
+        gridSize = size;
+        winLen = SIZE_CONFIG[size].winLen;
+        size3Btn.classList.toggle('active', size === 3);
+        size5Btn.classList.toggle('active', size === 5);
+        size9Btn.classList.toggle('active', size === 9);
+        resetRound();
+      }
+
+      function setAISpeed(speed) {
+        aiSpeed = speed;
+        speedSlowBtn.classList.toggle('active', speed === 'slow');
+        speedFastBtn.classList.toggle('active', speed === 'fast');
+        speedTurboBtn.classList.toggle('active', speed === 'turbo');
+      }
+
       // ============================================================
       // Event Listeners
       // ============================================================
-      modeAiBtn.addEventListener('click', () => {
-        if (vsAI) return;
-        vsAI = true;
-        modeAiBtn.classList.add('active');
-        modePvpBtn.classList.remove('active');
-        updateScoreboardUI();
-        resetRound();
+      modeAiBtn.addEventListener('click', () => setGameMode('ai'));
+      modePvpBtn.addEventListener('click', () => setGameMode('pvp'));
+      modeAivaiBtn.addEventListener('click', () => setGameMode('aivai'));
+
+      size3Btn.addEventListener('click', () => setBoardSize(3));
+      size5Btn.addEventListener('click', () => setBoardSize(5));
+      size9Btn.addEventListener('click', () => setBoardSize(9));
+
+      speedSlowBtn.addEventListener('click', () => setAISpeed('slow'));
+      speedFastBtn.addEventListener('click', () => setAISpeed('fast'));
+      speedTurboBtn.addEventListener('click', () => setAISpeed('turbo'));
+
+      btnPause.addEventListener('click', () => {
+        aiPaused = !aiPaused;
+        btnPause.textContent = aiPaused ? 'Resume' : 'Pause';
+        if (aiPaused) {
+          clearTimers();
+          aiThinking = false;
+          if (!gameOver) updateStatusUI('paused');
+        } else if (!gameOver) {
+          triggerAIMove();
+        } else if (autoRematch) {
+          resetRound();
+        }
       });
 
-      modePvpBtn.addEventListener('click', () => {
-        if (!vsAI) return;
-        vsAI = false;
-        modePvpBtn.classList.add('active');
-        modeAiBtn.classList.remove('active');
-        updateScoreboardUI();
-        resetRound();
+      autoRematchCheckbox.addEventListener('change', (e) => {
+        autoRematch = e.target.checked;
+        if (autoRematch && gameOver && gameMode === 'aivai' && !aiPaused) {
+          resetRound();
+        }
       });
 
       btnPlayAgain.addEventListener('click', resetRound);
