@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Tic-Tac-Toe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF7EE;
+      --bg-peach: #FFE8D6;
+      --card-bg: #FFFFFF;
+      --cell-bg: #FFF9F2;
+      --cell-hover: #FFEFDC;
+      --tabby-accent: #F4974B;
+      --tabby-soft: #FFE4CC;
+      --tux-accent: #4A5568;
+      --tux-soft: #E2E8F0;
+      --text-main: #4A3B32;
+      --text-muted: #8B7365;
+      --win-glow: #FFD166;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 209, 102, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(244, 151, 75, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(203, 213, 225, 0.35) 0%, transparent 35%),
+        radial-gradient(#e8d5c4 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Cozy tactile card & buttons */
+    .cozy-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 3px solid #F3E2D2;
+      box-shadow: 0 18px 40px -12px rgba(139, 115, 101, 0.22), 0 6px 0 #EED9C4;
+    }
+
+    .board-container {
+      background: #F6E5D6;
+      border: 3px solid #EBD3BE;
+      box-shadow: inset 0 4px 10px rgba(139, 115, 101, 0.12);
+    }
+
+    .cell {
+      position: relative;
+      background: var(--cell-bg);
+      border: 2.5px solid #F1DFCE;
+      border-radius: 1.25rem;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 0 #EAD4C0;
+      overflow: hidden;
+      padding: 10%;
+    }
+
+    .cell:hover:not(.occupied):not(.game-over) {
+      background: var(--cell-hover);
+      transform: translateY(-2px);
+      border-color: #E8C5A5;
+      box-shadow: 0 6px 0 #E5C8AD;
+    }
+
+    .cell:active:not(.occupied):not(.game-over) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #E5C8AD;
+    }
+
+    .cell.occupied, .cell.game-over {
+      cursor: default;
+    }
+
+    .cell.win-cell {
+      background: #FFF3C4;
+      border-color: #F6C453;
+      box-shadow: 0 4px 0 #E5B13A, 0 0 22px rgba(255, 209, 102, 0.65);
+      z-index: 2;
+    }
+
+    .cell.dim-cell .cat-svg {
+      opacity: 0.45;
+      filter: saturate(0.7);
+      transition: opacity 0.35s ease, filter 0.35s ease;
+    }
+
+    /* Hover preview cat */
+    .preview-cat {
+      position: absolute;
+      inset: 12%;
+      opacity: 0;
+      transform: scale(0.82);
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .cell:hover:not(.occupied):not(.game-over) .preview-cat {
+      opacity: 0.38;
+      transform: scale(1);
+    }
+
+    /* Placed cat pop-in bounce */
+    @keyframes catPopIn {
+      0% { transform: scale(0.25) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      80% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .cat-placed {
+      animation: catPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Subtle eye blink animation */
+    @keyframes catBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    .cat-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: catBlink 4.2s infinite ease-in-out;
+    }
+
+    .cat-eye-delay {
+      animation-delay: 1.7s;
+    }
+
+    /* Winning celebration bounce */
+    @keyframes catCelebrate {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-7px) rotate(-6deg) scale(1.06); }
+      50% { transform: translateY(0) rotate(0deg) scale(1.03); }
+      75% { transform: translateY(-6px) rotate(6deg) scale(1.06); }
+    }
+
+    .win-cell .cat-svg {
+      animation: catCelebrate 0.9s ease-in-out infinite;
+    }
+
+    /* Winning line SVG overlay */
+    .win-line-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes drawLine {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .win-line-path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      stroke-linecap: round;
+    }
+
+    /* Tactile Buttons */
+    .btn-cozy {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border-radius: 1rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-cozy:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: #F4974B;
+      color: #FFFFFF;
+      border: 2px solid #E07D2D;
+      box-shadow: 0 4px 0 #D97222;
+    }
+    .btn-primary:hover {
+      background: #F6A460;
+    }
+    .btn-primary:active {
+      box-shadow: 0 2px 0 #D97222;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 2px solid #E6D3C1;
+      box-shadow: 0 4px 0 #DEC6B0;
+    }
+    .btn-secondary:hover {
+      background: #FFF6EE;
+    }
+    .btn-secondary:active {
+      box-shadow: 0 2px 0 #DEC6B0;
+    }
+
+    /* Mode toggle pill */
+    .mode-pill {
+      background: #F2E4D7;
+      border: 2px solid #E6D3C1;
+      border-radius: 9999px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(139, 115, 101, 0.18);
+    }
+
+    /* Active player card highlight */
+    .score-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      border: 2.5px solid #EFE0D2;
+    }
+
+    .score-card.active-tabby {
+      border-color: #F4974B;
+      background: #FFF6ED;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -4px rgba(244, 151, 75, 0.28);
+    }
+
+    .score-card.active-tux {
+      border-color: #4A5568;
+      background: #F1F5F9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -4px rgba(74, 85, 104, 0.25);
+    }
+
+    /* Confetti paw/heart particles */
+    @keyframes floatUpFade {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-90px) scale(1.2) rotate(25deg); opacity: 0; }
+    }
+
+    .celebrate-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.4rem;
+      animation: floatUpFade 1.2s ease-out forwards;
+      z-index: 30;
+    }
+
+    /* Thinking dots */
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .dot-1 { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+    .dot-2 { animation: pulseDot 1.2s infinite ease-in-out 0.2s; }
+    .dot-3 { animation: pulseDot 1.2s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Main Game Container -->
+  <main class="w-full max-w-md mx-auto">
+    <div class="cozy-card rounded-[2rem] p-5 sm:p-6 relative overflow-hidden">
+
+      <!-- Header -->
+      <header class="text-center mb-4 relative">
+        <div class="flex items-center justify-center gap-2 mb-1">
+          <span class="text-2xl select-none" aria-hidden="true">🐾</span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#4A3B32]">
+            Cat Tic-Tac-Toe
+          </h1>
+          <span class="text-2xl select-none" aria-hidden="true">🐾</span>
+        </div>
+
+        <!-- Mode Toggle & Sound -->
+        <div class="flex items-center justify-center gap-2 mt-3">
+          <div class="mode-pill" role="group" aria-label="Game Mode">
+            <button id="mode-ai" class="mode-btn active" type="button">vs AI Cat</button>
+            <button id="mode-pvp" class="mode-btn" type="button">2 Players</button>
+          </div>
+
+          <button id="sound-toggle" type="button" aria-label="Toggle Sound"
+            class="w-9 h-9 rounded-full bg-[#F2E4D7] border-2 border-[#E6D3C1] flex items-center justify-center text-[#6B5447] hover:bg-[#EAD8C7] transition cursor-pointer"
+            title="Toggle playful sounds">
+            <svg id="sound-icon-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-icon-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scoreboard -->
+      <section class="grid grid-cols-3 gap-2.5 mb-4" aria-label="Scoreboard">
+        <!-- Tabby Score -->
+        <div id="card-tabby" class="score-card rounded-2xl p-2.5 text-center bg-white active-tabby">
+          <div class="w-10 h-10 mx-auto mb-1" id="score-avatar-tabby"></div>
+          <div class="text-xs font-bold text-[#C96B20] leading-tight">Marmalade</div>
+          <div id="score-tabby" class="font-display text-xl font-bold text-[#4A3B32] mt-0.5">0</div>
+        </div>
+
+        <!-- Draws Score -->
+        <div id="card-draw" class="score-card rounded-2xl p-2.5 text-center bg-white flex flex-col justify-between">
+          <div class="text-2xl leading-none my-auto pt-1 select-none" aria-hidden="true">🧶</div>
+          <div>
+            <div class="text-xs font-bold text-[#8B7365] leading-tight">Draws</div>
+            <div id="score-draw" class="font-display text-xl font-bold text-[#4A3B32] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Tux Score -->
+        <div id="card-tux" class="score-card rounded-2xl p-2.5 text-center bg-white">
+          <div class="w-10 h-10 mx-auto mb-1" id="score-avatar-tux"></div>
+          <div id="tux-label" class="text-xs font-bold text-[#4A5568] leading-tight">AI Tux</div>
+          <div id="score-tux" class="font-display text-xl font-bold text-[#4A3B32] mt-0.5">0</div>
+        </div>
+      </section>
+
+      <!-- Turn / Status Banner -->
+      <div id="status-banner" class="flex items-center justify-center gap-2.5 rounded-2xl bg-[#FFF4E8] border-2 border-[#F1DFCE] py-2.5 px-4 mb-4 min-h-[3.25rem]">
+        <div id="status-avatar" class="w-7 h-7 flex-shrink-0"></div>
+        <span id="status-text" class="font-display font-semibold text-base sm:text-lg text-[#4A3B32]">
+          Marmalade's turn!
+        </span>
+      </div>
+
+      <!-- 3x3 Game Board -->
+      <div class="board-container rounded-[1.75rem] p-3 relative" id="board-wrapper">
+        <div id="board" class="grid grid-cols-3 gap-2.5 sm:gap-3 relative z-0" role="grid" aria-label="Tic Tac Toe Board">
+          <!-- Cells generated by JS -->
+        </div>
+
+        <!-- SVG Winning Line Overlay -->
+        <svg id="win-line-svg" class="win-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line id="win-line-path" class="win-line-path hidden" x1="0" y1="0" x2="0" y2="0"
+            stroke="#F4A236" stroke-width="4.5" />
+        </svg>
+
+        <!-- Celebration Particles Container -->
+        <div id="particles-layer" class="absolute inset-0 pointer-events-none overflow-hidden rounded-[1.75rem]"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3 mt-5">
+        <button id="btn-play-again" type="button" class="btn-cozy btn-primary flex-1 py-3 px-4 text-base flex items-center justify-center gap-2">
+          <span>Play Again</span>
+        </button>
+        <button id="btn-reset-scores" type="button" class="btn-cozy btn-secondary py-3 px-4 text-sm text-[#6B5447]">
+          Reset Scores
+        </button>
+      </div>
+
+    </div>
+
+    <p class="text-center text-xs text-[#9C8373] mt-3 font-medium">
+      Orange Tabby (Marmalade) goes first • Tap any square to place your cat
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      // ============================================================
+      // Inline SVG Cat Face Generators
+      // ============================================================
+      function getTabbyCatSVG({ isHappy = false, isPreview = false } = {}) {
+        const blinkClass = isPreview ? '' : 'cat-eye';
+        const eyeMarkup = isHappy
+          ? `
+            <!-- Happy curved eyes -->
+            <path d="M 32 54 Q 38 45 44 54" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 56 54 Q 62 45 68 54" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round"/>
+          `
+          : `
+            <!-- Cute blinking eyes -->
+            <g class="${blinkClass}">
+              <ellipse cx="37" cy="52" rx="4.8" ry="5.6" fill="#3D2B1F"/>
+              <circle cx="38.8" cy="49.8" r="1.9" fill="#FFFFFF"/>
+            </g>
+            <g class="${blinkClass}">
+              <ellipse cx="63" cy="52" rx="4.8" ry="5.6" fill="#3D2B1F"/>
+              <circle cx="64.8" cy="49.8" r="1.9" fill="#FFFFFF"/>
+            </g>
+          `;
+
+        return `
+          <svg viewBox="0 0 100 100" class="cat-svg w-full h-full overflow-visible" aria-hidden="true">
+            <!-- Ears -->
+            <path d="M 18 42 L 22 14 Q 24 8 30 12 L 46 27 Z" fill="#F4974B" stroke="#C96B20" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 24 36 L 26 20 L 38 30 Z" fill="#FFC4D0"/>
+            <path d="M 82 42 L 78 14 Q 76 8 70 12 L 54 27 Z" fill="#F4974B" stroke="#C96B20" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 76 36 L 74 20 L 62 30 Z" fill="#FFC4D0"/>
+
+            <!-- Face base -->
+            <ellipse cx="50" cy="56" rx="35" ry="30" fill="#F9AD6A" stroke="#C96B20" stroke-width="3.2"/>
+
+            <!-- Tabby forehead stripes -->
+            <path d="M 50 28 L 50 40" stroke="#D46E24" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M 40 31 L 43 39" stroke="#D46E24" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M 60 31 L 57 39" stroke="#D46E24" stroke-width="3.6" stroke-linecap="round"/>
+
+            <!-- Cheek stripes -->
+            <path d="M 19 54 L 26 55" stroke="#D46E24" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 20 62 L 27 61" stroke="#D46E24" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 81 54 L 74 55" stroke="#D46E24" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 80 62 L 73 61" stroke="#D46E24" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Cream muzzle patch -->
+            <ellipse cx="50" cy="65" rx="16" ry="11" fill="#FFF3E4" opacity="0.9"/>
+
+            <!-- Rosy cheeks -->
+            <ellipse cx="29" cy="62" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.65"/>
+            <ellipse cx="71" cy="62" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.65"/>
+
+            <!-- Eyes -->
+            ${eyeMarkup}
+
+            <!-- Nose & smile -->
+            <path d="M 46.5 60 Q 50 58 53.5 60 L 50 64.5 Z" fill="#E87A88"/>
+            <path d="M 42 66 Q 46 71 50 65.5 Q 54 71 58 66" fill="none" stroke="#4A3222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Whiskers -->
+            <path d="M 27 66 L 13 64 M 27 70 L 14 73" stroke="#8F5529" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M 73 66 L 87 64 M 73 70 L 86 73" stroke="#8F5529" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        `;
+      }
+
+      function getTuxCatSVG({ isHappy = false, isPreview = false } = {}) {
+        const blinkClass = isPreview ? '' : 'cat-eye cat-eye-delay';
+        const eyeMarkup = isHappy
+          ? `
+            <!-- Happy curved eyes -->
+            <path d="M 32 54 Q 38 45 44 54" fill="none" stroke="#2D3748" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 56 54 Q 62 45 68 54" fill="none" stroke="#2D3748" stroke-width="4" stroke-linecap="round"/>
+          `
+          : `
+            <!-- Cute blinking eyes -->
+            <g class="${blinkClass}">
+              <ellipse cx="37" cy="52" rx="5.2" ry="5.8" fill="#68D391"/>
+              <ellipse cx="37" cy="52" rx="3.4" ry="4.6" fill="#1A202C"/>
+              <circle cx="38.8" cy="49.5" r="1.9" fill="#FFFFFF"/>
+            </g>
+            <g class="${blinkClass}">
+              <ellipse cx="63" cy="52" rx="5.2" ry="5.8" fill="#68D391"/>
+              <ellipse cx="63" cy="52" rx="3.4" ry="4.6" fill="#1A202C"/>
+              <circle cx="64.8" cy="49.5" r="1.9" fill="#FFFFFF"/>
+            </g>
+          `;
+
+        return `
+          <svg viewBox="0 0 100 100" class="cat-svg w-full h-full overflow-visible" aria-hidden="true">
+            <!-- Ears -->
+            <path d="M 18 42 L 22 14 Q 24 8 30 12 L 46 27 Z" fill="#3B4252" stroke="#1E2430" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 24 36 L 26 20 L 38 30 Z" fill="#F2B8C6"/>
+            <path d="M 82 42 L 78 14 Q 76 8 70 12 L 54 27 Z" fill="#3B4252" stroke="#1E2430" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M 76 36 L 74 20 L 62 30 Z" fill="#F2B8C6"/>
+
+            <!-- Face base (Dark slate tuxedo coat) -->
+            <ellipse cx="50" cy="56" rx="35" ry="30" fill="#3B4252" stroke="#1E2430" stroke-width="3.2"/>
+
+            <!-- White tuxedo blaze / muzzle patch -->
+            <path d="M 50 38 C 44 50, 24 54, 24 68 C 24 80, 38 84, 50 84 C 62 84, 76 80, 76 68 C 76 54, 56 50, 50 38 Z" fill="#FFFFFF"/>
+
+            <!-- Little bow tie -->
+            <path d="M 50 85 L 40 80 L 40 90 Z" fill="#F4728A" stroke="#C94A63" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M 50 85 L 60 80 L 60 90 Z" fill="#F4728A" stroke="#C94A63" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="50" cy="85" r="2.8" fill="#FF9EB0" stroke="#C94A63" stroke-width="1.5"/>
+
+            <!-- Rosy cheeks -->
+            <ellipse cx="30" cy="63" rx="5.2" ry="3.2" fill="#FFA8B8" opacity="0.65"/>
+            <ellipse cx="70" cy="63" rx="5.2" ry="3.2" fill="#FFA8B8" opacity="0.65"/>
+
+            <!-- Eyes -->
+            ${eyeMarkup}
+
+            <!-- Nose & smile -->
+            <path d="M 46.5 60 Q 50 58 53.5 60 L 50 64.5 Z" fill="#F291A3"/>
+            <path d="M 42 66 Q 46 71 50 65.5 Q 54 71 58 66" fill="none" stroke="#2D3748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Whiskers -->
+            <path d="M 27 66 L 13 64 M 27 70 L 14 73" stroke="#A0AEC0" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 73 66 L 87 64 M 73 70 L 86 73" stroke="#A0AEC0" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      // ============================================================
+      // Tiny Web Audio Sound Effects (No external URLs)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playPopSound(isTabby) {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const baseFreq = isTabby ? 460 : 380;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.09);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      function playWinSound() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.13, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        });
+      }
+
+      function playDrawSound() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        [392, 349.23].forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.12;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.1, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        });
+      }
+
+      // ============================================================
+      // Game State
+      // ============================================================
+      const WIN_COMBOS = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
+        [0, 4, 8], [2, 4, 6]             // diagonals
+      ];
+
+      // Coordinates in 0-100 SVG viewBox for each cell center
+      const CELL_CENTERS = [
+        [16.6, 16.6], [50, 16.6], [83.3, 16.6],
+        [16.6, 50],   [50, 50],   [83.3, 50],
+        [16.6, 83.3], [50, 83.3], [83.3, 83.3]
+      ];
+
+      let board = Array(9).fill(null);
+      let currentPlayer = 'tabby'; // 'tabby' or 'tux'
+      let gameOver = false;
+      let vsAI = true;
+      let aiThinking = false;
+      let aiTimeout = null;
+      let scores = { tabby: 0, tux: 0, draw: 0 };
+
+      // DOM References
+      const boardEl = document.getElementById('board');
+      const statusAvatarEl = document.getElementById('status-avatar');
+      const statusTextEl = document.getElementById('status-text');
+      const scoreTabbyEl = document.getElementById('score-tabby');
+      const scoreTuxEl = document.getElementById('score-tux');
+      const scoreDrawEl = document.getElementById('score-draw');
+      const cardTabbyEl = document.getElementById('card-tabby');
+      const cardTuxEl = document.getElementById('card-tux');
+      const tuxLabelEl = document.getElementById('tux-label');
+      const winLinePathEl = document.getElementById('win-line-path');
+      const particlesLayerEl = document.getElementById('particles-layer');
+
+      const modeAiBtn = document.getElementById('mode-ai');
+      const modePvpBtn = document.getElementById('mode-pvp');
+      const btnPlayAgain = document.getElementById('btn-play-again');
+      const btnResetScores = document.getElementById('btn-reset-scores');
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+
+      // Populate scoreboard avatars
+      document.getElementById('score-avatar-tabby').innerHTML = getTabbyCatSVG();
+      document.getElementById('score-avatar-tux').innerHTML = getTuxCatSVG();
+
+      // ============================================================
+      // Rendering & UI Helpers
+      // ============================================================
+      function getCatName(player) {
+        if (player === 'tabby') return 'Marmalade';
+        return vsAI ? 'AI Tux' : 'Tux';
+      }
+
+      function renderBoard() {
+        boardEl.innerHTML = '';
+        const previewSVG = currentPlayer === 'tabby'
+          ? getTabbyCatSVG({ isPreview: true })
+          : getTuxCatSVG({ isPreview: true });
+
+        board.forEach((cellVal, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cell';
+          btn.setAttribute('aria-label', `Square ${idx + 1}${cellVal ? `, occupied by ${getCatName(cellVal)}` : ''}`);
+          btn.dataset.index = idx;
+
+          if (cellVal) {
+            btn.classList.add('occupied');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'w-full h-full cat-placed';
+            wrapper.innerHTML = cellVal === 'tabby' ? getTabbyCatSVG() : getTuxCatSVG();
+            btn.appendChild(wrapper);
+          } else {
+            const preview = document.createElement('div');
+            preview.className = 'preview-cat';
+            preview.innerHTML = previewSVG;
+            btn.appendChild(preview);
+          }
+
+          if (gameOver || aiThinking) {
+            btn.classList.add('game-over');
+          }
+
+          btn.addEventListener('click', () => handleCellClick(idx));
+          boardEl.appendChild(btn);
+        });
+      }
+
+      function updateHoverPreviews() {
+        const previewSVG = currentPlayer === 'tabby'
+          ? getTabbyCatSVG({ isPreview: true })
+          : getTuxCatSVG({ isPreview: true });
+
+        const cells = boardEl.querySelectorAll('.cell');
+        cells.forEach((cell, idx) => {
+          const preview = cell.querySelector('.preview-cat');
+          if (preview && !board[idx]) {
+            preview.innerHTML = previewSVG;
+          }
+          if (gameOver || aiThinking) {
+            cell.classList.add('game-over');
+          } else if (!board[idx]) {
+            cell.classList.remove('game-over');
+          }
+        });
+      }
+
+      function updateStatusUI(state = 'turn', winner = null) {
+        cardTabbyEl.classList.remove('active-tabby');
+        cardTuxEl.classList.remove('active-tux');
+
+        if (state === 'win') {
+          statusAvatarEl.innerHTML = winner === 'tabby'
+            ? getTabbyCatSVG({ isHappy: true })
+            : getTuxCatSVG({ isHappy: true });
+          statusTextEl.textContent = `${getCatName(winner)} wins! Purr-fect! 🎉`;
+          if (winner === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
+        } else if (state === 'draw') {
+          statusAvatarEl.innerHTML = `<span class="text-2xl leading-none">🧶</span>`;
+          statusTextEl.textContent = `It's a cat nap! (Draw)`;
+        } else if (state === 'thinking') {
+          statusAvatarEl.innerHTML = getTuxCatSVG({ isPreview: true });
+          statusTextEl.innerHTML = `AI Tux is thinking <span class="inline-flex gap-0.5 ml-0.5"><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-1"></span><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-2"></span><span class="w-1.5 h-1.5 bg-[#4A5568] rounded-full inline-block dot-3"></span></span>`;
+          cardTuxEl.classList.add('active-tux');
+        } else {
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby'
+            ? getTabbyCatSVG()
+            : getTuxCatSVG();
+          statusTextEl.textContent = `${getCatName(currentPlayer)}'s turn!`;
+          if (currentPlayer === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
+        }
+      }
+
+      function updateScoreboardUI() {
+        scoreTabbyEl.textContent = scores.tabby;
+        scoreTuxEl.textContent = scores.tux;
+        scoreDrawEl.textContent = scores.draw;
+        tuxLabelEl.textContent = vsAI ? 'AI Tux' : 'Tux';
+      }
+
+      function spawnCelebration() {
+        const emojis = ['🐾', '✨', '💖', '🐟', '🎉'];
+        for (let i = 0; i < 12; i++) {
+          const span = document.createElement('span');
+          span.className = 'celebrate-particle';
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          span.style.left = `${10 + Math.random() * 80}%`;
+          span.style.bottom = `${10 + Math.random() * 30}%`;
+          span.style.animationDelay = `${Math.random() * 0.45}s`;
+          particlesLayerEl.appendChild(span);
+          setTimeout(() => span.remove(), 1700);
+        }
+      }
+
+      function drawWinLine(combo, winner) {
+        const [startIdx, , endIdx] = combo;
+        const [x1, y1] = CELL_CENTERS[startIdx];
+        const [x2, y2] = CELL_CENTERS[endIdx];
+        winLinePathEl.setAttribute('x1', x1);
+        winLinePathEl.setAttribute('y1', y1);
+        winLinePathEl.setAttribute('x2', x2);
+        winLinePathEl.setAttribute('y2', y2);
+        winLinePathEl.setAttribute('stroke', winner === 'tabby' ? '#E87E2A' : '#4A5568');
+        winLinePathEl.classList.remove('hidden');
+        // Restart animation
+        winLinePathEl.style.animation = 'none';
+        winLinePathEl.offsetHeight;
+        winLinePathEl.style.animation = '';
+      }
+
+      // ============================================================
+      // Game Logic
+      // ============================================================
+      function checkWinner(currentBoard) {
+        for (const combo of WIN_COMBOS) {
+          const [a, b, c] = combo;
+          if (currentBoard[a] && currentBoard[a] === currentBoard[b] && currentBoard[a] === currentBoard[c]) {
+            return { winner: currentBoard[a], combo };
+          }
+        }
+        if (currentBoard.every(cell => cell !== null)) {
+          return { winner: 'draw', combo: null };
+        }
+        return null;
+      }
+
+      function placeCat(index, player) {
+        board[index] = player;
+        playPopSound(player === 'tabby');
+
+        const cellEl = boardEl.querySelector(`[data-index="${index}"]`);
+        if (cellEl) {
+          cellEl.classList.add('occupied');
+          cellEl.innerHTML = '';
+          const wrapper = document.createElement('div');
+          wrapper.className = 'w-full h-full cat-placed';
+          wrapper.innerHTML = player === 'tabby' ? getTabbyCatSVG() : getTuxCatSVG();
+          cellEl.appendChild(wrapper);
+          cellEl.setAttribute('aria-label', `Square ${index + 1}, occupied by ${getCatName(player)}`);
+        }
+
+        const result = checkWinner(board);
+        if (result) {
+          gameOver = true;
+          if (result.winner === 'draw') {
+            scores.draw++;
+            updateScoreboardUI();
+            updateStatusUI('draw');
+            playDrawSound();
+          } else {
+            scores[result.winner]++;
+            updateScoreboardUI();
+            updateStatusUI('win', result.winner);
+            playWinSound();
+            spawnCelebration();
+
+            // Highlight winning cells with happy cats
+            const allCells = boardEl.querySelectorAll('.cell');
+            allCells.forEach((el, idx) => {
+              el.classList.add('game-over');
+              if (result.combo.includes(idx)) {
+                el.classList.add('win-cell');
+                const happySVG = result.winner === 'tabby'
+                  ? getTabbyCatSVG({ isHappy: true })
+                  : getTuxCatSVG({ isHappy: true });
+                el.innerHTML = `<div class="w-full h-full">${happySVG}</div>`;
+              } else if (board[idx]) {
+                el.classList.add('dim-cell');
+              }
+            });
+
+            drawWinLine(result.combo, result.winner);
+          }
+          return true;
+        }
+
+        // Switch turns
+        currentPlayer = player === 'tabby' ? 'tux' : 'tabby';
+        updateHoverPreviews();
+        updateStatusUI('turn');
+        return false;
+      }
+
+      function handleCellClick(index) {
+        if (gameOver || aiThinking || board[index] !== null) return;
+
+        const ended = placeCat(index, currentPlayer);
+        if (!ended && vsAI && currentPlayer === 'tux') {
+          triggerAIMove();
+        }
+      }
+
+      // Simple smart AI cat (win -> block -> center -> corner -> random)
+      function getBestAIMove() {
+        const empty = board.map((v, i) => (v === null ? i : null)).filter(v => v !== null);
+        if (empty.length === 0) return null;
+
+        // 1. Try to win
+        for (const i of empty) {
+          board[i] = 'tux';
+          if (checkWinner(board)?.winner === 'tux') {
+            board[i] = null;
+            return i;
+          }
+          board[i] = null;
+        }
+
+        // 2. Block player win
+        for (const i of empty) {
+          board[i] = 'tabby';
+          if (checkWinner(board)?.winner === 'tabby') {
+            board[i] = null;
+            return i;
+          }
+          board[i] = null;
+        }
+
+        // 3. Take center if available
+        if (board[4] === null) return 4;
+
+        // 4. Take a random corner
+        const corners = [0, 2, 6, 8].filter(i => board[i] === null);
+        if (corners.length > 0) {
+          return corners[Math.floor(Math.random() * corners.length)];
+        }
+
+        // 5. Fallback to any empty spot
+        return empty[Math.floor(Math.random() * empty.length)];
+      }
+
+      function triggerAIMove() {
+        aiThinking = true;
+        updateHoverPreviews();
+        updateStatusUI('thinking');
+
+        aiTimeout = setTimeout(() => {
+          aiThinking = false;
+          const move = getBestAIMove();
+          if (move !== null && !gameOver) {
+            placeCat(move, 'tux');
+          }
+        }, 520);
+      }
+
+      function resetRound() {
+        if (aiTimeout) {
+          clearTimeout(aiTimeout);
+          aiTimeout = null;
+        }
+        aiThinking = false;
+        board = Array(9).fill(null);
+        currentPlayer = 'tabby';
+        gameOver = false;
+        winLinePathEl.classList.add('hidden');
+        particlesLayerEl.innerHTML = '';
+        renderBoard();
+        updateStatusUI('turn');
+      }
+
+      function resetScores() {
+        scores = { tabby: 0, tux: 0, draw: 0 };
+        updateScoreboardUI();
+        resetRound();
+      }
+
+      // ============================================================
+      // Event Listeners
+      // ============================================================
+      modeAiBtn.addEventListener('click', () => {
+        if (vsAI) return;
+        vsAI = true;
+        modeAiBtn.classList.add('active');
+        modePvpBtn.classList.remove('active');
+        updateScoreboardUI();
+        resetRound();
+      });
+
+      modePvpBtn.addEventListener('click', () => {
+        if (!vsAI) return;
+        vsAI = false;
+        modePvpBtn.classList.add('active');
+        modeAiBtn.classList.remove('active');
+        updateScoreboardUI();
+        resetRound();
+      });
+
+      btnPlayAgain.addEventListener('click', resetRound);
+      btnResetScores.addEventListener('click', resetScores);
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIconOn.classList.toggle('hidden', !soundEnabled);
+        soundIconOff.classList.toggle('hidden', soundEnabled);
+      });
+
+      // Initialize
+      updateScoreboardUI();
+      renderBoard();
+      updateStatusUI('turn');
+    })();
+  </script>
+</body>
+</html>
