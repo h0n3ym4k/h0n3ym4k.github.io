@@ -86,6 +86,7 @@ do
 #	rsync -avz --dry-run /var/log/portage/build/${d}/*.html /mnt/Downloads/portage-build-log/${d}
 #	rsync -avz /var/log/portage/build/${d}/*.html /mnt/Downloads/portage-build-log/${d}
 	cp -nv /var/log/portage/build/"${d}"/*.html /mnt/Downloads/portage-build-log/"${d}"/
+	cp -nv /root/viewer.html /mnt/Downloads/portage-build-log/viewer.html
 done
 
 #step 4 - summary.log
