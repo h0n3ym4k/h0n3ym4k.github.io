@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portage Build Log Viewer</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #18212d;
+      --border: #263242;
+      --text: #e6edf3;
+      --muted: #93a4b8;
+      --qa: #ffd400;
+      --qa-bg: rgba(255, 212, 0, 0.12);
+      --lto: #03fcec;
+      --lto-bg: rgba(3, 252, 236, 0.12);
+      --err: #ff5c77;
+      --err-bg: rgba(255, 92, 119, 0.12);
+      --other: #a5b4fc;
+      --other-bg: rgba(165, 180, 252, 0.12);
+      --accent: #58a6ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .meta code {
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .file-label:hover {
+      border-color: var(--accent);
+    }
+
+    .file-label input[type="file"] {
+      display: none;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 760px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input[type="search"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      color: #fff;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(88, 166, 255, 0.05);
+    }
+
+    td a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    td code {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .badge-qa { color: var(--qa); background: var(--qa-bg); border: 1px solid rgba(255, 212, 0, 0.35); }
+    .badge-lto { color: var(--lto); background: var(--lto-bg); border: 1px solid rgba(3, 252, 236, 0.35); }
+    .badge-err { color: var(--err); background: var(--err-bg); border: 1px solid rgba(255, 92, 119, 0.35); }
+    .badge-other { color: var(--other); background: var(--other-bg); border: 1px solid rgba(165, 180, 252, 0.35); }
+
+    .notice {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .notice strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Portage Build Log</h1>
+        <p class="meta">Local HTML viewer querying <code>./index.html</code> directly (no external data sources)</p>
+      </div>
+      <div class="source-bar">
+        <button id="reload-btn" type="button">Reload ./index.html</button>
+        <label class="file-label" title="Fallback if opening via file:// where browsers block fetch()">
+          Load local HTML file
+          <input id="file-input" type="file" accept=".html,.htm" />
+        </label>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Search and filter controls">
+      <input id="search" type="search" placeholder="Filter by package, category, filename, or section…" autocomplete="off" />
+      <div class="filters">
+        <button type="button" data-bucket="all" aria-pressed="true">All</button>
+        <button type="button" data-bucket="qa" aria-pressed="false">QA Notice</button>
+        <button type="button" data-bucket="lto" aria-pressed="false">LTO</button>
+        <button type="button" data-bucket="err" aria-pressed="false">Errors</button>
+        <button type="button" id="dedupe-btn" aria-pressed="false">Deduplicate</button>
+      </div>
+    </section>
+
+    <div class="stats">
+      <span id="stats">Waiting for index.html…</span>
+      <span id="source-status" class="status-pill">source: ./index.html</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 120px;">Section</th>
+            <th style="width: 34%;">Package / Label</th>
+            <th>Log File</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td colspan="3" style="color: var(--muted);">Loading <code>./index.html</code>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="notice" class="notice" hidden></div>
+  </div>
+
+  <script>
+    const state = {
+      items: [],
+      bucket: "all",
+      query: "",
+      dedupe: false,
+    };
+
+    const rowsEl = document.getElementById("rows");
+    const statsEl = document.getElementById("stats");
+    const sourceStatusEl = document.getElementById("source-status");
+    const noticeEl = document.getElementById("notice");
+    const searchEl = document.getElementById("search");
+    const dedupeBtn = document.getElementById("dedupe-btn");
+    const reloadBtn = document.getElementById("reload-btn");
+    const fileInput = document.getElementById("file-input");
+
+    const BUCKET_META = {
+      qa: ["QA Notice", "badge-qa"],
+      lto: ["LTO", "badge-lto"],
+      err: ["Error", "badge-err"],
+      other: ["Other", "badge-other"],
+    };
+
+    function classifySection(text) {
+      const s = (text || "").toLowerCase();
+      if (s.includes("error") || s.includes("fail") || s.includes("ff0000") || s.includes("red")) return "err";
+      if (s.includes("qa") || s.includes("ffff00") || s.includes("yellow")) return "qa";
+      if (s.includes("lto") || s.includes("flto") || s.includes("03fcec")) return "lto";
+      return "other";
+    }
+
+    function extractPackageName(href, linkText) {
+      const cleanText = (linkText || "").trim();
+      if (cleanText && !cleanText.endsWith(".html") && !cleanText.includes("/")) {
+        return cleanText;
+      }
+      const raw = (cleanText || href || "").split("?")[0].split("#")[0];
+      const noExt = raw.replace(/(_emerge-info)?\.log\.html$/i, "").replace(/\.html$/i, "");
+      const m = noExt.match(/([^/]+\/[^/]+?)(?:_\d{8}-\d{6})?$/);
+      if (m) return m[1];
+      return noExt.replace(/^.*\//, "") || raw;
+    }
+
+    function parseIndexHtml(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const found = [];
+
+      // Parse every <table> using nearest preceding heading/text or bgcolor for bucket detection
+      const tables = doc.querySelectorAll("table");
+      tables.forEach((table) => {
+        const bg = (table.getAttribute("bgcolor") || "").toLowerCase();
+        const headerText = (table.querySelector("th, caption, tr")?.textContent || "").trim();
+        let bucket = classifySection(`${bg} ${headerText}`);
+
+        if (bucket === "other") {
+          let prev = table.previousElementSibling;
+          let steps = 0;
+          while (prev && steps < 4) {
+            const candidate = classifySection(`${prev.textContent || ""} ${prev.getAttribute?.("bgcolor") || ""}`);
+            if (candidate !== "other") {
+              bucket = candidate;
+              break;
+            }
+            prev = prev.previousElementSibling;
+            steps++;
+          }
+        }
+
+        table.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href").trim();
+          if (!href || /^(https?:|mailto:|javascript:|#)/i.test(href)) return;
+          found.push({
+            bucket,
+            pkg: extractPackageName(href, a.textContent),
+            file: href,
+          });
+        });
+      });
+
+      // Fallback: if no tables matched (or the modern index.html embeds a JS array/table),
+      // capture any relative .html log links outside tables.
+      if (found.length === 0) {
+        doc.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href").trim();
+          if (!href || /^(https?:|mailto:|javascript:|#)/i.test(href)) return;
+          if (!href.toLowerCase().endsWith(".html")) return;
+          const rowText = a.closest("tr, li, p, div")?.textContent || "";
+          found.push({
+            bucket: classifySection(rowText),
+            pkg: extractPackageName(href, a.textContent),
+            file: href,
+          });
+        });
+      }
+
+      return found;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFilteredItems() {
+      let list = state.items;
+
+      if (state.bucket !== "all") {
+        list = list.filter((item) => item.bucket === state.bucket);
+      }
+
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        list = list.filter((item) =>
+          `${item.pkg} ${item.file} ${item.bucket}`.toLowerCase().includes(q)
+        );
+      }
+
+      if (state.dedupe) {
+        const seen = new Set();
+        list = list.filter((item) => {
+          const key = `${item.bucket}::${item.file}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      }
+
+      return list;
+    }
+
+    function render() {
+      const items = getFilteredItems();
+      const counts = state.items.reduce((acc, i) => {
+        acc[i.bucket] = (acc[i.bucket] || 0) + 1;
+        return acc;
+      }, {});
+
+      statsEl.textContent =
+        `Showing ${items.length} of ${state.items.length} entries · ` +
+        `QA: ${counts.qa || 0} · LTO: ${counts.lto || 0} · Errors: ${counts.err || 0}` +
+        (counts.other ? ` · Other: ${counts.other}` : "");
+
+      if (items.length === 0) {
+        rowsEl.innerHTML = `<tr><td colspan="3" style="color: var(--muted);">No matching log entries.</td></tr>`;
+        return;
+      }
+
+      rowsEl.innerHTML = items.map((item) => {
+        const [label, cls] = BUCKET_META[item.bucket] || BUCKET_META.other;
+        return `
+          <tr>
+            <td><span class="badge ${cls}">${escapeHtml(label)}</span></td>
+            <td><code>${escapeHtml(item.pkg)}</code></td>
+            <td><a href="${escapeHtml(item.file)}">${escapeHtml(item.file)}</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadFromFetch() {
+      noticeEl.hidden = true;
+      sourceStatusEl.textContent = "source: fetching ./index.html…";
+      try {
+        const res = await fetch("./index.html", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        const html = await res.text();
+        state.items = parseIndexHtml(html);
+        sourceStatusEl.textContent = "source: ./index.html";
+        render();
+      } catch (err) {
+        state.items = [];
+        sourceStatusEl.textContent = "source: load failed";
+        rowsEl.innerHTML = `<tr><td colspan="3" style="color: var(--err);">Could not fetch <code>./index.html</code> (${escapeHtml(err.message)}).</td></tr>`;
+        noticeEl.hidden = false;
+        noticeEl.innerHTML =
+          `<strong>Note:</strong> Browsers block <code>fetch("./index.html")</code> when opened directly via <code>file://</code>. ` +
+          `Serve this directory over HTTP (e.g. <code>python3 -m http.server</code>) or use <strong>Load local HTML file</strong> above.`;
+        statsEl.textContent = "Showing 0 of 0 entries";
+      }
+    }
+
+    document.querySelectorAll("[data-bucket]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bucket = btn.dataset.bucket;
+        document.querySelectorAll("[data-bucket]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        );
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", (e) => {
+      state.query = e.target.value.trim();
+      render();
+    });
+
+    dedupeBtn.addEventListener("click", () => {
+      state.dedupe = !state.dedupe;
+      dedupeBtn.setAttribute("aria-pressed", String(state.dedupe));
+      render();
+    });
+
+    reloadBtn.addEventListener("click", loadFromFetch);
+
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      noticeEl.hidden = true;
+      const html = await file.text();
+      state.items = parseIndexHtml(html);
+      sourceStatusEl.textContent = `source: ${file.name}`;
+      render();
+    });
+
+    loadFromFetch();
+  </script>
+</body>
+</html>
