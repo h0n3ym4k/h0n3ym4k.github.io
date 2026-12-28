@@ -249,7 +249,7 @@ echo "<br/>" >> index.html.tmp.1
 
 #-size use without filenames better
 find -size +2M -exec rm -f {} \;
-files2=($(find -iname \*.html ! -iname \*emerge-info.log.html ! -iname genkernel.log.html ! -iname kernel.config.log.html ! -iname index.html ! -iname qa_notice.html ! -iname lto_notice.html ! -iname weekly.html ! -iname world.html |cut -b1,2 --complement))
+files2=($(find -iname \*.html ! -iname \*emerge-info.log.html ! -iname genkernel.log.html ! -iname kernel.config.log.html ! -iname index.html ! -iname qa_notice.html ! -iname lto_notice.html ! -iname weekly.html ! -iname world.html ! -iname viewer.html|cut -b1,2 --complement))
 for f in "${files2[@]}"
 do
 	info=$(echo "${f}" | rev | cut -d_ -f1 --complement | rev)
