@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Cozy 3D Cat Tic-Tac-Toe game featuring sculpted Tabby and Tuxedo cat figurines, 3x3x3, 5x5x5, and 9x9x9 stacked cube modes, classic 3x3, 5x5, and 9x9 boards, smart heuristic AI, and Web Audio sound effects in a single HTML file." />
+  <title>Cat Tic-Tac-Toe 3D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='38' r='16' fill='%23F4974B'/%3E%3Ccircle cx='16' cy='24' r='7' fill='%23F4974B'/%3E%3Ccircle cx='32' cy='16' r='7' fill='%23F4974B'/%3E%3Ccircle cx='48' cy='24' r='7' fill='%23F4974B'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-cream: #FFF7EE;
+      --bg-peach: #FFE5CE;
+      --panel-bg: rgba(255, 252, 247, 0.84);
+      --panel-border: rgba(235, 208, 184, 0.92);
+      --pill-bg: rgba(242, 227, 212, 0.9);
+      --tabby: #F4974B;
+      --tabby-dark: #C96B20;
+      --tabby-soft: #FFF1E2;
+      --tux: #4A5568;
+      --tux-dark: #2D3748;
+      --tux-soft: #EEF2F6;
+      --text-main: #4A3B32;
+      --text-muted: #866E60;
+      --shadow-soft: 0 12px 30px -10px rgba(120, 92, 72, 0.2), 0 4px 0 rgba(234, 212, 192, 0.9);
+      --font-display: ui-rounded, 'SF Pro Rounded', 'Trebuchet MS', 'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
+      --font-body: ui-rounded, 'SF Pro Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 214, 128, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 86% 80%, rgba(244, 151, 75, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 82% 14%, rgba(203, 213, 225, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 50% 62%, #FFF9F2 0%, #FDEEE0 68%, #F8E3D0 100%);
+    }
+
+    /* Fullscreen WebGL canvas */
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #gl-canvas.dragging {
+      cursor: grabbing;
+    }
+    #gl-canvas.hovering-cell {
+      cursor: pointer;
+    }
+
+    /* Fallback if WebGL unavailable */
+    #webgl-fallback {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+      background: var(--bg-cream);
+      text-align: center;
+    }
+    #webgl-fallback .fallback-card {
+      max-width: 380px;
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+      background: #fff;
+      border: 2px solid var(--panel-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Floating HUD */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 0.75rem 0.9rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+    .hud-top > * {
+      pointer-events: auto;
+    }
+
+    .hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 100%;
+    }
+
+    .glass-bar {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--panel-border);
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px -10px rgba(120, 92, 72, 0.22), 0 3px 0 rgba(235, 211, 189, 0.85);
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.9rem;
+    }
+    .brand-chip h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+    .brand-badge {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.14rem 0.42rem;
+      border-radius: 9999px;
+      background: var(--tabby);
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      background: var(--pill-bg);
+      border: 2px solid rgba(226, 199, 174, 0.95);
+      box-shadow: 0 6px 14px -10px rgba(120, 92, 72, 0.22);
+    }
+
+    .pill-btn {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.3rem 0.68rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .pill-btn:hover {
+      color: var(--text-main);
+    }
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+    .pill-btn.active {
+      background: #FFFFFF;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(120, 92, 72, 0.18);
+    }
+    .pill-btn-layer {
+      padding: 0.25rem 0.46rem;
+      font-size: 0.72rem;
+    }
+
+    .icon-btn {
+      width: 2.05rem;
+      height: 2.05rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(226, 199, 174, 0.95);
+      background: var(--panel-bg);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.14s ease;
+      box-shadow: 0 3px 0 rgba(226, 199, 174, 0.85);
+    }
+    .icon-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .icon-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(226, 199, 174, 0.85);
+    }
+
+    .win-badge {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(255, 240, 221, 0.92);
+      border: 2px solid rgba(240, 206, 168, 0.95);
+      color: #9C5C20;
+      white-space: nowrap;
+    }
+
+    /* Status & Scoreboard bar */
+    .status-score-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.22rem 0.62rem 0.22rem 0.32rem;
+      border-radius: 9999px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(235, 211, 189, 0.9);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px -8px rgba(120, 92, 72, 0.2);
+    }
+    .score-chip .avatar {
+      width: 1.45rem;
+      height: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-chip .val {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      min-width: 1ch;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .score-chip.draw-chip {
+      padding: 0.22rem 0.6rem;
+      color: var(--text-muted);
+    }
+    .score-chip.active-tabby {
+      border-color: var(--tabby);
+      background: rgba(255, 245, 234, 0.96);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 6px 14px -5px rgba(244, 151, 75, 0.38);
+    }
+    .score-chip.active-tux {
+      border-color: var(--tux);
+      background: rgba(241, 245, 249, 0.96);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 6px 14px -5px rgba(74, 85, 104, 0.34);
+    }
+
+    #status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.85rem 0.28rem 0.45rem;
+      border-radius: 9999px;
+      background: rgba(255, 252, 247, 0.92);
+      border: 2px solid rgba(235, 211, 189, 0.95);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px -8px rgba(120, 92, 72, 0.2);
+      min-height: 2rem;
+    }
+    #status-avatar {
+      width: 1.4rem;
+      height: 1.4rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Thinking dots */
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.55); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .thinking-dots {
+      display: inline-flex;
+      gap: 3px;
+      margin-left: 3px;
+      align-items: center;
+    }
+    .thinking-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseDot 1.15s infinite ease-in-out;
+    }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    /* Bottom HUD */
+    .hud-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 0 0.85rem 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+    .hud-bottom > * {
+      pointer-events: auto;
+    }
+
+    .context-panel {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--panel-border);
+      box-shadow: 0 8px 20px -10px rgba(120, 92, 72, 0.22);
+    }
+    .context-panel.visible {
+      display: inline-flex;
+    }
+
+    .spread-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: var(--font-display);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+    }
+    .spread-label input[type="range"] {
+      width: 68px;
+      accent-color: var(--tabby);
+      cursor: pointer;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+    .check-label input {
+      accent-color: var(--tabby);
+      width: 0.9rem;
+      height: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-cozy {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.48rem 1.08rem;
+      cursor: pointer;
+      transition: transform 0.13s ease, box-shadow 0.13s ease, background-color 0.18s ease;
+      white-space: nowrap;
+      border: 2px solid transparent;
+      line-height: 1.1;
+    }
+    .btn-cozy:active {
+      transform: translateY(2px);
+    }
+    .btn-primary {
+      background: var(--tabby);
+      color: #FFFFFF;
+      border-color: #DC7C2E;
+      box-shadow: 0 4px 0 #CE6E21, 0 8px 18px -6px rgba(244, 151, 75, 0.5);
+    }
+    .btn-primary:hover {
+      background: #F6A460;
+    }
+    .btn-primary:active {
+      box-shadow: 0 1px 0 #CE6E21;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border-color: #E2CBB5;
+      box-shadow: 0 4px 0 #D8BE9F, 0 8px 18px -8px rgba(120, 92, 72, 0.25);
+    }
+    .btn-secondary:hover {
+      background: #FFF6EE;
+    }
+    .btn-secondary:active {
+      box-shadow: 0 1px 0 #D8BE9F;
+    }
+    .btn-sm {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.72rem;
+    }
+
+    .hint-line {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(134, 110, 96, 0.9);
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 600px) {
+      .hud-top {
+        padding: 0.52rem 0.5rem 0;
+        gap: 0.34rem;
+      }
+      .brand-chip h1 {
+        font-size: 0.92rem;
+      }
+      .pill-btn {
+        font-size: 0.71rem;
+        padding: 0.26rem 0.52rem;
+      }
+      .score-chip {
+        font-size: 0.7rem;
+        padding: 0.16rem 0.48rem 0.16rem 0.24rem;
+      }
+      .score-chip .avatar {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+      #status-banner {
+        font-size: 0.78rem;
+        padding: 0.22rem 0.68rem 0.22rem 0.36rem;
+      }
+      .hint-line {
+        font-size: 0.64rem;
+      }
+      .btn-cozy {
+        font-size: 0.78rem;
+        padding: 0.42rem 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="gl-canvas" aria-label="Interactive 3D Cat Tic-Tac-Toe Board"></canvas>
+
+  <div id="webgl-fallback">
+    <div class="fallback-card">
+      <h2 style="margin-top:0;font-family:var(--font-display)">WebGL Required</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.5">
+        Your browser could not initialize a 3D WebGL context. Please enable hardware acceleration or open this file in a modern browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating Top HUD -->
+  <header class="hud-top">
+    <div class="hud-row">
+      <div class="glass-bar brand-chip">
+        <span aria-hidden="true" style="font-size:1.05rem;line-height:1">🐾</span>
+        <h1>Cat Tic-Tac-Toe</h1>
+        <span class="brand-badge">3D</span>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Game Mode">
+        <button id="mode-ai" class="pill-btn active" type="button">vs AI Tux</button>
+        <button id="mode-pvp" class="pill-btn" type="button">2 Players</button>
+        <button id="mode-aivai" class="pill-btn" type="button">AI vs AI</button>
+      </div>
+
+      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle playful sounds">
+        <svg id="sound-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="sound-icon-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button id="camera-reset" class="icon-btn" type="button" aria-label="Reset Camera" title="Reset camera view (R)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hud-row">
+      <div class="pill-group" role="group" aria-label="Board Size">
+        <button id="size-3" class="pill-btn" type="button">3×3</button>
+        <button id="size-cube" class="pill-btn active" type="button">3×3×3</button>
+        <button id="size-5" class="pill-btn" type="button">5×5</button>
+        <button id="size-cube5" class="pill-btn" type="button">5×5×5</button>
+        <button id="size-9" class="pill-btn" type="button">9×9</button>
+        <button id="size-cube9" class="pill-btn" type="button">9×9×9</button>
+      </div>
+      <span id="win-target-badge" class="win-badge">3 in a row • 49 lines</span>
+    </div>
+
+    <div class="status-score-row">
+      <div id="card-tabby" class="score-chip active-tabby">
+        <span class="avatar" id="score-avatar-tabby"></span>
+        <span id="tabby-label" style="color:var(--tabby-dark)">Marmalade</span>
+        <span class="val" id="score-tabby">0</span>
+      </div>
+
+      <div class="score-chip draw-chip">
+        <span aria-hidden="true">🧶</span>
+        <span>Draws</span>
+        <span class="val" id="score-draw">0</span>
+      </div>
+
+      <div id="card-tux" class="score-chip">
+        <span class="avatar" id="score-avatar-tux"></span>
+        <span id="tux-label" style="color:var(--tux)">AI Tux</span>
+        <span class="val" id="score-tux">0</span>
+      </div>
+
+      <div id="status-banner" aria-live="polite">
+        <span id="status-avatar"></span>
+        <span id="status-text">Marmalade's turn!</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Bottom HUD -->
+  <footer class="hud-bottom">
+    <div class="hud-row">
+      <!-- 3D Cube Layer Controls -->
+      <div id="cube-controls" class="context-panel visible">
+        <div id="cube-layer-group" class="pill-group" role="group" aria-label="Layer Focus" style="padding:2px;box-shadow:none">
+          <!-- Populated dynamically for 3, 5, or 9 layers -->
+        </div>
+        <label class="spread-label">
+          Gap
+          <input id="layer-spread" type="range" min="1.05" max="2.15" step="0.05" value="1.38" />
+        </label>
+      </div>
+
+      <!-- AI vs AI Controls -->
+      <div id="aivai-controls" class="context-panel">
+        <button id="btn-pause" class="btn-cozy btn-secondary btn-sm" type="button">Pause</button>
+        <div class="pill-group" role="group" aria-label="AI Speed" style="padding:2px;box-shadow:none">
+          <button id="speed-slow" class="pill-btn" type="button">Slow</button>
+          <button id="speed-fast" class="pill-btn active" type="button">Fast</button>
+          <button id="speed-turbo" class="pill-btn" type="button">Turbo</button>
+        </div>
+        <label class="check-label">
+          <input id="auto-rematch" type="checkbox" />
+          Auto-rematch
+        </label>
+      </div>
+    </div>
+
+    <div class="hud-row">
+      <button id="btn-play-again" class="btn-cozy btn-primary" type="button">New Game</button>
+      <button id="btn-reset-scores" class="btn-cozy btn-secondary" type="button">Reset Scores</button>
+    </div>
+
+    <div id="footer-hint" class="hint-line">
+      Drag to orbit 360° • Scroll to zoom • L1–L3 or [ ] to step layers • R resets camera
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // ============================================================
+      // Inline SVG Cat Icons (for Scoreboard & Status Pill)
+      // ============================================================
+      function getTabbyCatSVG(isHappy = false) {
+        const eyes = isHappy
+          ? `<path d="M32 54 Q38 45 44 54" fill="none" stroke="#4A3222" stroke-width="5" stroke-linecap="round"/>
+             <path d="M56 54 Q62 45 68 54" fill="none" stroke="#4A3222" stroke-width="5" stroke-linecap="round"/>`
+          : `<ellipse cx="37" cy="52" rx="5.2" ry="6" fill="#3D2B1F"/>
+             <circle cx="39" cy="49.5" r="2" fill="#FFF"/>
+             <ellipse cx="63" cy="52" rx="5.2" ry="6" fill="#3D2B1F"/>
+             <circle cx="65" cy="49.5" r="2" fill="#FFF"/>`;
+        return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+          <path d="M18 42 L22 14 Q24 8 30 12 L46 27 Z" fill="#F4974B" stroke="#C96B20" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 36 L26 20 L38 30 Z" fill="#FFC4D0"/>
+          <path d="M82 42 L78 14 Q76 8 70 12 L54 27 Z" fill="#F4974B" stroke="#C96B20" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M76 36 L74 20 L62 30 Z" fill="#FFC4D0"/>
+          <ellipse cx="50" cy="56" rx="35" ry="30" fill="#F9AD6A" stroke="#C96B20" stroke-width="4"/>
+          <path d="M50 28 L50 40 M40 31 L43 39 M60 31 L57 39" stroke="#D46E24" stroke-width="4.2" stroke-linecap="round"/>
+          <ellipse cx="50" cy="65" rx="16" ry="11" fill="#FFF3E4"/>
+          <ellipse cx="29" cy="62" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.7"/>
+          <ellipse cx="71" cy="62" rx="5.5" ry="3.5" fill="#FF9AA2" opacity="0.7"/>
+          ${eyes}
+          <path d="M46.5 60 Q50 58 53.5 60 L50 64.5 Z" fill="#E87A88"/>
+          <path d="M42 66 Q46 71 50 65.5 Q54 71 58 66" fill="none" stroke="#4A3222" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      function getTuxCatSVG(isHappy = false) {
+        const eyes = isHappy
+          ? `<path d="M32 54 Q38 45 44 54" fill="none" stroke="#2D3748" stroke-width="5" stroke-linecap="round"/>
+             <path d="M56 54 Q62 45 68 54" fill="none" stroke="#2D3748" stroke-width="5" stroke-linecap="round"/>`
+          : `<ellipse cx="37" cy="52" rx="5.4" ry="6" fill="#68D391"/>
+             <ellipse cx="37" cy="52" rx="3.4" ry="4.7" fill="#1A202C"/>
+             <circle cx="39" cy="49.5" r="2" fill="#FFF"/>
+             <ellipse cx="63" cy="52" rx="5.4" ry="6" fill="#68D391"/>
+             <ellipse cx="63" cy="52" rx="3.4" ry="4.7" fill="#1A202C"/>
+             <circle cx="65" cy="49.5" r="2" fill="#FFF"/>`;
+        return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+          <path d="M18 42 L22 14 Q24 8 30 12 L46 27 Z" fill="#3B4252" stroke="#1E2430" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 36 L26 20 L38 30 Z" fill="#F2B8C6"/>
+          <path d="M82 42 L78 14 Q76 8 70 12 L54 27 Z" fill="#3B4252" stroke="#1E2430" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M76 36 L74 20 L62 30 Z" fill="#F2B8C6"/>
+          <ellipse cx="50" cy="56" rx="35" ry="30" fill="#3B4252" stroke="#1E2430" stroke-width="4"/>
+          <path d="M50 38 C44 50 24 54 24 68 C24 80 38 84 50 84 C62 84 76 80 76 68 C76 54 56 50 50 38 Z" fill="#FFF"/>
+          <path d="M50 85 L39 79 L39 91 Z M50 85 L61 79 L61 91 Z" fill="#F4728A" stroke="#C94A63" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="50" cy="85" r="3" fill="#FF9EB0"/>
+          <ellipse cx="30" cy="63" rx="5.2" ry="3.2" fill="#FFA8B8" opacity="0.7"/>
+          <ellipse cx="70" cy="63" rx="5.2" ry="3.2" fill="#FFA8B8" opacity="0.7"/>
+          ${eyes}
+          <path d="M46.5 60 Q50 58 53.5 60 L50 64.5 Z" fill="#F291A3"/>
+          <path d="M42 66 Q46 71 50 65.5 Q54 71 58 66" fill="none" stroke="#2D3748" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      // ============================================================
+      // Web Audio Sound Effects (Zero external dependencies)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playPopSound(isTabby) {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        // Soft ceramic tap
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const base = isTabby ? 470 : 370;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.48, now + 0.085);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+
+        // Gentle playful overtone
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(base * 2, now + 0.02);
+        osc2.frequency.exponentialRampToValueAtTime(base * 2.4, now + 0.1);
+        gain2.gain.setValueAtTime(0.001, now + 0.02);
+        gain2.gain.linearRampToValueAtTime(0.04, now + 0.035);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now + 0.02);
+        osc2.stop(now + 0.13);
+      }
+
+      function playWinSound() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.13, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        });
+      }
+
+      function playDrawSound() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        [392, 349.23].forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.12;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.1, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        });
+      }
+
+      // ============================================================
+      // Minimal High-Precision 3D Math Library (Column-Major)
+      // ============================================================
+      const v3 = {
+        sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+        add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+        scale: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+        dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+        cross: (a, b) => [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0]
+        ],
+        norm: (a) => {
+          const len = Math.hypot(a[0], a[1], a[2]) || 1;
+          return [a[0] / len, a[1] / len, a[2] / len];
+        }
+      };
+
+      const m4 = {
+        create: () => {
+          const o = new Float32Array(16);
+          o[0] = o[5] = o[10] = o[15] = 1;
+          return o;
+        },
+        identity: (o) => {
+          o.fill(0);
+          o[0] = o[5] = o[10] = o[15] = 1;
+          return o;
+        },
+        perspective: (o, fovy, aspect, near, far) => {
+          const f = 1.0 / Math.tan(fovy * 0.5);
+          const nf = 1.0 / (near - far);
+          o.fill(0);
+          o[0] = f / aspect;
+          o[5] = f;
+          o[10] = (far + near) * nf;
+          o[11] = -1;
+          o[14] = 2 * far * near * nf;
+          return o;
+        },
+        lookAt: (o, eye, center, up) => {
+          const z = v3.norm(v3.sub(eye, center));
+          const x = v3.norm(v3.cross(up, z));
+          const y = v3.cross(z, x);
+          o[0] = x[0]; o[1] = y[0]; o[2] = z[0]; o[3] = 0;
+          o[4] = x[1]; o[5] = y[1]; o[6] = z[1]; o[7] = 0;
+          o[8] = x[2]; o[9] = y[2]; o[10] = z[2]; o[11] = 0;
+          o[12] = -v3.dot(x, eye);
+          o[13] = -v3.dot(y, eye);
+          o[14] = -v3.dot(z, eye);
+          o[15] = 1;
+          return o;
+        },
+        mul: (o, a, b) => {
+          const a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3];
+          const a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7];
+          const a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11];
+          const a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15];
+          for (let i = 0; i < 4; i++) {
+            const b0 = b[i * 4], b1 = b[i * 4 + 1], b2 = b[i * 4 + 2], b3 = b[i * 4 + 3];
+            o[i * 4]     = b0 * a00 + b1 * a10 + b2 * a20 + b3 * a30;
+            o[i * 4 + 1] = b0 * a01 + b1 * a11 + b2 * a21 + b3 * a31;
+            o[i * 4 + 2] = b0 * a02 + b1 * a12 + b2 * a22 + b3 * a32;
+            o[i * 4 + 3] = b0 * a03 + b1 * a13 + b2 * a23 + b3 * a33;
+          }
+          return o;
+        },
+        fromTRS: (o, pos, rx, ry, rz, scl) => {
+          // Compose T * Ry * Rx * Rz * S
+          const cx = Math.cos(rx), sx = Math.sin(rx);
+          const cy = Math.cos(ry), sy = Math.sin(ry);
+          const cz = Math.cos(rz), sz = Math.sin(rz);
+          const sx0 = scl[0], sy0 = scl[1], sz0 = scl[2];
+
+          const m00 = cy * cz + sy * sx * sz;
+          const m01 = -cy * sz + sy * sx * cz;
+          const m02 = sy * cx;
+
+          const m10 = cx * sz;
+          const m11 = cx * cz;
+          const m12 = -sx;
+
+          const m20 = -sy * cz + cy * sx * sz;
+          const m21 = sy * sz + cy * sx * cz;
+          const m22 = cy * cx;
+
+          o[0] = m00 * sx0; o[1] = m10 * sx0; o[2] = m20 * sx0; o[3] = 0;
+          o[4] = m01 * sy0; o[5] = m11 * sy0; o[6] = m21 * sy0; o[7] = 0;
+          o[8] = m02 * sz0; o[9] = m12 * sz0; o[10] = m22 * sz0; o[11] = 0;
+          o[12] = pos[0];   o[13] = pos[1];   o[14] = pos[2];   o[15] = 1;
+          return o;
+        },
+        // Build matrix aligning local +Y axis from point a to point b with radial scale r
+        fromSegment: (o, a, b, r) => {
+          const dir = v3.sub(b, a);
+          const len = Math.hypot(dir[0], dir[1], dir[2]) || 0.0001;
+          const y = [dir[0] / len, dir[1] / len, dir[2] / len];
+          const ref = Math.abs(y[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+          const x = v3.norm(v3.cross(ref, y));
+          const z = v3.cross(y, x);
+          const mid = [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (a[2] + b[2]) * 0.5];
+          o[0] = x[0] * r;   o[1] = x[1] * r;   o[2] = x[2] * r;   o[3] = 0;
+          o[4] = y[0] * len; o[5] = y[1] * len; o[6] = y[2] * len; o[7] = 0;
+          o[8] = z[0] * r;   o[9] = z[1] * r;   o[10] = z[2] * r;  o[11] = 0;
+          o[12] = mid[0];    o[13] = mid[1];    o[14] = mid[2];    o[15] = 1;
+          return o;
+        }
+      };
+
+      function normalMatFromMat4(out, m) {
+        const a00 = m[0], a01 = m[1], a02 = m[2];
+        const a10 = m[4], a11 = m[5], a12 = m[6];
+        const a20 = m[8], a21 = m[9], a22 = m[10];
+        const b01 = a22 * a11 - a12 * a21;
+        const b11 = -a22 * a10 + a12 * a20;
+        const b21 = a21 * a10 - a11 * a20;
+        const det = a00 * b01 + a01 * b11 + a02 * b21;
+        if (Math.abs(det) < 1e-10) {
+          out[0] = out[4] = out[8] = 1;
+          out[1] = out[2] = out[3] = out[5] = out[6] = out[7] = 0;
+          return out;
+        }
+        const id = 1.0 / det;
+        // Inverse-transpose stored column-major for GLSL
+        out[0] = b01 * id;
+        out[1] = b11 * id;
+        out[2] = b21 * id;
+        out[3] = (-a22 * a01 + a02 * a21) * id;
+        out[4] = (a22 * a00 - a02 * a20) * id;
+        out[5] = (-a21 * a00 + a01 * a20) * id;
+        out[6] = (a12 * a01 - a02 * a11) * id;
+        out[7] = (-a12 * a00 + a02 * a10) * id;
+        out[8] = (a11 * a00 - a01 * a10) * id;
+        return out;
+      }
+
+      // ============================================================
+      // WebGL Initialization & Cozy Clay/Ceramic Shader
+      // ============================================================
+      const canvas = document.getElementById('gl-canvas');
+      const gl = canvas.getContext('webgl', {
+        antialias: true,
+        alpha: true,
+        premultipliedAlpha: false
+      }) || canvas.getContext('experimental-webgl', { antialias: true, alpha: true });
+
+      if (!gl) {
+        document.getElementById('webgl-fallback').style.display = 'flex';
+        return;
+      }
+
+      const VS_SRC = `
+        attribute vec3 aPos;
+        attribute vec3 aNormal;
+        uniform mat4 uModel;
+        uniform mat4 uViewProj;
+        uniform mat3 uNormalMat;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        varying vec3 vLocalPos;
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWorldPos = wp.xyz;
+          vLocalPos = aPos;
+          vNormal = normalize(uNormalMat * aNormal);
+          gl_Position = uViewProj * wp;
+        }
+      `;
+
+      const FS_SRC = `
+        precision mediump float;
+        uniform vec3 uColor;
+        uniform float uAlpha;
+        uniform float uSpec;
+        uniform float uShininess;
+        uniform float uRim;
+        uniform float uEmissive;
+        uniform float uDim;
+        uniform int uMode; // 0 = lit clay, 1 = soft radial shadow, 2 = emissive glow
+        uniform vec3 uCamPos;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        varying vec3 vLocalPos;
+
+        void main() {
+          if (uMode == 1) {
+            float r = length(vLocalPos.xz) * 2.0;
+            float fade = pow(clamp(1.0 - r, 0.0, 1.0), 1.75);
+            gl_FragColor = vec4(uColor, uAlpha * fade);
+            return;
+          }
+
+          if (uMode == 2) {
+            vec3 N = normalize(vNormal);
+            vec3 V = normalize(uCamPos - vWorldPos);
+            float core = 0.78 + 0.28 * pow(max(dot(N, V), 0.0), 0.6);
+            gl_FragColor = vec4(uColor * core, uAlpha);
+            return;
+          }
+
+          vec3 N = normalize(vNormal);
+          vec3 V = normalize(uCamPos - vWorldPos);
+
+          // Soft sunlit cozy 3-point + hemisphere studio lighting
+          vec3 L1 = normalize(vec3(0.55, 0.85, 0.62));   // warm key sun
+          vec3 L2 = normalize(vec3(-0.72, 0.35, -0.45)); // cool soft fill
+          vec3 L3 = normalize(vec3(0.05, 0.42, -0.9));   // rim backlight
+
+          // Half-Lambert wrap for plush clay/ceramic feel (no harsh black shadows)
+          float diff1 = dot(N, L1) * 0.48 + 0.52;
+          diff1 = mix(diff1, max(dot(N, L1), 0.0), 0.22);
+          float diff2 = max(dot(N, L2), 0.0) * 0.34;
+          float hemi = N.y * 0.5 + 0.5;
+
+          vec3 keyColor  = vec3(1.0, 0.96, 0.90) * diff1 * 0.78;
+          vec3 fillColor = vec3(0.84, 0.89, 0.98) * diff2;
+          vec3 skyBounce = mix(vec3(0.88, 0.77, 0.69), vec3(1.0, 0.99, 0.97), hemi) * 0.34;
+
+          vec3 H1 = normalize(L1 + V);
+          float spec = pow(max(dot(N, H1), 0.0), uShininess) * uSpec;
+
+          float fresnel = pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 2.7);
+          float rimLight = fresnel * (0.45 + 0.55 * max(dot(N, L3), 0.0)) * uRim;
+
+          vec3 col = uColor * (keyColor + fillColor + skyBounce + uEmissive);
+          col += vec3(1.0, 0.98, 0.94) * (spec + rimLight * 0.55);
+
+          // Optional gentle dim for losing cats
+          if (uDim > 0.0) {
+            float luma = dot(col, vec3(0.299, 0.587, 0.114));
+            col = mix(col, vec3(luma) * 0.86 + vec3(0.10, 0.08, 0.06), uDim);
+          }
+
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), uAlpha);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error('Shader error:', gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, compileShader(gl.VERTEX_SHADER, VS_SRC));
+      gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, FS_SRC));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error('Link error:', gl.getProgramInfoLog(program));
+      }
+      gl.useProgram(program);
+
+      const loc = {
+        aPos: gl.getAttribLocation(program, 'aPos'),
+        aNormal: gl.getAttribLocation(program, 'aNormal'),
+        uModel: gl.getUniformLocation(program, 'uModel'),
+        uViewProj: gl.getUniformLocation(program, 'uViewProj'),
+        uNormalMat: gl.getUniformLocation(program, 'uNormalMat'),
+        uColor: gl.getUniformLocation(program, 'uColor'),
+        uAlpha: gl.getUniformLocation(program, 'uAlpha'),
+        uSpec: gl.getUniformLocation(program, 'uSpec'),
+        uShininess: gl.getUniformLocation(program, 'uShininess'),
+        uRim: gl.getUniformLocation(program, 'uRim'),
+        uEmissive: gl.getUniformLocation(program, 'uEmissive'),
+        uDim: gl.getUniformLocation(program, 'uDim'),
+        uMode: gl.getUniformLocation(program, 'uMode'),
+        uCamPos: gl.getUniformLocation(program, 'uCamPos')
+      };
+
+      // ============================================================
+      // Procedural 3D Mesh Builders
+      // ============================================================
+      function uploadMesh(positions, normals, indices) {
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        const normBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+
+        const idxBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+        return { posBuf, normBuf, idxBuf, count: indices.length };
+      }
+
+      function createSphereMesh(lat = 14, lon = 18) {
+        const p = [], n = [], idx = [];
+        for (let i = 0; i <= lat; i++) {
+          const theta = (i * Math.PI) / lat;
+          const st = Math.sin(theta), ct = Math.cos(theta);
+          for (let j = 0; j <= lon; j++) {
+            const phi = (j * 2 * Math.PI) / lon;
+            const sp = Math.sin(phi), cp = Math.cos(phi);
+            const x = cp * st, y = ct, z = sp * st;
+            p.push(x * 0.5, y * 0.5, z * 0.5);
+            n.push(x, y, z);
+          }
+        }
+        for (let i = 0; i < lat; i++) {
+          for (let j = 0; j < lon; j++) {
+            const a = i * (lon + 1) + j;
+            const b = a + lon + 1;
+            idx.push(a, a + 1, b, b, a + 1, b + 1);
+          }
+        }
+        return uploadMesh(p, n, idx);
+      }
+
+      function createCylinderMesh(seg = 16, rBot = 0.5, rTop = 0.5) {
+        const p = [], n = [], idx = [];
+        const slope = (rBot - rTop);
+        const nl = Math.hypot(1, slope);
+        const ny = slope / nl, nr = 1 / nl;
+
+        // Side wall
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          p.push(ca * rBot, -0.5, sa * rBot);
+          n.push(ca * nr, ny, sa * nr);
+          p.push(ca * rTop, 0.5, sa * rTop);
+          n.push(ca * nr, ny, sa * nr);
+        }
+        for (let i = 0; i < seg; i++) {
+          const k = i * 2;
+          idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+        }
+
+        // Top cap
+        if (rTop > 0.001) {
+          const centerIdx = p.length / 3;
+          p.push(0, 0.5, 0); n.push(0, 1, 0);
+          for (let i = 0; i <= seg; i++) {
+            const a = (i / seg) * Math.PI * 2;
+            p.push(Math.cos(a) * rTop, 0.5, Math.sin(a) * rTop);
+            n.push(0, 1, 0);
+          }
+          for (let i = 0; i < seg; i++) {
+            idx.push(centerIdx, centerIdx + 1 + i + 1, centerIdx + 1 + i);
+          }
+        }
+
+        // Bottom cap
+        if (rBot > 0.001) {
+          const centerIdx = p.length / 3;
+          p.push(0, -0.5, 0); n.push(0, -1, 0);
+          for (let i = 0; i <= seg; i++) {
+            const a = (i / seg) * Math.PI * 2;
+            p.push(Math.cos(a) * rBot, -0.5, Math.sin(a) * rBot);
+            n.push(0, -1, 0);
+          }
+          for (let i = 0; i < seg; i++) {
+            idx.push(centerIdx, centerIdx + 1 + i, centerIdx + 1 + i + 1);
+          }
+        }
+
+        return uploadMesh(p, n, idx);
+      }
+
+      // Smooth rounded box (beveled ceramic tile / wooden tray) using superellipsoid mapping
+      function createRoundedBoxMesh(radiusRatio = 0.16, subdiv = 3) {
+        const p = [], n = [], idx = [];
+        const r = Math.min(0.45, Math.max(0.02, radiusRatio));
+        const inner = 0.5 - r;
+        const faces = [
+          { dir: [1, 0, 0], u: [0, 0, -1], v: [0, 1, 0] },
+          { dir: [-1, 0, 0], u: [0, 0, 1], v: [0, 1, 0] },
+          { dir: [0, 1, 0], u: [1, 0, 0], v: [0, 0, -1] },
+          { dir: [0, -1, 0], u: [1, 0, 0], v: [0, 0, 1] },
+          { dir: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] },
+          { dir: [0, 0, -1], u: [-1, 0, 0], v: [0, 1, 0] }
+        ];
+
+        const steps = subdiv * 2 + 1;
+        faces.forEach((f) => {
+          const base = p.length / 3;
+          for (let iv = 0; iv <= steps; iv++) {
+            const tv = (iv / steps) * 2 - 1;
+            for (let iu = 0; iu <= steps; iu++) {
+              const tu = (iu / steps) * 2 - 1;
+              const eu = Math.sign(tu) * Math.pow(Math.abs(tu), 0.72);
+              const ev = Math.sign(tv) * Math.pow(Math.abs(tv), 0.72);
+              const cx = (f.dir[0] + f.u[0] * eu + f.v[0] * ev) * 0.5;
+              const cy = (f.dir[1] + f.u[1] * eu + f.v[1] * ev) * 0.5;
+              const cz = (f.dir[2] + f.u[2] * eu + f.v[2] * ev) * 0.5;
+
+              const ix = Math.max(-inner, Math.min(inner, cx));
+              const iy = Math.max(-inner, Math.min(inner, cy));
+              const iz = Math.max(-inner, Math.min(inner, cz));
+              let dx = cx - ix, dy = cy - iy, dz = cz - iz;
+              const dl = Math.hypot(dx, dy, dz) || 1;
+              dx /= dl; dy /= dl; dz /= dl;
+
+              p.push(ix + dx * r, iy + dy * r, iz + dz * r);
+              n.push(dx, dy, dz);
+            }
+          }
+          for (let iv = 0; iv < steps; iv++) {
+            for (let iu = 0; iu < steps; iu++) {
+              const a = base + iv * (steps + 1) + iu;
+              const b = a + 1;
+              const c = a + steps + 1;
+              const d = c + 1;
+              idx.push(a, b, d, a, d, c);
+            }
+          }
+        });
+        return uploadMesh(p, n, idx);
+      }
+
+      function createTorusMesh(major = 28, minor = 12, R = 0.42, r = 0.055) {
+        const p = [], n = [], idx = [];
+        for (let i = 0; i <= major; i++) {
+          const u = (i / major) * Math.PI * 2;
+          const cu = Math.cos(u), su = Math.sin(u);
+          for (let j = 0; j <= minor; j++) {
+            const v = (j / minor) * Math.PI * 2;
+            const cv = Math.cos(v), sv = Math.sin(v);
+            const x = (R + r * cv) * cu;
+            const y = r * sv;
+            const z = (R + r * cv) * su;
+            p.push(x, y, z);
+            n.push(cv * cu, sv, cv * su);
+          }
+        }
+        for (let i = 0; i < major; i++) {
+          for (let j = 0; j < minor; j++) {
+            const a = i * (minor + 1) + j;
+            const b = a + minor + 1;
+            idx.push(a, a + 1, b, b, a + 1, b + 1);
+          }
+        }
+        return uploadMesh(p, n, idx);
+      }
+
+      function createPlaneXZMesh() {
+        const p = [-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5];
+        const n = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
+        const idx = [0, 2, 1, 0, 3, 2];
+        return uploadMesh(p, n, idx);
+      }
+
+      // Reusable procedural geometry kit
+      const meshes = {
+        sphere: createSphereMesh(14, 18),
+        sphereLow: createSphereMesh(8, 10),
+        earCone: createCylinderMesh(14, 0.5, 0.06),
+        cyl: createCylinderMesh(14, 0.5, 0.5),
+        tile: createRoundedBoxMesh(0.2, 3),
+        tray: createRoundedBoxMesh(0.085, 3),
+        torus: createTorusMesh(30, 10, 0.44, 0.055),
+        quad: createPlaneXZMesh()
+      };
+
+      function hex(str) {
+        const v = parseInt(str.slice(1), 16);
+        return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+      }
+
+      const PAL = {
+        tabbyMain: hex('#F4974B'),
+        tabbyLight: hex('#F9AE6D'),
+        tabbyStripe: hex('#CE6720'),
+        tabbyCream: hex('#FFF2E2'),
+        tabbyEarIn: hex('#FFB8C8'),
+        tabbyNose: hex('#E87A88'),
+        tabbyBlush: hex('#FF9AA2'),
+        tabbyEye: hex('#362418'),
+        tabbyWhisker: hex('#8B5228'),
+
+        tuxMain: hex('#384152'),
+        tuxDark: hex('#262D3B'),
+        tuxWhite: hex('#FFFFFF'),
+        tuxEarIn: hex('#F2B8C6'),
+        tuxIris: hex('#68D391'),
+        tuxPupil: hex('#181F2A'),
+        tuxBow: hex('#F4728A'),
+        tuxBowKnot: hex('#FFA2B5'),
+        tuxNose: hex('#F291A3'),
+        tuxBlush: hex('#FFA6B8'),
+        tuxWhisker: hex('#B2C0D0'),
+
+        white: [1, 1, 1],
+        tray: hex('#EED7BF'),
+        trayRim: hex('#E3C3A3'),
+        trayGlass: hex('#FFF6EC'),
+        brass: hex('#CFA97E'),
+        tile: hex('#FFF9F2'),
+        tileHover: hex('#FFECD1'),
+        tileWin: hex('#FFE07D'),
+        shadow: hex('#6E5039'),
+        winTabby: hex('#F28B30'),
+        winTux: hex('#4F5F76'),
+        haloGold: hex('#FFD166')
+      };
+
+      // ============================================================
+      // Draw Helper
+      // ============================================================
+      const tmpModel = m4.create();
+      const tmpChild = m4.create();
+      const tmpNorm = new Float32Array(9);
+      let boundMesh = null;
+
+      function bindMesh(mesh) {
+        if (boundMesh === mesh) return;
+        boundMesh = mesh;
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+        gl.enableVertexAttribArray(loc.aPos);
+        gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+        gl.enableVertexAttribArray(loc.aNormal);
+        gl.vertexAttribPointer(loc.aNormal, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idxBuf);
+      }
+
+      function drawMesh(mesh, modelMat, color, opts = {}) {
+        bindMesh(mesh);
+        normalMatFromMat4(tmpNorm, modelMat);
+        gl.uniformMatrix4fv(loc.uModel, false, modelMat);
+        gl.uniformMatrix3fv(loc.uNormalMat, false, tmpNorm);
+        gl.uniform3fv(loc.uColor, color);
+        gl.uniform1f(loc.uAlpha, opts.alpha ?? 1.0);
+        gl.uniform1f(loc.uSpec, opts.spec ?? 0.24);
+        gl.uniform1f(loc.uShininess, opts.shininess ?? 26.0);
+        gl.uniform1f(loc.uRim, opts.rim ?? 0.35);
+        gl.uniform1f(loc.uEmissive, opts.emissive ?? 0.0);
+        gl.uniform1f(loc.uDim, opts.dim ?? 0.0);
+        gl.uniform1i(loc.uMode, opts.mode ?? 0);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      function drawPart(parentMat, mesh, pos, rx, ry, rz, scl, color, opts) {
+        m4.fromTRS(tmpChild, pos, rx, ry, rz, scl);
+        m4.mul(tmpModel, parentMat, tmpChild);
+        drawMesh(mesh, tmpModel, color, opts);
+      }
+
+      // ============================================================
+      // Sculpted 3D Cat Figurine Renderer (Faces +Z)
+      // ============================================================
+      const catRootMat = m4.create();
+
+      function drawCatFigurine(player, rootPos, scale, opts = {}) {
+        const isTabby = player === 'tabby';
+        const isHappy = !!opts.isHappy;
+        const alpha = opts.alpha ?? 1.0;
+        const dim = opts.dim ?? 0.0;
+        const rotY = opts.rotY ?? 0.0;
+        const rotZ = opts.rotZ ?? 0.0;
+        const squashY = opts.squashY ?? 1.0;
+        const squashXZ = opts.squashXZ ?? 1.0;
+        const blinkSY = opts.blinkSY ?? 1.0;
+        const lowPoly = !!opts.lowPoly;
+        const minimalPoly = !!opts.minimalPoly;
+        const sp = (lowPoly || minimalPoly) ? meshes.sphereLow : meshes.sphere;
+        const emissive = opts.emissive ?? 0.0;
+
+        const baseOpts = { alpha, dim, emissive, spec: isTabby ? 0.22 : 0.3, shininess: isTabby ? 22 : 34, rim: 0.38 };
+        const glossyEye = { alpha, dim, emissive, spec: 0.78, shininess: 68, rim: 0.2 };
+        const matteOpts = { alpha, dim, emissive, spec: 0.08, shininess: 12, rim: 0.15 };
+
+        m4.fromTRS(catRootMat, rootPos, 0, rotY, rotZ, [scale * squashXZ, scale * squashY, scale * squashXZ]);
+
+        const bodyCol = isTabby ? PAL.tabbyMain : PAL.tuxMain;
+        const headCol = isTabby ? PAL.tabbyLight : PAL.tuxMain;
+        const earInCol = isTabby ? PAL.tabbyEarIn : PAL.tuxEarIn;
+        const muzzleCol = isTabby ? PAL.tabbyCream : PAL.tuxWhite;
+        const blushCol = isTabby ? PAL.tabbyBlush : PAL.tuxBlush;
+        const noseCol = isTabby ? PAL.tabbyNose : PAL.tuxNose;
+        const whiskerCol = isTabby ? PAL.tabbyWhisker : PAL.tuxWhisker;
+
+        // Plump sitting body
+        drawPart(catRootMat, sp, [0, 0.24, -0.02], 0, 0, 0, [0.58, 0.50, 0.54], bodyCol, baseOpts);
+        // Chest / belly patch
+        drawPart(catRootMat, sp, [0, 0.23, 0.19], -0.15, 0, 0, [0.34, 0.34, 0.21], muzzleCol, matteOpts);
+
+        if (!minimalPoly) {
+          // Front paws
+          drawPart(catRootMat, sp, [-0.125, 0.06, 0.22], 0, 0.12, 0, [0.155, 0.12, 0.19], isTabby ? PAL.tabbyCream : PAL.tuxWhite, baseOpts);
+          drawPart(catRootMat, sp, [0.125, 0.06, 0.22], 0, -0.12, 0, [0.155, 0.12, 0.19], isTabby ? PAL.tabbyCream : PAL.tuxWhite, baseOpts);
+
+          // Cute curled tail rising at the back
+          if (!lowPoly) {
+            drawPart(catRootMat, sp, [0, 0.14, -0.29], 0, 0, 0, [0.13, 0.12, 0.16], bodyCol, baseOpts);
+            drawPart(catRootMat, sp, [0.06, 0.23, -0.36], -0.4, 0, -0.3, [0.115, 0.18, 0.115], bodyCol, baseOpts);
+            drawPart(catRootMat, sp, [0.13, 0.35, -0.38], -0.15, 0, -0.2, [0.105, 0.18, 0.105], isTabby ? PAL.tabbyStripe : PAL.tuxWhite, baseOpts);
+            drawPart(catRootMat, sp, [0.15, 0.44, -0.34], 0.3, 0, 0.2, [0.10, 0.10, 0.10], isTabby ? PAL.tabbyCream : PAL.tuxWhite, baseOpts);
+          } else {
+            drawPart(catRootMat, sp, [0.08, 0.25, -0.32], -0.3, 0, -0.2, [0.11, 0.28, 0.11], bodyCol, baseOpts);
+          }
+        }
+
+        // Plump head
+        drawPart(catRootMat, sp, [0, 0.59, 0.03], 0, 0, 0, [0.68, 0.56, 0.58], headCol, baseOpts);
+
+        // Left & right sculpted ears
+        drawPart(catRootMat, meshes.earCone, [-0.21, 0.87, 0.02], 0.08, -0.18, 0.36, [0.22, 0.27, 0.16], isTabby ? PAL.tabbyMain : PAL.tuxMain, baseOpts);
+        drawPart(catRootMat, meshes.earCone, [0.21, 0.87, 0.02], 0.08, 0.18, -0.36, [0.22, 0.27, 0.16], isTabby ? PAL.tabbyMain : PAL.tuxMain, baseOpts);
+        if (!minimalPoly) {
+          drawPart(catRootMat, meshes.earCone, [-0.205, 0.855, 0.056], 0.08, -0.18, 0.36, [0.125, 0.175, 0.082], earInCol, matteOpts);
+          drawPart(catRootMat, meshes.earCone, [0.205, 0.855, 0.056], 0.08, 0.18, -0.36, [0.125, 0.175, 0.082], earInCol, matteOpts);
+        }
+
+        if (isTabby) {
+          if (!minimalPoly) {
+            // Tabby forehead stripes
+            drawPart(catRootMat, sp, [0, 0.81, 0.19], -0.58, 0, 0, [0.055, 0.13, 0.04], PAL.tabbyStripe, matteOpts);
+            drawPart(catRootMat, sp, [-0.095, 0.79, 0.18], -0.55, 0.2, 0.28, [0.046, 0.10, 0.04], PAL.tabbyStripe, matteOpts);
+            drawPart(catRootMat, sp, [0.095, 0.79, 0.18], -0.55, -0.2, -0.28, [0.046, 0.10, 0.04], PAL.tabbyStripe, matteOpts);
+            // Cheek stripes
+            if (!lowPoly) {
+              drawPart(catRootMat, sp, [-0.28, 0.59, 0.18], 0, -0.65, 0.08, [0.10, 0.028, 0.03], PAL.tabbyStripe, matteOpts);
+              drawPart(catRootMat, sp, [-0.28, 0.53, 0.18], 0, -0.65, -0.06, [0.09, 0.028, 0.03], PAL.tabbyStripe, matteOpts);
+              drawPart(catRootMat, sp, [0.28, 0.59, 0.18], 0, 0.65, -0.08, [0.10, 0.028, 0.03], PAL.tabbyStripe, matteOpts);
+              drawPart(catRootMat, sp, [0.28, 0.53, 0.18], 0, 0.65, 0.06, [0.09, 0.028, 0.03], PAL.tabbyStripe, matteOpts);
+            }
+          }
+        } else {
+          // Tuxedo white face blaze & pink bow tie
+          if (!minimalPoly) {
+            drawPart(catRootMat, sp, [0, 0.58, 0.275], -0.18, 0, 0, [0.11, 0.22, 0.065], PAL.tuxWhite, matteOpts);
+            drawPart(catRootMat, meshes.earCone, [-0.095, 0.37, 0.27], 0, 0, -1.52, [0.10, 0.16, 0.065], PAL.tuxBow, baseOpts);
+            drawPart(catRootMat, meshes.earCone, [0.095, 0.37, 0.27], 0, 0, 1.52, [0.10, 0.16, 0.065], PAL.tuxBow, baseOpts);
+          }
+          drawPart(catRootMat, sp, [0, 0.37, 0.28], 0, 0, 0, minimalPoly ? [0.14, 0.08, 0.07] : [0.065, 0.065, 0.065], PAL.tuxBow, minimalPoly ? matteOpts : glossyEye);
+        }
+
+        // Cream/White muzzle cushion & rosy cheeks
+        drawPart(catRootMat, sp, [0, 0.51, 0.26], 0, 0, 0, [0.30, 0.18, 0.13], muzzleCol, matteOpts);
+        if (!minimalPoly) {
+          drawPart(catRootMat, sp, [-0.18, 0.525, 0.265], 0, -0.45, 0, [0.095, 0.056, 0.03], blushCol, matteOpts);
+          drawPart(catRootMat, sp, [0.18, 0.525, 0.265], 0, 0.45, 0, [0.095, 0.056, 0.03], blushCol, matteOpts);
+          // Cute triangular-ish pink nose
+          drawPart(catRootMat, sp, [0, 0.545, 0.325], 0, 0, 0, [0.068, 0.048, 0.042], noseCol, glossyEye);
+        }
+
+        // Eyes (happy curved arcs when winning, blinking glossy eyes otherwise)
+        if (isHappy) {
+          const arcCol = isTabby ? PAL.tabbyEye : PAL.tuxDark;
+          [-0.125, 0.125].forEach((ex) => {
+            drawPart(catRootMat, meshes.cyl, [ex - 0.025, 0.625, 0.295], 0, 0, -0.58, [0.024, 0.072, 0.024], arcCol, matteOpts);
+            drawPart(catRootMat, meshes.cyl, [ex + 0.025, 0.625, 0.295], 0, 0, 0.58, [0.024, 0.072, 0.024], arcCol, matteOpts);
+          });
+        } else {
+          const eY = 0.618;
+          if (isTabby) {
+            [-0.125, 0.125].forEach((ex) => {
+              drawPart(catRootMat, sp, [ex, eY, 0.285], 0, ex < 0 ? -0.22 : 0.22, 0, [0.088, 0.098 * blinkSY, 0.055], PAL.tabbyEye, glossyEye);
+              if (blinkSY > 0.5 && !lowPoly && !minimalPoly) {
+                drawPart(catRootMat, sp, [ex + 0.018, eY + 0.024, 0.312], 0, 0, 0, [0.028, 0.028, 0.02], PAL.white, { alpha, mode: 2 });
+              }
+            });
+          } else {
+            [-0.125, 0.125].forEach((ex) => {
+              drawPart(catRootMat, sp, [ex, eY, 0.282], 0, ex < 0 ? -0.22 : 0.22, 0, [0.094, 0.104 * blinkSY, 0.052], PAL.tuxIris, glossyEye);
+              if (!minimalPoly) {
+                drawPart(catRootMat, sp, [ex, eY, 0.296], 0, ex < 0 ? -0.22 : 0.22, 0, [0.058, 0.082 * blinkSY, 0.04], PAL.tuxPupil, glossyEye);
+                if (blinkSY > 0.5 && !lowPoly) {
+                  drawPart(catRootMat, sp, [ex + 0.018, eY + 0.026, 0.316], 0, 0, 0, [0.027, 0.027, 0.02], PAL.white, { alpha, mode: 2 });
+                }
+              }
+            });
+          }
+        }
+
+        // Whiskers & delicate smile
+        if (!lowPoly && !minimalPoly) {
+          const smileCol = isTabby ? PAL.tabbyEye : PAL.tuxDark;
+          drawPart(catRootMat, meshes.cyl, [-0.032, 0.495, 0.318], 0, 0, 0.65, [0.014, 0.055, 0.014], smileCol, matteOpts);
+          drawPart(catRootMat, meshes.cyl, [0.032, 0.495, 0.318], 0, 0, -0.65, [0.014, 0.055, 0.014], smileCol, matteOpts);
+
+          [-1, 1].forEach((side) => {
+            drawPart(catRootMat, meshes.cyl, [side * 0.28, 0.505, 0.255], 0, -side * 0.32, 1.46, [0.012, 0.18, 0.012], whiskerCol, matteOpts);
+            drawPart(catRootMat, meshes.cyl, [side * 0.28, 0.468, 0.255], 0, -side * 0.32, 1.66, [0.012, 0.17, 0.012], whiskerCol, matteOpts);
+          });
+        }
+      }
+
+      // ============================================================
+      // Game Configuration & State
+      // ============================================================
+      const SIZE_MODES = {
+        flat3: { label: '3×3', n: 3, layers: 1, winLen: 3, pitch: 1.24, tileW: 1.06, tileH: 0.15, catScale: 0.94, winLinesText: '3 in a row', camDist: 7.2, camPitch: 0.80 },
+        cube3: { label: '3×3×3', n: 3, layers: 3, winLen: 3, pitch: 1.22, tileW: 1.00, tileH: 0.10, catScale: 0.78, winLinesText: '3 in a row • 49 lines', camDist: 11.4, camPitch: 0.44, defaultSpread: 1.38, spreadMin: 1.00, spreadMax: 2.15 },
+        flat5: { label: '5×5', n: 5, layers: 1, winLen: 4, pitch: 0.96, tileW: 0.84, tileH: 0.13, catScale: 0.72, winLinesText: '4 in a row', camDist: 9.2, camPitch: 0.84 },
+        cube5: { label: '5×5×5', n: 5, layers: 5, winLen: 4, pitch: 0.96, tileW: 0.80, tileH: 0.085, catScale: 0.62, winLinesText: '4 in a row • 302 lines', camDist: 14.8, camPitch: 0.42, defaultSpread: 1.15, spreadMin: 0.80, spreadMax: 1.85 },
+        flat9: { label: '9×9', n: 9, layers: 1, winLen: 5, pitch: 0.63, tileW: 0.55, tileH: 0.10, catScale: 0.48, winLinesText: '5 in a row', camDist: 11.4, camPitch: 0.86 },
+        cube9: { label: '9×9×9', n: 9, layers: 9, winLen: 5, pitch: 0.64, tileW: 0.54, tileH: 0.06, catScale: 0.41, winLinesText: '5 in a row • 3,065 lines', camDist: 20.6, camPitch: 0.40, defaultSpread: 0.86, spreadMin: 0.55, spreadMax: 1.45 }
+      };
+
+      const AI_SPEEDS = { slow: 650, fast: 260, turbo: 65 };
+
+      let sizeKey = 'cube3';
+      let cfg = SIZE_MODES[sizeKey];
+      let layerSpread = 1.38;
+      let layerFocus = -1; // -1 = all layers, 0..layers-1 = specific layer
+
+      let board = [];
+      let placeAnim = [];   // per-cell placement animation progress (0..1)
+      let blinkTimer = [];  // per-cell blink offset phase
+      let winCombo = null;
+      let currentPlayer = 'tabby';
+      let gameMode = 'ai'; // 'ai', 'pvp', 'aivai'
+      let gameOver = false;
+      let winner = null;
+      let winBeamProgress = 0;
+      let aiThinking = false;
+      let aiPaused = false;
+      let aiSpeed = 'fast';
+      let autoRematch = false;
+      let aiTimeout = null;
+      let rematchTimeout = null;
+      let scores = { tabby: 0, tux: 0, draw: 0 };
+
+      let hoveredCell = -1;
+      let particles = []; // 3D celebration sparkles/hearts/paws
+
+      // 3D Orbit Camera State (with smooth damping)
+      const cam = {
+        yaw: 0.60,
+        pitch: cfg.camPitch,
+        dist: cfg.camDist,
+        targetYaw: 0.60,
+        targetPitch: cfg.camPitch,
+        targetDist: cfg.camDist,
+        target: [0, 0, 0],
+        eye: [0, 4, 8]
+      };
+      const projMat = m4.create();
+      const viewMat = m4.create();
+      const viewProjMat = m4.create();
+
+      // DOM refs
+      const statusAvatarEl = document.getElementById('status-avatar');
+      const statusTextEl = document.getElementById('status-text');
+      const scoreTabbyEl = document.getElementById('score-tabby');
+      const scoreTuxEl = document.getElementById('score-tux');
+      const scoreDrawEl = document.getElementById('score-draw');
+      const cardTabbyEl = document.getElementById('card-tabby');
+      const cardTuxEl = document.getElementById('card-tux');
+      const tabbyLabelEl = document.getElementById('tabby-label');
+      const tuxLabelEl = document.getElementById('tux-label');
+      const winTargetBadgeEl = document.getElementById('win-target-badge');
+      const cubeControlsEl = document.getElementById('cube-controls');
+      const aivaiControlsEl = document.getElementById('aivai-controls');
+      const footerHintEl = document.getElementById('footer-hint');
+
+      const modeAiBtn = document.getElementById('mode-ai');
+      const modePvpBtn = document.getElementById('mode-pvp');
+      const modeAivaiBtn = document.getElementById('mode-aivai');
+      const size3Btn = document.getElementById('size-3');
+      const sizeCubeBtn = document.getElementById('size-cube');
+      const size5Btn = document.getElementById('size-5');
+      const sizeCube5Btn = document.getElementById('size-cube5');
+      const size9Btn = document.getElementById('size-9');
+      const sizeCube9Btn = document.getElementById('size-cube9');
+      const cubeLayerGroupEl = document.getElementById('cube-layer-group');
+      let layerBtns = [];
+      const layerSpreadEl = document.getElementById('layer-spread');
+      const btnPause = document.getElementById('btn-pause');
+      const speedSlowBtn = document.getElementById('speed-slow');
+      const speedFastBtn = document.getElementById('speed-fast');
+      const speedTurboBtn = document.getElementById('speed-turbo');
+      const autoRematchEl = document.getElementById('auto-rematch');
+      const btnPlayAgain = document.getElementById('btn-play-again');
+      const btnResetScores = document.getElementById('btn-reset-scores');
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+      const cameraResetBtn = document.getElementById('camera-reset');
+
+      document.getElementById('score-avatar-tabby').innerHTML = getTabbyCatSVG();
+      document.getElementById('score-avatar-tux').innerHTML = getTuxCatSVG();
+
+      // ============================================================
+      // Board Coordinate Mapping & Raycasting
+      // ============================================================
+      function cellToCoord(idx) {
+        const n = cfg.n;
+        const n2 = n * n;
+        const y = Math.floor(idx / n2);
+        const rem = idx % n2;
+        const r = Math.floor(rem / n);
+        const c = rem % n;
+        return [y, r, c];
+      }
+
+      function coordToCell(y, r, c) {
+        return y * cfg.n * cfg.n + r * cfg.n + c;
+      }
+
+      function getLayerY(layerIdx) {
+        if (cfg.layers === 1) return 0;
+        return (layerIdx - (cfg.layers - 1) * 0.5) * layerSpread;
+      }
+
+      function getCellWorldCenter(idx) {
+        const [y, r, c] = cellToCoord(idx);
+        const half = (cfg.n - 1) * 0.5;
+        return [
+          (c - half) * cfg.pitch,
+          getLayerY(y),
+          (r - half) * cfg.pitch
+        ];
+      }
+
+      function getRayFromClient(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = 1 - ((clientY - rect.top) / rect.height) * 2;
+        const aspect = rect.width / Math.max(1, rect.height);
+        const fov = 42 * (Math.PI / 180);
+        const tanHalf = Math.tan(fov * 0.5);
+
+        const fwd = v3.norm(v3.sub(cam.target, cam.eye));
+        const right = v3.norm(v3.cross(fwd, [0, 1, 0]));
+        const up = v3.cross(right, fwd);
+
+        const dir = v3.norm([
+          fwd[0] + right[0] * (nx * aspect * tanHalf) + up[0] * (ny * tanHalf),
+          fwd[1] + right[1] * (nx * aspect * tanHalf) + up[1] * (ny * tanHalf),
+          fwd[2] + right[2] * (nx * aspect * tanHalf) + up[2] * (ny * tanHalf)
+        ]);
+        return { origin: cam.eye, dir };
+      }
+
+      function rayAABB(origin, dir, minB, maxB) {
+        let tmin = -Infinity, tmax = Infinity;
+        for (let i = 0; i < 3; i++) {
+          if (Math.abs(dir[i]) < 1e-8) {
+            if (origin[i] < minB[i] || origin[i] > maxB[i]) return -1;
+          } else {
+            let t1 = (minB[i] - origin[i]) / dir[i];
+            let t2 = (maxB[i] - origin[i]) / dir[i];
+            if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+            tmin = Math.max(tmin, t1);
+            tmax = Math.min(tmax, t2);
+            if (tmin > tmax) return -1;
+          }
+        }
+        return tmin >= 0 ? tmin : -1;
+      }
+
+      function pickCell(clientX, clientY) {
+        const { origin, dir } = getRayFromClient(clientX, clientY);
+        const halfW = cfg.tileW * 0.52;
+        const halfH = cfg.tileH * 0.72;
+        let bestIdx = -1;
+        let bestT = Infinity;
+
+        for (let i = 0; i < board.length; i++) {
+          const [ly] = cellToCoord(i);
+          if (cfg.layers > 1 && layerFocus !== -1 && ly !== layerFocus) continue;
+          const [wx, wy, wz] = getCellWorldCenter(i);
+          const t = rayAABB(
+            origin, dir,
+            [wx - halfW, wy - halfH, wz - halfW],
+            [wx + halfW, wy + halfH + 0.14, wz + halfW]
+          );
+          if (t > 0 && t < bestT) {
+            bestT = t;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      // ============================================================
+      // 3D Winning Lines & Fast Heuristic AI
+      // ============================================================
+      const DIRECTIONS_3D = [];
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (dy === 0 && dr === 0 && dc === 0) continue;
+            if (dy < 0) continue;
+            if (dy === 0 && dr < 0) continue;
+            if (dy === 0 && dr === 0 && dc < 0) continue;
+            DIRECTIONS_3D.push([dy, dr, dc]);
+          }
+        }
+      }
+      const DIRECTIONS_2D = [
+        [0, 0, 1],
+        [0, 1, 0],
+        [0, 1, 1],
+        [0, 1, -1]
+      ];
+
+      function getActiveDirections() {
+        return cfg.layers > 1 ? DIRECTIONS_3D : DIRECTIONS_2D;
+      }
+
+      function checkWinner(curBoard) {
+        const n = cfg.n;
+        const layers = cfg.layers;
+        const target = cfg.winLen;
+        const dirs = getActiveDirections();
+
+        for (let y = 0; y < layers; y++) {
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              const idx0 = y * n * n + r * n + c;
+              const p = curBoard[idx0];
+              if (!p) continue;
+              for (const [dy, dr, dc] of dirs) {
+                const ey = y + (target - 1) * dy;
+                const er = r + (target - 1) * dr;
+                const ec = c + (target - 1) * dc;
+                if (ey < 0 || ey >= layers || er < 0 || er >= n || ec < 0 || ec >= n) continue;
+
+                const combo = [idx0];
+                let ok = true;
+                for (let k = 1; k < target; k++) {
+                  const id = (y + k * dy) * n * n + (r + k * dr) * n + (c + k * dc);
+                  if (curBoard[id] !== p) {
+                    ok = false;
+                    break;
+                  }
+                  combo.push(id);
+                }
+                if (ok) return { winner: p, combo };
+              }
+            }
+          }
+        }
+        if (curBoard.every((v) => v !== null)) {
+          return { winner: 'draw', combo: null };
+        }
+        return null;
+      }
+
+      function scoreCellForPlayer(y, r, c, player) {
+        const n = cfg.n;
+        const layers = cfg.layers;
+        const target = cfg.winLen;
+        const dirs = getActiveDirections();
+        let total = 0;
+
+        for (const [dy, dr, dc] of dirs) {
+          let count = 1;
+          let openEnds = 0;
+
+          let fy = y + dy, fr = r + dr, fc = c + dc;
+          while (fy >= 0 && fy < layers && fr >= 0 && fr < n && fc >= 0 && fc < n && board[coordToCell(fy, fr, fc)] === player) {
+            count++;
+            fy += dy; fr += dr; fc += dc;
+          }
+          if (fy >= 0 && fy < layers && fr >= 0 && fr < n && fc >= 0 && fc < n && board[coordToCell(fy, fr, fc)] === null) openEnds++;
+
+          let by = y - dy, br = r - dr, bc = c - dc;
+          while (by >= 0 && by < layers && br >= 0 && br < n && bc >= 0 && bc < n && board[coordToCell(by, br, bc)] === player) {
+            count++;
+            by -= dy; br -= dr; bc -= dc;
+          }
+          if (by >= 0 && by < layers && br >= 0 && br < n && bc >= 0 && bc < n && board[coordToCell(by, br, bc)] === null) openEnds++;
+
+          if (count >= target) total += 1000000;
+          else if (count === target - 1 && openEnds === 2) total += 25000;
+          else if (count === target - 1 && openEnds === 1) total += 5000;
+          else if (count === target - 2 && openEnds === 2) total += 1200;
+          else if (count === target - 2 && openEnds === 1) total += 200;
+          else if (openEnds > 0) total += count * count * 12 + openEnds * 8;
+        }
+        return total;
+      }
+
+      function getBestAIMove(player) {
+        const opp = player === 'tabby' ? 'tux' : 'tabby';
+        const empty = [];
+        for (let i = 0; i < board.length; i++) {
+          if (board[i] === null) empty.push(i);
+        }
+        if (empty.length === 0) return null;
+
+        // Instant center opening
+        if (empty.length === board.length) {
+          const cy = Math.floor(cfg.layers / 2);
+          const cr = Math.floor(cfg.n / 2);
+          const cc = Math.floor(cfg.n / 2);
+          return coordToCell(cy, cr, cc);
+        }
+
+        const cY = (cfg.layers - 1) * 0.5;
+        const cRC = (cfg.n - 1) * 0.5;
+        let bestScore = -Infinity;
+        let bestMoves = [];
+
+        for (const idx of empty) {
+          const [y, r, c] = cellToCoord(idx);
+          const atk = scoreCellForPlayer(y, r, c, player);
+          const def = scoreCellForPlayer(y, r, c, opp);
+
+          let score = atk * 1.06 + def;
+          if (atk >= 1000000) score = 10000000;
+          else if (def >= 1000000) score = 5000000;
+
+          const dist = Math.abs(y - cY) + Math.abs(r - cRC) + Math.abs(c - cRC);
+          score += (cfg.n + cfg.layers - dist) * 5 + Math.random() * 8;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMoves = [idx];
+          } else if (Math.abs(score - bestScore) < 1e-6) {
+            bestMoves.push(idx);
+          }
+        }
+        return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+      }
+
+      // ============================================================
+      // Celebration 3D Particles
+      // ============================================================
+      function spawnCelebration3D(combo, winPlayer) {
+        const palette = winPlayer === 'tabby'
+          ? [PAL.haloGold, PAL.tabbyMain, PAL.tabbyBlush, PAL.white]
+          : [PAL.haloGold, PAL.tuxIris, PAL.tuxBow, PAL.white];
+        for (let i = 0; i < 36; i++) {
+          const baseIdx = combo[i % combo.length];
+          const [bx, by, bz] = getCellWorldCenter(baseIdx);
+          const angle = Math.random() * Math.PI * 2;
+          const spd = 0.55 + Math.random() * 1.3;
+          particles.push({
+            pos: [bx + (Math.random() - 0.5) * 0.35, by + cfg.catScale * 0.65, bz + (Math.random() - 0.5) * 0.35],
+            vel: [Math.cos(angle) * spd, 1.8 + Math.random() * 2.2, Math.sin(angle) * spd],
+            size: 0.065 + Math.random() * 0.085,
+            color: palette[i % palette.length],
+            life: 0,
+            maxLife: 1.2 + Math.random() * 0.9,
+            rotSpeed: (Math.random() - 0.5) * 7
+          });
+        }
+      }
+
+      // ============================================================
+      // Game Flow & UI Helpers
+      // ============================================================
+      function getCatName(p) {
+        if (p === 'tabby') return gameMode === 'aivai' ? 'AI Marmalade' : 'Marmalade';
+        return gameMode === 'pvp' ? 'Tux' : 'AI Tux';
+      }
+
+      function isPlayerAI(p) {
+        if (gameMode === 'aivai') return true;
+        return gameMode === 'ai' && p === 'tux';
+      }
+
+      function updateScoreboardUI() {
+        scoreTabbyEl.textContent = scores.tabby;
+        scoreTuxEl.textContent = scores.tux;
+        scoreDrawEl.textContent = scores.draw;
+        tabbyLabelEl.textContent = gameMode === 'aivai' ? 'AI Marmalade' : 'Marmalade';
+        tuxLabelEl.textContent = gameMode === 'pvp' ? 'Tux' : 'AI Tux';
+        winTargetBadgeEl.textContent = cfg.winLinesText;
+      }
+
+      function updateStatusUI(state = 'turn', winP = null) {
+        cardTabbyEl.classList.remove('active-tabby');
+        cardTuxEl.classList.remove('active-tux');
+
+        if (state === 'win') {
+          statusAvatarEl.innerHTML = winP === 'tabby' ? getTabbyCatSVG(true) : getTuxCatSVG(true);
+          statusTextEl.textContent = `${getCatName(winP)} wins! Purr-fect! 🎉`;
+          if (winP === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
+        } else if (state === 'draw') {
+          statusAvatarEl.innerHTML = `<span style="font-size:1.1rem;line-height:1">🧶</span>`;
+          statusTextEl.textContent = `It's a cat nap! (Draw)`;
+        } else if (state === 'paused') {
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby' ? getTabbyCatSVG() : getTuxCatSVG();
+          statusTextEl.textContent = `Paused • ${getCatName(currentPlayer)}'s turn`;
+        } else if (state === 'thinking') {
+          const dotColor = currentPlayer === 'tabby' ? '#C96B20' : '#4A5568';
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby' ? getTabbyCatSVG() : getTuxCatSVG();
+          statusTextEl.innerHTML = `${getCatName(currentPlayer)} thinking <span class="thinking-dots"><span style="background:${dotColor}"></span><span style="background:${dotColor}"></span><span style="background:${dotColor}"></span></span>`;
+          if (currentPlayer === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
+        } else {
+          statusAvatarEl.innerHTML = currentPlayer === 'tabby' ? getTabbyCatSVG() : getTuxCatSVG();
+          statusTextEl.textContent = `${getCatName(currentPlayer)}'s turn!`;
+          if (currentPlayer === 'tabby') cardTabbyEl.classList.add('active-tabby');
+          else cardTuxEl.classList.add('active-tux');
+        }
+      }
+
+      function clearTimers() {
+        if (aiTimeout) { clearTimeout(aiTimeout); aiTimeout = null; }
+        if (rematchTimeout) { clearTimeout(rematchTimeout); rematchTimeout = null; }
+      }
+
+      function placeCat(idx, player) {
+        board[idx] = player;
+        placeAnim[idx] = 0.001;
+        blinkTimer[idx] = Math.random() * 4.5;
+
+        if (!(gameMode === 'aivai' && aiSpeed === 'turbo')) {
+          playPopSound(player === 'tabby');
+        }
+
+        const res = checkWinner(board);
+        if (res) {
+          gameOver = true;
+          winner = res.winner;
+          winCombo = res.combo;
+          hoveredCell = -1;
+          if (res.winner === 'draw') {
+            scores.draw++;
+            updateScoreboardUI();
+            updateStatusUI('draw');
+            playDrawSound();
+          } else {
+            scores[res.winner]++;
+            winBeamProgress = 0.001;
+            updateScoreboardUI();
+            updateStatusUI('win', res.winner);
+            playWinSound();
+            spawnCelebration3D(res.combo, res.winner);
+            if (cfg.layers > 1 && layerFocus !== -1) {
+              setLayerFocus(-1);
+            }
+          }
+
+          if (gameMode === 'aivai' && autoRematch && !aiPaused) {
+            rematchTimeout = setTimeout(() => {
+              if (gameMode === 'aivai' && autoRematch && !aiPaused) resetRound();
+            }, 1500);
+          }
+          return true;
+        }
+
+        currentPlayer = player === 'tabby' ? 'tux' : 'tabby';
+        updateStatusUI('turn');
+        return false;
+      }
+
+      function handleCellClick(idx) {
+        if (idx < 0 || gameOver || aiThinking || gameMode === 'aivai' || board[idx] !== null) return;
+        const ended = placeCat(idx, currentPlayer);
+        if (!ended && isPlayerAI(currentPlayer)) {
+          triggerAIMove();
+        }
+      }
+
+      function triggerAIMove() {
+        if (gameOver || !isPlayerAI(currentPlayer)) return;
+        if (gameMode === 'aivai' && aiPaused) {
+          updateStatusUI('paused');
+          return;
+        }
+        aiThinking = true;
+        updateStatusUI('thinking');
+        const delay = gameMode === 'aivai' ? AI_SPEEDS[aiSpeed] : 420;
+        aiTimeout = setTimeout(() => {
+          aiThinking = false;
+          if (gameOver || (gameMode === 'aivai' && aiPaused)) return;
+          const move = getBestAIMove(currentPlayer);
+          if (move !== null) {
+            const ended = placeCat(move, currentPlayer);
+            if (!ended && gameMode === 'aivai' && !aiPaused) {
+              triggerAIMove();
+            }
+          }
+        }, delay);
+      }
+
+      function resetCameraToDefault() {
+        cam.targetYaw = cfg.layers > 1 ? 0.62 : 0.0;
+        cam.targetPitch = cfg.camPitch;
+        cam.targetDist = cfg.camDist;
+      }
+
+      function resetRound(recenterCam = false) {
+        clearTimers();
+        aiThinking = false;
+        const total = cfg.layers * cfg.n * cfg.n;
+        board = Array(total).fill(null);
+        placeAnim = Array(total).fill(0);
+        blinkTimer = Array(total).fill(0);
+        winCombo = null;
+        winner = null;
+        winBeamProgress = 0;
+        gameOver = false;
+        hoveredCell = -1;
+        particles = [];
+        currentPlayer = 'tabby';
+
+        if (recenterCam) resetCameraToDefault();
+
+        if (gameMode === 'aivai') {
+          if (aiPaused) updateStatusUI('paused');
+          else triggerAIMove();
+        } else {
+          updateStatusUI('turn');
+        }
+      }
+
+      function resetScores() {
+        scores = { tabby: 0, tux: 0, draw: 0 };
+        updateScoreboardUI();
+        resetRound(false);
+      }
+
+      function setGameMode(mode) {
+        if (gameMode === mode) return;
+        gameMode = mode;
+        modeAiBtn.classList.toggle('active', mode === 'ai');
+        modePvpBtn.classList.toggle('active', mode === 'pvp');
+        modeAivaiBtn.classList.toggle('active', mode === 'aivai');
+        aivaiControlsEl.classList.toggle('visible', mode === 'aivai');
+        aiPaused = false;
+        btnPause.textContent = 'Pause';
+        updateScoreboardUI();
+        resetRound(false);
+      }
+
+      function renderLayerButtons() {
+        cubeLayerGroupEl.innerHTML = '';
+        layerBtns = [];
+        if (cfg.layers <= 1) return;
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'pill-btn pill-btn-layer active';
+        allBtn.textContent = 'All';
+        allBtn.title = 'Show all layers';
+        allBtn.addEventListener('click', () => setLayerFocus(-1));
+        cubeLayerGroupEl.appendChild(allBtn);
+        layerBtns.push(allBtn);
+
+        const compact = cfg.layers > 3;
+        for (let i = 0; i < cfg.layers; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-btn pill-btn-layer';
+          if (!compact) {
+            btn.textContent = i === 0 ? 'L1 Bottom' : (i === 1 ? 'L2 Mid' : 'L3 Top');
+          } else {
+            btn.textContent = `L${i + 1}`;
+          }
+          btn.title = i === 0
+            ? 'Layer 1 (Bottom)'
+            : (i === cfg.layers - 1 ? `Layer ${i + 1} (Top)` : `Layer ${i + 1}`);
+          btn.addEventListener('click', () => setLayerFocus(i));
+          cubeLayerGroupEl.appendChild(btn);
+          layerBtns.push(btn);
+        }
+
+        layerSpreadEl.min = String(cfg.spreadMin);
+        layerSpreadEl.max = String(cfg.spreadMax);
+        layerSpreadEl.value = String(cfg.defaultSpread);
+        layerSpread = cfg.defaultSpread;
+      }
+
+      function setSizeMode(key) {
+        if (sizeKey === key) return;
+        sizeKey = key;
+        cfg = SIZE_MODES[key];
+        size3Btn.classList.toggle('active', key === 'flat3');
+        sizeCubeBtn.classList.toggle('active', key === 'cube3');
+        size5Btn.classList.toggle('active', key === 'flat5');
+        sizeCube5Btn.classList.toggle('active', key === 'cube5');
+        size9Btn.classList.toggle('active', key === 'flat9');
+        sizeCube9Btn.classList.toggle('active', key === 'cube9');
+        cubeControlsEl.classList.toggle('visible', cfg.layers > 1);
+        layerFocus = -1;
+        renderLayerButtons();
+        footerHintEl.textContent = cfg.layers > 1
+          ? `Drag to orbit 360° • Scroll to zoom • L1–L${cfg.layers} or [ ] to step layers • R resets camera`
+          : 'Drag to orbit • Scroll to zoom • Click a tile to place a cat • R resets camera';
+        updateScoreboardUI();
+        resetRound(true);
+      }
+
+      function setLayerFocus(layer) {
+        layerFocus = layer;
+        layerBtns.forEach((b, i) => {
+          b.classList.toggle('active', i === (layer + 1));
+        });
+      }
+
+      function setAISpeed(spd) {
+        aiSpeed = spd;
+        speedSlowBtn.classList.toggle('active', spd === 'slow');
+        speedFastBtn.classList.toggle('active', spd === 'fast');
+        speedTurboBtn.classList.toggle('active', spd === 'turbo');
+      }
+
+      // ============================================================
+      // Pointer, Orbit, Zoom & Keyboard Input
+      // ============================================================
+      const pointers = new Map();
+      let isDragging = false;
+      let dragMoved = 0;
+      let lastX = 0, lastY = 0;
+      let lastPinchDist = null;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        ensureAudio();
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          isDragging = true;
+          dragMoved = 0;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        } else if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (pointers.has(e.pointerId)) {
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist !== null) {
+            const delta = (lastPinchDist - d) * 0.025;
+            cam.targetDist = Math.max(3.6, Math.min(36, cam.targetDist + delta));
+          }
+          lastPinchDist = d;
+          canvas.classList.add('dragging');
+          return;
+        }
+
+        if (isDragging && pointers.size === 1) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          dragMoved += Math.hypot(dx, dy);
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (dragMoved > 5) {
+            canvas.classList.add('dragging');
+            cam.targetYaw -= dx * 0.0078;
+            cam.targetPitch = Math.max(0.16, Math.min(1.48, cam.targetPitch + dy * 0.0072));
+            hoveredCell = -1;
+          }
+          return;
+        }
+
+        // Hover preview for mouse
+        if (e.pointerType === 'mouse' && !gameOver && !aiThinking && gameMode !== 'aivai') {
+          const idx = pickCell(e.clientX, e.clientY);
+          hoveredCell = (idx >= 0 && board[idx] === null) ? idx : -1;
+          canvas.classList.toggle('hovering-cell', hoveredCell >= 0);
+        } else {
+          hoveredCell = -1;
+          canvas.classList.remove('hovering-cell');
+        }
+      });
+
+      function onPointerEnd(e) {
+        if (pointers.has(e.pointerId)) {
+          pointers.delete(e.pointerId);
+        }
+        if (pointers.size < 2) lastPinchDist = null;
+        if (pointers.size === 0) {
+          if (isDragging && dragMoved <= 6) {
+            const idx = pickCell(e.clientX, e.clientY);
+            if (idx >= 0) handleCellClick(idx);
+          }
+          isDragging = false;
+          canvas.classList.remove('dragging');
+        }
+      }
+
+      canvas.addEventListener('pointerup', onPointerEnd);
+      canvas.addEventListener('pointercancel', onPointerEnd);
+      canvas.addEventListener('pointerleave', () => {
+        if (!isDragging) {
+          hoveredCell = -1;
+          canvas.classList.remove('hovering-cell');
+        }
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.targetDist = Math.max(3.6, Math.min(36, cam.targetDist + e.deltaY * 0.008));
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') resetCameraToDefault();
+        else if (e.key === 'n' || e.key === 'N') resetRound(false);
+        else if ((e.key === '[' || e.key === 'ArrowDown') && cfg.layers > 1) {
+          e.preventDefault();
+          const next = layerFocus <= -1 ? cfg.layers - 1 : layerFocus - 1;
+          setLayerFocus(next);
+        } else if ((e.key === ']' || e.key === 'ArrowUp') && cfg.layers > 1) {
+          e.preventDefault();
+          const next = layerFocus >= cfg.layers - 1 ? -1 : layerFocus + 1;
+          setLayerFocus(next);
+        } else if (e.key === ' ' && gameMode === 'aivai') {
+          e.preventDefault();
+          btnPause.click();
+        }
+      });
+
+      // UI Listeners
+      modeAiBtn.addEventListener('click', () => setGameMode('ai'));
+      modePvpBtn.addEventListener('click', () => setGameMode('pvp'));
+      modeAivaiBtn.addEventListener('click', () => setGameMode('aivai'));
+
+      size3Btn.addEventListener('click', () => setSizeMode('flat3'));
+      sizeCubeBtn.addEventListener('click', () => setSizeMode('cube3'));
+      size5Btn.addEventListener('click', () => setSizeMode('flat5'));
+      sizeCube5Btn.addEventListener('click', () => setSizeMode('cube5'));
+      size9Btn.addEventListener('click', () => setSizeMode('flat9'));
+      sizeCube9Btn.addEventListener('click', () => setSizeMode('cube9'));
+
+      layerSpreadEl.addEventListener('input', (e) => { layerSpread = parseFloat(e.target.value); });
+
+      speedSlowBtn.addEventListener('click', () => setAISpeed('slow'));
+      speedFastBtn.addEventListener('click', () => setAISpeed('fast'));
+      speedTurboBtn.addEventListener('click', () => setAISpeed('turbo'));
+
+      btnPause.addEventListener('click', () => {
+        aiPaused = !aiPaused;
+        btnPause.textContent = aiPaused ? 'Resume' : 'Pause';
+        if (aiPaused) {
+          clearTimers();
+          aiThinking = false;
+          if (!gameOver) updateStatusUI('paused');
+        } else if (!gameOver) {
+          triggerAIMove();
+        } else if (autoRematch) {
+          resetRound(false);
+        }
+      });
+
+      autoRematchEl.addEventListener('change', (e) => {
+        autoRematch = e.target.checked;
+        if (autoRematch && gameOver && gameMode === 'aivai' && !aiPaused) {
+          resetRound(false);
+        }
+      });
+
+      btnPlayAgain.addEventListener('click', () => resetRound(false));
+      btnResetScores.addEventListener('click', resetScores);
+      cameraResetBtn.addEventListener('click', resetCameraToDefault);
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+        soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+      });
+
+      // ============================================================
+      // Main Render Loop (Opaque Pass -> Translucent Pass)
+      // ============================================================
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      function elasticPop(t) {
+        if (t >= 1) return 1;
+        const c1 = 1.9;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      const drawMat = m4.create();
+      let lastTime = performance.now();
+
+      function render(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+        lastTime = now;
+        const tSec = now * 0.001;
+
+        resizeCanvas();
+
+        // Smooth camera inertia
+        const damp = 1 - Math.exp(-10 * dt);
+        cam.yaw += (cam.targetYaw - cam.yaw) * damp;
+        cam.pitch += (cam.targetPitch - cam.pitch) * damp;
+        cam.dist += (cam.targetDist - cam.dist) * damp;
+
+        const targetY = cfg.layers > 1 ? -0.14 : -0.02;
+        cam.target[1] += (targetY - cam.target[1]) * damp;
+
+        const cp = Math.cos(cam.pitch);
+        cam.eye = [
+          cam.target[0] + cam.dist * cp * Math.sin(cam.yaw),
+          cam.target[1] + cam.dist * Math.sin(cam.pitch),
+          cam.target[2] + cam.dist * cp * Math.cos(cam.yaw)
+        ];
+
+        const aspect = canvas.width / Math.max(1, canvas.height);
+        m4.perspective(projMat, 42 * (Math.PI / 180), aspect, 0.1, 95);
+        m4.lookAt(viewMat, cam.eye, cam.target, [0, 1, 0]);
+        m4.mul(viewProjMat, projMat, viewMat);
+
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(program);
+        gl.uniformMatrix4fv(loc.uViewProj, false, viewProjMat);
+        gl.uniform3fv(loc.uCamPos, cam.eye);
+
+        // Update animations
+        for (let i = 0; i < board.length; i++) {
+          if (board[i] && placeAnim[i] < 1) {
+            placeAnim[i] = Math.min(1, placeAnim[i] + dt * 2.8);
+          }
+        }
+        if (gameOver && winCombo && winBeamProgress < 1) {
+          winBeamProgress = Math.min(1, winBeamProgress + dt * 2.7);
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            particles.splice(i, 1);
+            continue;
+          }
+          p.vel[1] -= 3.6 * dt;
+          p.pos[0] += p.vel[0] * dt;
+          p.pos[1] += p.vel[1] * dt;
+          p.pos[2] += p.vel[2] * dt;
+        }
+
+        const boardSpan = (cfg.n - 1) * cfg.pitch + cfg.tileW;
+        const lowPoly = cfg.n === 9 || cfg.layers >= 5;
+        const isHugeCube = cfg.layers >= 9;
+
+        // --------------------------------------------------------
+        // PASS 1: Opaque Geometry
+        // --------------------------------------------------------
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.BACK);
+
+        // Solid tray base for flat boards (3x3, 5x5, 9x9)
+        if (cfg.layers === 1) {
+          const trayW = boardSpan + 0.56;
+          const trayH = 0.28;
+          m4.fromTRS(drawMat, [0, -cfg.tileH * 0.5 - trayH * 0.5 + 0.02, 0], 0, 0, 0, [trayW, trayH, trayW]);
+          drawMesh(meshes.tray, drawMat, PAL.tray, { spec: 0.14, shininess: 18, rim: 0.25 });
+
+          m4.fromTRS(drawMat, [0, -cfg.tileH * 0.5 - 0.16, 0], 0, 0, 0, [trayW + 0.14, 0.10, trayW + 0.14]);
+          drawMesh(meshes.tray, drawMat, PAL.trayRim, { spec: 0.1, shininess: 14, rim: 0.2 });
+        } else {
+          // 4 brushed-brass corner pillars holding all stacked glass/cream layers
+          const postOff = boardSpan * 0.5 + 0.18;
+          const yBot = getLayerY(0) - 0.26;
+          const yTop = getLayerY(cfg.layers - 1) + 0.14;
+          [[-postOff, -postOff], [postOff, -postOff], [-postOff, postOff], [postOff, postOff]].forEach(([px, pz]) => {
+            m4.fromSegment(drawMat, [px, yBot, pz], [px, yTop, pz], 0.052);
+            drawMesh(meshes.cyl, drawMat, PAL.brass, { spec: 0.55, shininess: 48, rim: 0.45 });
+            m4.fromTRS(drawMat, [px, yTop + 0.02, pz], 0, 0, 0, [0.15, 0.15, 0.15]);
+            drawMesh(meshes.sphere, drawMat, PAL.brass, { spec: 0.65, shininess: 56 });
+            m4.fromTRS(drawMat, [px, yBot - 0.02, pz], 0, 0, 0, [0.18, 0.09, 0.18]);
+            drawMesh(meshes.sphere, drawMat, PAL.brass, { spec: 0.45, shininess: 38 });
+          });
+        }
+
+        // Draw opaque tile pads for flat board & focused layers
+        const drawTile = (idx, alpha = 1.0) => {
+          const [wx, wy, wz] = getCellWorldCenter(idx);
+          const isWinTile = winCombo && winCombo.includes(idx);
+          const isHovered = idx === hoveredCell && !gameOver;
+          let col = PAL.tile;
+          let em = 0.0;
+          let yLift = 0.0;
+          if (isWinTile) {
+            col = PAL.tileWin;
+            em = 0.16 + 0.08 * Math.sin(tSec * 6.0);
+            yLift = 0.03;
+          } else if (isHovered) {
+            col = PAL.tileHover;
+            em = 0.12;
+            yLift = 0.05;
+          }
+          m4.fromTRS(drawMat, [wx, wy + yLift, wz], 0, 0, 0, [cfg.tileW, cfg.tileH, cfg.tileW]);
+          drawMesh(meshes.tile, drawMat, col, { alpha, spec: 0.18, shininess: 22, rim: 0.25, emissive: em });
+        };
+
+        if (cfg.layers === 1) {
+          for (let i = 0; i < board.length; i++) drawTile(i, 1.0);
+        }
+
+        // Draw placed opaque cat figurines (skip dimmed non-focused cube layers for pass 2)
+        const drawPlacedCatAt = (idx, alpha = 1.0) => {
+          const val = board[idx];
+          if (!val) return;
+          const [wx, wy, wz] = getCellWorldCenter(idx);
+          const isWinCat = winCombo && winCombo.includes(idx);
+          const isDim = gameOver && winner !== 'draw' && !isWinCat;
+
+          const p = elasticPop(placeAnim[idx]);
+          const dropY = (1 - Math.min(1, placeAnim[idx] * 1.4)) * 0.65;
+          let bobY = Math.sin(tSec * 2.4 + idx * 0.9) * 0.014;
+          let rotZ = 0;
+          let rotY = 0;
+          let squashY = p;
+          let squashXZ = 1 + (1 - p) * 0.25;
+
+          if (isWinCat) {
+            const cWave = Math.sin(tSec * 6.5 + idx * 0.45);
+            bobY = Math.abs(cWave) * 0.14;
+            rotZ = cWave * 0.12;
+            rotY = Math.sin(tSec * 3.2) * 0.22;
+            squashY = 1.04 + Math.abs(cWave) * 0.08;
+            squashXZ = 1.03 - Math.abs(cWave) * 0.04;
+          }
+
+          const bCycle = (tSec + blinkTimer[idx]) % 4.3;
+          const blinkSY = (bCycle > 4.12) ? 0.14 : 1.0;
+
+          const baseY = wy + cfg.tileH * 0.5 + (isWinCat ? 0.03 : 0.0) + dropY + bobY;
+          drawCatFigurine(val, [wx, baseY, wz], cfg.catScale, {
+            isHappy: isWinCat,
+            alpha,
+            dim: isDim ? 0.58 : 0.0,
+            rotY,
+            rotZ,
+            squashY,
+            squashXZ,
+            blinkSY,
+            lowPoly,
+            minimalPoly: isHugeCube,
+            emissive: isWinCat ? 0.14 : 0.0
+          });
+
+          if (isWinCat && alpha > 0.5) {
+            m4.fromTRS(drawMat, [wx, wy + cfg.tileH * 0.5 + 0.06, wz], 0, 0, 0, [cfg.tileW * 0.92, 0.55, cfg.tileW * 0.92]);
+            drawMesh(meshes.torus, drawMat, PAL.haloGold, { mode: 2, alpha: 0.95 });
+          }
+        };
+
+        for (let i = 0; i < board.length; i++) {
+          const [ly] = cellToCoord(i);
+          const isFocused = cfg.layers === 1 || layerFocus === -1 || ly === layerFocus;
+          if (isFocused) drawPlacedCatAt(i, 1.0);
+        }
+
+        // Winning 3D connecting laser/ribbon rod
+        if (winCombo && winBeamProgress > 0) {
+          const start = getCellWorldCenter(winCombo[0]);
+          const end = getCellWorldCenter(winCombo[winCombo.length - 1]);
+          const yOff = cfg.tileH * 0.5 + 0.06;
+          const a = [start[0], start[1] + yOff, start[2]];
+          const bFull = [end[0], end[1] + yOff, end[2]];
+          const b = [
+            a[0] + (bFull[0] - a[0]) * winBeamProgress,
+            a[1] + (bFull[1] - a[1]) * winBeamProgress,
+            a[2] + (bFull[2] - a[2]) * winBeamProgress
+          ];
+          const beamColor = winner === 'tabby' ? PAL.winTabby : PAL.winTux;
+          const beamR = cfg.n === 9 ? 0.048 : 0.068;
+          m4.fromSegment(drawMat, a, b, beamR);
+          drawMesh(meshes.cyl, drawMat, beamColor, { mode: 2, alpha: 1.0 });
+          m4.fromTRS(drawMat, a, 0, 0, 0, [beamR * 1.4, beamR * 1.4, beamR * 1.4]);
+          drawMesh(meshes.sphere, drawMat, beamColor, { mode: 2, alpha: 1.0 });
+          m4.fromTRS(drawMat, b, 0, 0, 0, [beamR * 1.4, beamR * 1.4, beamR * 1.4]);
+          drawMesh(meshes.sphere, drawMat, beamColor, { mode: 2, alpha: 1.0 });
+        }
+
+        // --------------------------------------------------------
+        // PASS 2: Translucent Elements (Soft Shadows, Cube Layers, Ghosts, Particles)
+        // --------------------------------------------------------
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+
+        // Soft studio floor shadow disc underneath entire board
+        const floorY = cfg.layers > 1 ? getLayerY(0) - 0.30 : -cfg.tileH * 0.5 - 0.28;
+        const floorSize = boardSpan * 1.42;
+        m4.fromTRS(drawMat, [0, floorY, 0], 0, 0, 0, [floorSize, 1, floorSize]);
+        drawMesh(meshes.quad, drawMat, PAL.shadow, { mode: 1, alpha: 0.22 });
+
+        // Soft contact shadow discs under placed cats
+        for (let i = 0; i < board.length; i++) {
+          if (!board[i]) continue;
+          const [ly] = cellToCoord(i);
+          const isFocused = cfg.layers === 1 || layerFocus === -1 || ly === layerFocus;
+          const [wx, wy, wz] = getCellWorldCenter(i);
+          const sd = cfg.catScale * 0.78;
+          m4.fromTRS(drawMat, [wx, wy + cfg.tileH * 0.5 + 0.008, wz], 0, 0, 0, [sd, 1, sd]);
+          drawMesh(meshes.quad, drawMat, PAL.shadow, { mode: 1, alpha: isFocused ? 0.28 : 0.08 });
+        }
+
+        // In 3D cube modes (3x3x3, 5x5x5, 9x9x9), sort all layers back-to-front relative to camera
+        if (cfg.layers > 1) {
+          const layerOrder = Array.from({ length: cfg.layers }, (_, i) => i).sort((a, b) => {
+            const da = Math.abs(cam.eye[1] - getLayerY(a));
+            const db = Math.abs(cam.eye[1] - getLayerY(b));
+            return db - da;
+          });
+          const slabW = boardSpan + 0.38;
+          const baseSlabAlpha = cfg.layers >= 9 ? 0.09 : (cfg.layers >= 5 ? 0.13 : 0.18);
+          const emptyTileAlpha = cfg.layers >= 9 ? 0.26 : (cfg.layers >= 5 ? 0.38 : 0.56);
+
+          for (const ly of layerOrder) {
+            const isDimLayer = layerFocus !== -1 && ly !== layerFocus;
+            const slabAlpha = isDimLayer ? 0.04 : (ly === 0 ? Math.max(0.28, baseSlabAlpha * 2.3) : baseSlabAlpha);
+            const yPos = getLayerY(ly);
+
+            // Translucent frosted acrylic slab
+            m4.fromTRS(drawMat, [0, yPos - 0.035, 0], 0, 0, 0, [slabW, 0.055, slabW]);
+            drawMesh(meshes.tray, drawMat, PAL.trayGlass, { alpha: slabAlpha, spec: 0.35, shininess: 40, rim: 0.3 });
+
+            // Tiles in this layer
+            for (let r = 0; r < cfg.n; r++) {
+              for (let c = 0; c < cfg.n; c++) {
+                const idx = coordToCell(ly, r, c);
+                const tAlpha = isDimLayer
+                  ? 0.08
+                  : (ly === 0 ? 0.90 : (board[idx] || idx === hoveredCell ? 0.80 : emptyTileAlpha));
+                drawTile(idx, tAlpha);
+              }
+            }
+
+            // Dimmed cats on unfocused layers
+            if (isDimLayer) {
+              for (let r = 0; r < cfg.n; r++) {
+                for (let c = 0; c < cfg.n; c++) {
+                  drawPlacedCatAt(coordToCell(ly, r, c), 0.22);
+                }
+              }
+            }
+          }
+        }
+
+        // Hover Ghost Cat preview
+        if (hoveredCell >= 0 && !gameOver && !aiThinking && gameMode !== 'aivai' && board[hoveredCell] === null) {
+          const [wx, wy, wz] = getCellWorldCenter(hoveredCell);
+          const hoverBob = Math.sin(tSec * 5.2) * 0.045 + 0.09;
+          drawCatFigurine(currentPlayer, [wx, wy + cfg.tileH * 0.5 + hoverBob, wz], cfg.catScale * 0.94, {
+            alpha: 0.48,
+            lowPoly,
+            minimalPoly: isHugeCube,
+            emissive: 0.18
+          });
+        }
+
+        // Celebration floating 3D sparkles / spheres
+        for (const p of particles) {
+          const fade = Math.max(0, 1 - p.life / p.maxLife);
+          const s = p.size * (0.4 + 0.8 * fade);
+          m4.fromTRS(drawMat, p.pos, p.life * p.rotSpeed, p.life * p.rotSpeed, 0, [s, s, s]);
+          drawMesh(meshes.sphereLow, drawMat, p.color, { mode: 2, alpha: fade });
+        }
+
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        requestAnimationFrame(render);
+      }
+
+      // Initialize app
+      renderLayerButtons();
+      updateScoreboardUI();
+      resetRound(true);
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
